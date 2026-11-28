@@ -105,14 +105,15 @@ What the store owner learns:
   right spend.
 - **At risk (high value)** are 159 customers (15.9%) and 17.6% of revenue:
   49,681.35 in total, 312.46 per customer, but their last order is a median
-  391 days old. This is the win-back list: personal outreach and the strongest
-  offer.
+  391 days old, so most have already lapsed. This is the win-back list: personal
+  outreach and the strongest offer.
 - **Lost / hibernating** are the largest group at 241 customers (24.1%) but
   only 4.6% of revenue, 54.09 each and a median last order 472 days ago. Use
   low-cost reactivation, or suppress them to save spend.
 
-Every segment is at least 11% of customers, and value falls in the order of the
-names, so each row carries one clear action.
+Every segment is at least 11% of customers. Past value is concentrated in
+Champions, Loyal and At risk (312–680 per customer); the other three are under
+75 per customer, so each row carries one clear action.
 
 ## Plot the summary
 
@@ -130,9 +131,9 @@ R `rfm`'s vignette defines ten segments on the three separate score boxes, and
 `rfm_segment()` applies them in order with the first match winning. The ten
 rules overlap in 58 of the 125 R x F x M score cells, so list order matters:
 "Potential Loyalist" covers many high-frequency, high-monetary customers
-because it is listed second with a wide box (R 3–5, F 3–5, M 2–5). Each bound
-below is inclusive on both ends, and customers that no rule claims become
-`Others`.
+because it is listed second with a wide box (R 3–5, F 3–5, M 2–5). Ten cells match
+no rule at all; customers there become `Others` (none in this data). Each bound
+below is inclusive on both ends.
 
 | Segment | Description | Recency score | Frequency score | Monetary score |
 | --- | --- | --- | --- | --- |
@@ -159,7 +160,7 @@ What the store owner learns:
 
 - **Champions** are the engine: 72 customers (7.2%) place 1,254 orders and
   generate 82,599.64, an average order value of 65.87 and 1,147.22 per
-  customer. They ordered within the last week (median 6 days) and average 17.4
+  customer. They ordered recently (median 6 days, at most 19) and average 17.4
   orders each over the two years, so reward them and ask for reviews.
 - **Potential Loyalist** is the largest recent group (320 customers, 2,260
   orders, an average order value of 54.45, 123,046.02 in revenue). Their last
