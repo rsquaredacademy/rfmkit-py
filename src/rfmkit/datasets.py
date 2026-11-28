@@ -12,7 +12,7 @@ def load_orders() -> pd.DataFrame:
 
     Lumaquill Online is the fictional online store of the Lumaquill retail
     chain.  The data is simulated with a fixed seed by
-    ``tools/generate_lumaquill_online.py``: 1,000 invented customers and 5,149
+    ``tools/generate_lumaquill_online.py``: 1,000 invented customers and 5,118
     orders between 1 January 2024 and 31 December 2025.  It is released under
     rfmkit's MIT licence.
 
@@ -29,7 +29,7 @@ def load_orders() -> pd.DataFrame:
     >>> list(orders.columns)
     ['order_id', 'customer_id', 'order_date', 'revenue']
     >>> len(orders)
-    5149
+    5118
     """
     path = resources.files("rfmkit").joinpath("data/orders.csv")
     with resources.as_file(path) as csv_path:

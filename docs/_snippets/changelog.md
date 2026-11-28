@@ -17,6 +17,12 @@
   across 2023-2025, a latent light/regular/heavy tier, a Poisson order process
   with monthly seasonality and customer churn. RFM segments are not inputs and
   are not steered; they emerge from the generated behaviour.
+- The order-rate noise is now Gamma with shape 2.5, and the tier rates are
+  steadier, so the busiest customer places about 42 orders over the two years
+  (at most 7 in a month) instead of an implausible 107.
+- The segment readings explain R's rule order for Promising and Loyal
+  Customers, and flag that R's Need Attention description does not match the
+  lapsed customers the rule collects in this data.
 
 ## 0.1.0
 

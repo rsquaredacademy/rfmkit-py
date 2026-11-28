@@ -29,13 +29,13 @@ print(segments["segment"].value_counts().to_string())
 ```text { .output }
 segment
 Potential Loyalist    320
-About To Sleep        177
-Lost                  148
-Champions              90
-New Customers          84
-Loyal Customers        72
-Can't Lose Them        30
-Promising              29
-Need Attention         29
-At Risk                21
+Loyal Customers       157
+Lost                  144
+About To Sleep        131
+New Customers          77
+Champions              72
+At Risk                34
+Can't Lose Them        32
+Need Attention         27
+Promising               6
 ```

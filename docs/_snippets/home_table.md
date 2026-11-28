@@ -28,7 +28,7 @@ print(
 
 ```text { .output }
 customer_id  recency_days  transaction_count  amount  rfm_score
- LQ-C-00001           604                  1   29.90        111
- LQ-C-00002             7                  5  127.18        544
- LQ-C-00003           103                  1   36.49        411
+ LQ-C-00001           604                  1   50.64        112
+ LQ-C-00002           533                  1  107.59        113
+ LQ-C-00003            56                  4   96.06        433
 ```

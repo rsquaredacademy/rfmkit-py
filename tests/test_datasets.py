@@ -9,7 +9,7 @@ from rfmkit import load_customers, load_orders, rfm_table_order
 
 def test_load_orders_shape_and_columns():
     orders = load_orders()
-    assert len(orders) == 5149
+    assert len(orders) == 5118
     assert orders["customer_id"].nunique() == 1000
     assert orders.columns.tolist() == [
         "order_id",

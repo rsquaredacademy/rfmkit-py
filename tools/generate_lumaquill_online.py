@@ -25,12 +25,13 @@ order date or a revenue cap: RFM segments are not inputs and are never steered.
   is slightly more likely later in the window (a gently growing store), so
   recent first-time buyers exist naturally.
 * Each customer has a latent tier (light 60%, regular 30%, heavy 10%).  The
-  tier sets an annual order rate (about 2.4, 7 and 16 orders a year), a
+  tier sets an annual order rate (about 4.7, 8 and 9 orders a year), a
   typical order value (about 35, 58 and 70 currency units), and a median
   active lifetime (about 6, 14 and 30 months).  Every one of those is noisy at
   the customer level; the tier only moves the centre.  The rate uses a gamma
-  multiplier and the order value a lognormal one, so some light buyers are
-  frequent and some heavy buyers are quiet.
+  multiplier (shape 2.5) and the order value a lognormal one, so some light
+  buyers are frequent and some heavy buyers are quiet, but nobody is an
+  extreme outlier: the busiest customer has about 42 orders in the two years.
 * Orders follow a Poisson process over the customer's active life, starting
   at signup.  The rate is multiplied by a monthly seasonal index (November and
   December are the peak, summer is mildly quiet).  Customers stop buying when
@@ -64,13 +65,14 @@ TIER_PROBABILITIES = (0.60, 0.30, 0.10)
 
 # Plain behavioural parameters.  The tier moves the centre; customer-level
 # noise decides where each person actually lands.
-ANNUAL_ORDER_RATE = {"light": 2.4, "regular": 7.0, "heavy": 16.0}
+ANNUAL_ORDER_RATE = {"light": 4.7, "regular": 8.0, "heavy": 9.0}
 TYPICAL_ORDER_VALUE = {"light": 35.0, "regular": 58.0, "heavy": 70.0}
 MEDIAN_ACTIVE_DAYS = {"light": 183.0, "regular": 426.0, "heavy": 913.0}
 
 # Customer-level gamma noise on the order rate (mean 1) and lognormal noise on
-# the customer's typical order value.
-RATE_GAMMA_SHAPE = 1.0
+# the customer's typical order value.  Shape 2.5 keeps a right tail without the
+# exponential tail of shape 1, so no customer becomes a 100-order outlier.
+RATE_GAMMA_SHAPE = 2.5
 CUSTOMER_VALUE_SIGMA = 0.30
 ORDER_VALUE_SIGMA = 0.35
 LIFE_WEIBULL_SHAPE = 1.0

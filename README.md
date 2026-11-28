@@ -33,9 +33,9 @@ print(table.rfm.head(3).to_string(index=False))
 
 ```text
 customer_id  recency_days  transaction_count    amount  recency_score  frequency_score  monetary_score  rfm_score
- LQ-C-00001           604                  1     29.90              1                1               1        111
- LQ-C-00002             7                  5    127.18              5                4               4        544
- LQ-C-00003           103                  1     36.49              4                1               1        411
+ LQ-C-00001           604                  1     50.64              1                1               2        112
+ LQ-C-00002           533                  1    107.59              1                1               3        113
+ LQ-C-00003            56                  4     96.06              4                3               3        433
 ```
 
 Segment the scored customers with R rfm's ten standard segments and summarise
@@ -64,7 +64,7 @@ print(rfm_segment_summary(segments))
 ```
 
 `rfmkit.load_orders()` ships Lumaquill Online, a simulated two-year order
-history for 1,000 invented customers and 5,149 orders. `load_customers()` ships
+history for 1,000 invented customers and 5,118 orders. `load_customers()` ships
 the matching customer table. Lumaquill Online is a fictional company: the
 people, names and orders are simulated, not real, and the data is released
 under rfmkit's MIT licence. It is generated deterministically by
