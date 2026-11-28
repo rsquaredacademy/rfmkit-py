@@ -42,12 +42,12 @@ print(
 
 ```text { .output }
 customer_id  recency_score  frequency_score  monetary_score  rfm_score
- LQ-C-00001              5                5               5        555
- LQ-C-00002              2                5               5        255
- LQ-C-00003              3                4               5        345
+ LQ-C-00001              1                1               1        111
+ LQ-C-00002              5                4               4        544
+ LQ-C-00003              4                1               1        411
 
 customer_id recency_date
- LQ-C-00001   2025-12-29
- LQ-C-00002   2024-10-30
- LQ-C-00003   2025-07-05
+ LQ-C-00001   2024-05-07
+ LQ-C-00002   2025-12-25
+ LQ-C-00003   2025-09-20
 ```

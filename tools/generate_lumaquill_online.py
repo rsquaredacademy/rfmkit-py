@@ -18,22 +18,30 @@ Outputs (both committed):
 
 Design
 ------
-* 1,000 customers, each with a latent spend tier: light (60%), regular (30%)
-  and heavy (10%).  Heavy buyers place more orders and have a larger order
-  value, so frequency and monetary value are positively correlated.
-* Heavy buyers are established customers: they are acquired by September 2024
-  and stay active, so they are recent, frequent and high-spending.
-* Regular buyers have a shorter active life.  Their window ends at least 100
-  days before the analysis date, so they populate the mid-recency segments.
-* Light buyers are either one-time buyers (80%) or frequent small-basket
-  buyers (20%).  Both spend little, which keeps "Others" low on average order
-  value.
-* Acquisition runs across the whole window, including customers who first buy
-  in the last 60 days, so "New Customers" exists.
-* Customers churn after a random active lifetime, so Lost, At Risk and
-  Can't Lose Them all exist.
-* Order volume peaks in November-December (about 1.7x an average month) and
-  dips in summer.  Revenue is positive, in currency units, rounded to 2 dp.
+The model describes buying behaviour only.  No rule looks at recency, a last
+order date or a revenue cap: RFM segments are not inputs and are never steered.
+
+* About 1,000 customers sign up between June 2023 and December 2025.  Signup
+  is slightly more likely later in the window (a gently growing store), so
+  recent first-time buyers exist naturally.
+* Each customer has a latent tier (light 60%, regular 30%, heavy 10%).  The
+  tier sets an annual order rate (about 2.4, 7 and 16 orders a year), a
+  typical order value (about 35, 58 and 70 currency units), and a median
+  active lifetime (about 6, 14 and 30 months).  Every one of those is noisy at
+  the customer level; the tier only moves the centre.  The rate uses a gamma
+  multiplier and the order value a lognormal one, so some light buyers are
+  frequent and some heavy buyers are quiet.
+* Orders follow a Poisson process over the customer's active life, starting
+  at signup.  The rate is multiplied by a monthly seasonal index (November and
+  December are the peak, summer is mildly quiet).  Customers stop buying when
+  their active lifetime ends; the lifetime is Weibull with shape 1 (that is,
+  exponential), so short and long lives both occur.
+* Order values are lognormal around the customer's typical value, with a mild
+  price trend over the period and a 5.00 minimum.
+* The order file is a two-year export (2024-01-01 to 2025-12-31).  Customers
+  who signed up before the export and stopped buying before it are not in the
+  customer file, so every listed customer has at least one order in the
+  export.  That is a property of the export, not a segment rule.
 """
 
 from __future__ import annotations
@@ -49,29 +57,32 @@ N_CUSTOMERS = 1000
 START = dt.date(2024, 1, 1)
 END = dt.date(2025, 12, 31)
 SIGNUP_START = dt.date(2023, 6, 1)
-HEAVY_SIGNUP_CUTOFF = dt.date(2024, 9, 30)
-REGULAR_SIGNUP_CUTOFF = dt.date(2025, 6, 30)
-REGULAR_LAST_ORDER_CAP = dt.date(2025, 9, 22)  # 100 days before END
 ANALYSIS_DATE = dt.date(2026, 1, 1)
 
 TIERS = ("light", "regular", "heavy")
 TIER_PROBABILITIES = (0.60, 0.30, 0.10)
 
-# Orders per year and average order value by latent tier.
-ANNUAL_ORDER_RATE = {"light": 15.0, "regular": 5.0, "heavy": 30.0}
-AVERAGE_ORDER_VALUE = {"light": 4.0, "regular": 100.0, "heavy": 200.0}
-ACTIVE_LIFE_DAYS = {"light": 300.0, "regular": 300.0, "heavy": 3000.0}
+# Plain behavioural parameters.  The tier moves the centre; customer-level
+# noise decides where each person actually lands.
+ANNUAL_ORDER_RATE = {"light": 2.4, "regular": 7.0, "heavy": 16.0}
+TYPICAL_ORDER_VALUE = {"light": 35.0, "regular": 58.0, "heavy": 70.0}
+MEDIAN_ACTIVE_DAYS = {"light": 183.0, "regular": 426.0, "heavy": 913.0}
 
-# Variation in the annual rate and in the customer's average order value.
-RATE_SIGMA = {"light": 0.10, "regular": 0.30, "heavy": 0.10}
-AOV_SIGMA = {"light": 0.07, "regular": 0.07, "heavy": 0.07}
-AOV_LIFE_SLOPE = {"light": 0.0, "regular": 0.5, "heavy": 0.0}
-ORDER_VALUE_SIGMA = 0.18
+# Customer-level gamma noise on the order rate (mean 1) and lognormal noise on
+# the customer's typical order value.
+RATE_GAMMA_SHAPE = 1.0
+CUSTOMER_VALUE_SIGMA = 0.30
+ORDER_VALUE_SIGMA = 0.35
+LIFE_WEIBULL_SHAPE = 1.0
 
-# Seasonal index, January to December.  Nov-Dec average about 1.7x.
-MONTH_FACTOR = np.array(
-    [0.95, 0.88, 0.98, 0.97, 0.92, 0.82, 0.76, 0.78, 0.92, 1.02, 1.60, 1.55]
+MIN_ORDER_VALUE = 5.0
+PRICE_TREND = 0.07  # +7% over the two-year export window
+
+# Monthly seasonal index, January to December, normalised to mean 1.
+_MONTH_SEASON = np.array(
+    [0.95, 0.90, 0.98, 1.00, 0.98, 0.88, 0.82, 0.84, 0.95, 1.05, 1.65, 1.60]
 )
+MONTH_FACTOR = _MONTH_SEASON / _MONTH_SEASON.mean()
 
 # Invented names; no real people are represented.
 FIRST_NAMES = [
@@ -101,144 +112,111 @@ def _month_factor(day: dt.date) -> float:
 
 def _invented_names(rng: np.random.Generator) -> list[str]:
     combinations = [(first, last) for first in FIRST_NAMES for last in LAST_NAMES]
-    chosen = rng.permutation(len(combinations))[:N_CUSTOMERS]
+    chosen = rng.permutation(len(combinations))
     return [f"{combinations[i][0]} {combinations[i][1]}" for i in chosen]
 
 
-def _pick_signup_days(rng: np.random.Generator) -> list[dt.date]:
-    days = [
-        SIGNUP_START + dt.timedelta(days=i)
-        for i in range((END - SIGNUP_START).days + 1)
-    ]
+def _pick_signup(rng: np.random.Generator) -> dt.date:
+    """One signup date, a little more likely towards the end of the window."""
     span = (END - SIGNUP_START).days
-    weights = np.array(
-        [1.15 - 0.3 * ((day - SIGNUP_START).days / span) for day in days]
-    )
-    weights = weights / weights.sum()
-    picked = rng.choice(len(days), size=N_CUSTOMERS, p=weights, replace=True)
-    return [days[i] for i in picked]
+    u = float(rng.random())
+    # Invert the linear density w(t) = a + b*t by rejection-free solve.
+    a, b = 0.75, 0.50
+    frac = (-a + np.sqrt(a * a + 2.0 * b * u)) / b
+    return SIGNUP_START + dt.timedelta(days=int(round(frac * span)))
 
 
-def _move_early(
-    rng: np.random.Generator,
-    signup: list[dt.date],
-    tier: np.ndarray,
-    which: str,
-    cutoff: dt.date,
-) -> None:
-    """Move a tier's late signups before ``cutoff`` (in place)."""
-    span = (cutoff - SIGNUP_START).days + 1
-    for cid in range(N_CUSTOMERS):
-        if tier[cid] == which and signup[cid] > cutoff:
-            signup[cid] = SIGNUP_START + dt.timedelta(days=int(rng.integers(0, span)))
+def _active_days(rng: np.random.Generator, tier: str) -> float:
+    """Sample a Weibull active lifetime with the tier's median."""
+    shape = LIFE_WEIBULL_SHAPE
+    scale = MEDIAN_ACTIVE_DAYS[tier] / (np.log(2.0) ** (1.0 / shape))
+    return float(scale * (-np.log(1.0 - rng.random())) ** (1.0 / shape))
 
 
 def _customer_orders(
-    rng: np.random.Generator,
-    tier: str,
-    signup: dt.date,
-    light_habit: bool,
+    rng: np.random.Generator, tier: str, signup: dt.date
 ) -> list[tuple[dt.date, float]]:
-    """Generate one customer's order dates and revenues."""
-    if signup >= START:
-        first = signup + dt.timedelta(days=int(rng.integers(0, 30)))
-    else:
-        first = START + dt.timedelta(days=int(rng.integers(0, 120)))
-    first = min(first, END)
-
-    rate_z = float(rng.normal(0.0, RATE_SIGMA[tier]))
-    rate = ANNUAL_ORDER_RATE[tier] * float(np.exp(rate_z))
-
-    life_z = float(rng.normal(0.0, 0.6))
-    life = ACTIVE_LIFE_DAYS[tier] * float(np.exp(life_z))
-    minimum_life = 1200.0 if tier == "heavy" else 120.0
-    life = float(np.clip(life, minimum_life, 1500.0))
-    last = min(END, first + dt.timedelta(days=int(life)))
-    if tier == "regular":
-        # Regular customers are not the most recent buyers: their window ends
-        # before the last quarter, which gives the mid-recency segments room.
-        last = min(last, REGULAR_LAST_ORDER_CAP)
-        if last < first:
-            last = first
-    exposure = max(1, (last - first).days + 1)
-
-    expected = rate * exposure / 365.0
-    if tier == "light" and not light_habit:
-        count = 1
-    else:
-        count = max(1, int(rng.poisson(max(expected, 0.05))))
-    count = min(count, exposure)
-
-    days = [first + dt.timedelta(days=i) for i in range(exposure)]
-    weights = np.array([_month_factor(day) for day in days], dtype=float)
-    weights = weights / weights.sum()
-    picks = rng.choice(len(days), size=count, replace=False, p=weights)
-    dates = sorted(days[i] for i in picks)
-
-    # Heavy buyers shop right up to the end of the window.
-    if tier == "heavy" and last == END:
-        dates[-1] = END - dt.timedelta(days=int(rng.integers(0, 8)))
-        dates = sorted(set(dates))
-
-    base_aov = 20.0 if (tier == "light" and not light_habit) else AVERAGE_ORDER_VALUE[tier]
-    aov_z = AOV_LIFE_SLOPE[tier] * life_z
-    customer_aov = base_aov * float(
-        np.exp(aov_z + rng.normal(0.0, AOV_SIGMA[tier]))
+    """Simulate one customer's orders from signup until churn."""
+    rate = (
+        ANNUAL_ORDER_RATE[tier]
+        * float(rng.gamma(RATE_GAMMA_SHAPE, 1.0 / RATE_GAMMA_SHAPE))
     )
-    mu = np.log(customer_aov) - ORDER_VALUE_SIGMA**2 / 2.0
-
-    # Prices rise gently over the period, and customers buy slightly larger
-    # baskets as their tenure grows.
-    calendar_uplift = 1.0 + 0.12 * (
-        np.array([(day - START).days for day in dates]) / 730.0
+    customer_value = TYPICAL_ORDER_VALUE[tier] * float(
+        np.exp(rng.normal(0.0, CUSTOMER_VALUE_SIGMA))
     )
-    tenure_uplift = 1.0 + 0.4 * (
-        np.array([(day - first).days for day in dates]) / 730.0
+    churn = signup + dt.timedelta(days=_active_days(rng, tier))
+    last = min(churn, END)
+
+    if signup > END or last < signup:
+        return []
+
+    # The signup purchase is the first order; later orders are a Poisson
+    # process over the remaining active life, shaped by the monthly index.
+    days = [signup + dt.timedelta(days=i) for i in range((last - signup).days + 1)]
+    later_days = days[1:]
+    dates = [signup]
+    if later_days:
+        weights = np.array([_month_factor(day) for day in later_days], dtype=float)
+        expected = rate * float(weights.sum()) / 365.0
+        later = min(int(rng.poisson(max(expected, 0.0))), len(later_days))
+        if later:
+            picks = rng.choice(
+                len(later_days), size=later, replace=False, p=weights / weights.sum()
+            )
+            dates.extend(later_days[i] for i in picks)
+    dates.sort()
+
+    # A mild price trend over the period; order values are lognormal around
+    # the customer's typical value.
+    mu = np.log(customer_value) - ORDER_VALUE_SIGMA**2 / 2.0
+    trend = 1.0 + PRICE_TREND * (
+        np.array([(day - START).days for day in dates], dtype=float) / 730.0
     )
     revenues = np.maximum(
-        1.0,
+        MIN_ORDER_VALUE,
         np.round(
-            rng.lognormal(mu, ORDER_VALUE_SIGMA, size=len(dates))
-            * calendar_uplift
-            * tenure_uplift,
+            rng.lognormal(mu, ORDER_VALUE_SIGMA, size=len(dates)) * trend,
             2,
         ),
     )
-    if tier == "regular":
-        revenues = np.minimum(revenues, 120.0)
     return list(zip(dates, revenues))
 
 
 def build() -> tuple[pd.DataFrame, pd.DataFrame]:
     rng = np.random.default_rng(SEED)
+    names = _invented_names(rng)
 
-    tier = rng.choice(TIERS, size=N_CUSTOMERS, p=TIER_PROBABILITIES)
-    light_habit = rng.random(N_CUSTOMERS) < 0.20
-    signup = _pick_signup_days(rng)
-    _move_early(rng, signup, tier, "heavy", HEAVY_SIGNUP_CUTOFF)
-    _move_early(rng, signup, tier, "regular", REGULAR_SIGNUP_CUTOFF)
-    channel = rng.choice(
-        CHANNELS, size=N_CUSTOMERS, p=CHANNEL_PROBABILITIES
-    )
+    customer_rows: list[tuple[str, str, dt.date, str]] = []
+    order_rows: list[tuple[str, dt.date, float]] = []
+
+    while len(customer_rows) < N_CUSTOMERS:
+        candidate = len(customer_rows) + 1
+        customer_id = f"LQ-C-{candidate:05d}"
+        tier = str(rng.choice(TIERS, p=TIER_PROBABILITIES))
+        signup = _pick_signup(rng)
+        channel = str(rng.choice(CHANNELS, p=CHANNEL_PROBABILITIES))
+        orders = [
+            (day, revenue)
+            for day, revenue in _customer_orders(rng, tier, signup)
+            if START <= day <= END
+        ]
+        if not orders:
+            # The customer file is the set of customers who bought during the
+            # two-year export.  A pre-export customer who churned before it
+            # has no orders and is simply not part of this export.
+            continue
+        customer_rows.append(
+            (customer_id, names[len(customer_rows)], signup, channel)
+        )
+        order_rows.extend(
+            (customer_id, day, revenue) for day, revenue in orders
+        )
 
     customers = pd.DataFrame(
-        {
-            "customer_id": [f"LQ-C-{i + 1:05d}" for i in range(N_CUSTOMERS)],
-            "customer_name": _invented_names(rng),
-            "signup_date": signup,
-            "acquisition_channel": channel,
-        }
+        customer_rows,
+        columns=["customer_id", "customer_name", "signup_date", "acquisition_channel"],
     )
-
-    rows: list[tuple[str, dt.date, float]] = []
-    for cid in range(N_CUSTOMERS):
-        customer_id = f"LQ-C-{cid + 1:05d}"
-        for order_date, revenue in _customer_orders(
-            rng, str(tier[cid]), signup[cid], bool(light_habit[cid])
-        ):
-            rows.append((customer_id, order_date, revenue))
-
-    orders = pd.DataFrame(rows, columns=["customer_id", "order_date", "revenue"])
+    orders = pd.DataFrame(order_rows, columns=["customer_id", "order_date", "revenue"])
     orders = orders.sort_values(
         ["order_date", "customer_id"], kind="mergesort"
     ).reset_index(drop=True)
@@ -246,7 +224,9 @@ def build() -> tuple[pd.DataFrame, pd.DataFrame]:
 
     assert len(orders) == orders["order_id"].nunique()
     assert orders["customer_id"].nunique() == N_CUSTOMERS
-    assert orders["revenue"].min() > 0
+    assert len(customers) == N_CUSTOMERS
+    assert customers["customer_name"].is_unique
+    assert orders["revenue"].min() >= MIN_ORDER_VALUE
     assert orders["order_date"].min() >= START
     assert orders["order_date"].max() <= END
     return customers, orders

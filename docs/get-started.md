@@ -8,9 +8,12 @@ and draws the summary chart. Every printed block comes from
 
 !!! note "Simulated data"
     Lumaquill Online is fictional. The company, the 1,000 customer names and
-    the 8,616 orders are simulated, not real people or real transactions. The
+    the 5,149 orders are simulated, not real people or real transactions. The
     data is released under rfmkit's MIT licence and is generated
-    deterministically by `tools/generate_lumaquill_online.py`.
+    deterministically by `tools/generate_lumaquill_online.py` from a plain
+    customer-behaviour model: signup, a latent buying tier, a Poisson order
+    process with seasonality, and churn. The RFM segments are not inputs to
+    the generator; they emerge from that behaviour.
 
 ## Load the bundled data
 
@@ -19,7 +22,7 @@ and draws the summary chart. Every printed block comes from
 
 --8<-- "_snippets/gs_data.md"
 
-The orders table has 8,616 orders for 1,000 customers between 4 January 2024
+The orders table has 5,149 orders for 1,000 customers between 1 January 2024
 and 31 December 2025. IDs are Lumaquill-style: customers `LQ-C-00001` and
 orders `LQ-O-000001`. The customer table adds an invented name, a signup date
 and an acquisition channel.
@@ -32,9 +35,9 @@ the order id is not treated as extra customer metadata.
 
 --8<-- "_snippets/gs_order.md"
 
-`LQ-C-00001` last ordered 3 days before the analysis date and has 76 orders
-worth 20,499.06, so its RFM score is 555. `recency_days` is a whole-day integer
-column, so it prints as `3`, not `3.0`.
+`LQ-C-00001` last ordered 604 days before the analysis date and has 1 order
+worth 29.90, so its RFM score is 111. `recency_days` is a whole-day integer
+column, so it prints as `604`, not `604.0`.
 
 ## Read the score boundaries
 
@@ -43,9 +46,9 @@ quantiles, as R `rfm` 0.5.1 does. Ties can leave empty bins.
 
 --8<-- "_snippets/gs_threshold.md"
 
-Recency runs from 1 to 717 days and monetary value from 2.78 to 20,499.06. The
-frequency table shows the tie effect: most customers have one order, so three
-automatic frequency bins are empty and the top bin starts at 9 orders.
+Recency runs from 1 to 731 days and monetary value from 7.58 to 9,564.85. The
+frequency cut points are uneven: most customers have one order, the next group
+starts at three orders, and the top bin starts at 6 orders.
 
 ## Score one row per customer
 
@@ -81,7 +84,7 @@ Assign the labels with those rules.
 
 --8<-- "_snippets/gs_segment.md"
 
-The ten rules claim 992 customers and leave 8 in `Others`.
+The ten rules claim all 1,000 customers; no customer falls through to `Others`.
 
 ## Summarise the segments
 
@@ -92,24 +95,27 @@ average order value rounded to two decimal places.
 
 What the store owner learns:
 
-- **Champions** are the engine: 109 customers (10.9%) place 5,537 orders and
-  generate 1,408,933.80, an average order value of 254.46. Reward them and ask
-  for reviews.
-- **Loyal Customers** are a small, valuable group: 36 customers spend 10,022.43
-  at an average order value of 66.82. Their last order is often months old, so
-  a win-back offer is cheaper than acquiring replacements.
-- **Potential Loyalist** is the largest recent group (201 customers), but its
-  average order value is 47.14. A second-purchase nudge is worth more here than
-  a blanket discount.
-- **New Customers** (145) bought recently and mostly once; welcome them and
-  make the second purchase easy.
-- **Can't Lose Them** (61) is the high-value churn group: 95.95 average order
-  value and 29,551.69 of past revenue. This is the list to call first.
-- **Lost** (149) and **About To Sleep** (176) are low-value groups: average
-  order values of 27.95 and 27.11 and only 4,387.38 and 4,826.00 of revenue.
+- **Champions** are the engine: 90 customers (9.0%) place 2,137 orders and
+  generate 158,266.50, an average order value of 74.06. They are recent, buy
+  often and spend the most, so reward them and ask for reviews.
+- **Potential Loyalist** is the largest recent group (320 customers, 1,850
+  orders, an average order value of 57.45). A second-purchase nudge is worth
+  more here than a blanket discount.
+- **Loyal Customers** are a smaller, mid-value group: 72 customers spend
+  8,787.36 at an average order value of 43.50. Their last order is often months
+  old, so a win-back offer is cheaper than acquiring replacements.
+- **New Customers** (84) bought recently and mostly once (85 orders in total);
+  welcome them and make the second purchase easy.
+- **At Risk** (21) and **Can't Lose Them** (30) are the high-value lapsed
+  groups: 14.6 and 3.9 orders per customer and 17,927.99 and 8,599.50 of past
+  revenue. This is the list to call first.
+- **Lost** (148) and **About To Sleep** (177) are low-value groups: average
+  order values of 40.18 and 37.84 and only 6,830.55 and 6,924.59 of revenue.
   Do not spend a large budget here.
-- **Others** (8) has the lowest average order value, 4.25, so the ten rules did
-  not leave a hidden high-value pocket outside the standard segments.
+- **Promising** (29) is small and one-off, but its baskets are large (average
+  order value 95.55), so a second purchase is worth chasing.
+- **Others** is empty: every customer matches one of the ten rules, so the
+  standard segments do not leave a hidden high-value pocket outside them.
 
 ## Plot the summary
 
@@ -119,7 +125,7 @@ What the store owner learns:
 --8<-- "_snippets/gs_plot.md"
 
 The chart sorts the bars by customer count: Potential Loyalist is first and
-Champions fifth.
+Champions fourth.
 
 ## Where next
 

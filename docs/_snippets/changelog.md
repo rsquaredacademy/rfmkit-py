@@ -13,6 +13,10 @@
 - Every example uses R `rfm`'s ten standard segments with the vignette
   thresholds, including `rfm_segment_summary()` for all ten segments plus
   `Others`.
+- Lumaquill Online is now a plain customer-behaviour simulation: signup dates
+  across 2023-2025, a latent light/regular/heavy tier, a Poisson order process
+  with monthly seasonality and customer churn. RFM segments are not inputs and
+  are not steered; they emerge from the generated behaviour.
 
 ## 0.1.0
 

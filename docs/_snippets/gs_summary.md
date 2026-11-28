@@ -6,16 +6,15 @@ print(summary.to_string(index=False))
 ```
 
 ```text { .output }
-           segment  customers  orders    revenue    aov
-    About To Sleep        176     178    4826.00  27.11
-           At Risk          6      87    3427.31  39.39
-   Can't Lose Them         61     308   29551.69  95.95
-         Champions        109    5537 1408933.80 254.46
-              Lost        149     157    4387.38  27.95
-   Loyal Customers         36     150   10022.43  66.82
-    Need Attention         26     303    1368.22   4.52
-     New Customers        145     154    3044.56  19.77
-            Others          8      34     144.63   4.25
-Potential Loyalist        201    1625   76601.14  47.14
-         Promising         83      83    4981.44  60.02
+           segment  customers  orders   revenue   aov
+    About To Sleep        177     183   6924.59 37.84
+           At Risk         21     306  17927.99 58.59
+   Can't Lose Them         30     116   8599.50 74.13
+         Champions         90    2137 158266.50 74.06
+              Lost        148     170   6830.55 40.18
+   Loyal Customers         72     202   8787.36 43.50
+    Need Attention         29      71   2599.09 36.61
+     New Customers         84      85   3254.69 38.29
+Potential Loyalist        320    1850 106279.84 57.45
+         Promising         29      29   2770.84 95.55
 ```

@@ -28,7 +28,7 @@ Score the bundled orders with `rfm_table_order()`.
 
 --8<-- "_snippets/home_table.md"
 
-The first three customers have RFM scores 555, 255 and 345; the component
+The first three customers have RFM scores 111, 544 and 411; the component
 scores run recency, frequency and monetary, then `rfm_score` combines them.
 `recency_days` is a whole-day integer column.
 
@@ -37,9 +37,9 @@ Label the top customers with `rfm_segment()` and summarise them with
 
 --8<-- "_snippets/home_segments.md"
 
-The ten standard R `rfm` segments claim 992 customers. Champions alone has
-109 customers generating 1,408,933.80 from 5,537 orders, while the 8 customers
-left in `Others` have the lowest average order value, 4.25. The [segment
+The ten standard R `rfm` segments claim all 1,000 customers. Champions alone
+has 90 customers generating 158,266.50 from 2,137 orders, while no customer
+falls outside the ten rules, so `Others` is empty. The [segment
 table](get-started.md#assign-segment-labels) is defined once on Get started.
 
 ## Next steps
