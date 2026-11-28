@@ -46,6 +46,16 @@ SNIPPETS = ROOT / "docs" / "_snippets"
 IMAGES = ROOT / "docs" / "assets" / "images"
 IMAGE_NAME = "segment-summary.png"
 
+# The recommended six segments: recency score x combined FM score.
+SIX_NAMES = [
+    "Champions",
+    "Loyal",
+    "New / promising",
+    "Needs attention",
+    "At risk (high value)",
+    "Lost / hibernating",
+]
+
 # R rfm's ten standard segments, with the vignette thresholds.
 SEGMENT_NAMES = [
     "Champions",
@@ -68,7 +78,7 @@ MONETARY_UPPER = [5, 5, 4, 5, 5, 5, 5, 5, 4, 5]
 
 
 def _segments_code() -> str:
-    """Return the ten-segment call used by every example."""
+    """Return the ten-segment call used by the classic example."""
     names = ",\n        ".join(f'"{name}"' for name in SEGMENT_NAMES)
     return (
         "segments = rfm_segment(\n"
@@ -86,8 +96,58 @@ def _segments_code() -> str:
     )
 
 
+def _six_segment_code() -> str:
+    """Return the six-segment step that runs on the scored table."""
+    names = ",\n        ".join(f'"{name}"' for name in SIX_NAMES)
+    return (
+        "import numpy as np\n"
+        "\n"
+        "segments = table.rfm.copy()\n"
+        "segments[\"fm\"] = np.round(\n"
+        "    (segments[\"frequency_score\"] + segments[\"monetary_score\"]) / 2\n"
+        ").astype(int)\n"
+        "\n"
+        "r, fm = segments[\"recency_score\"], segments[\"fm\"]\n"
+        "segments[\"segment\"] = np.select(\n"
+        "    [\n"
+        "        (r >= 4) & (fm >= 4),  # Champions\n"
+        "        ((r == 3) & (fm >= 4)) | ((r >= 4) & (fm == 3)),  # Loyal\n"
+        "        (r >= 4) & (fm <= 2),  # New / promising\n"
+        "        (r == 3) & (fm <= 3),  # Needs attention\n"
+        "        (r <= 2) & (fm >= 3),  # At risk (high value)\n"
+        "        (r <= 2) & (fm <= 2),  # Lost / hibernating\n"
+        "    ],\n"
+        "    [\n"
+        f"        {names},\n"
+        "    ],\n"
+        "    default=\"\",\n"
+        ")\n"
+        "assert (segments[\"segment\"] != \"\").all()"
+    )
+
+
+SIX_ORDER_PRINT = """\
+print(
+    summary.set_index("segment")
+    .loc[
+        [
+            "Champions",
+            "Loyal",
+            "New / promising",
+            "Needs attention",
+            "At risk (high value)",
+            "Lost / hibernating",
+        ]
+    ]
+    .reset_index()
+    .to_string(index=False)
+)
+"""
+
+
 def render(name: str, code: str, namespace: dict[str, Any]) -> None:
     """Run ``code``, capture stdout, and write the code/output snippet."""
+    code = code.replace("SIX = _six_segment_code()", _six_segment_code())
     code = code.replace("SEGMENTS = _segments_code()", _segments_code())
     buffer = io.StringIO()
     with contextlib.redirect_stdout(buffer):
@@ -166,12 +226,12 @@ print(
 """
 
 HOME_SEGMENTS = """\
-from rfmkit import rfm_segment, rfm_segment_summary
+from rfmkit import rfm_segment_summary
 
-SEGMENTS = _segments_code()
+SIX = _six_segment_code()
 
-print(rfm_segment_summary(segments).to_string(index=False))
-"""
+summary = rfm_segment_summary(segments)
+""" + SIX_ORDER_PRINT
 
 GS_DATA = """\
 import pandas as pd
@@ -267,9 +327,7 @@ print(
 """
 
 GS_SEGMENT = """\
-from rfmkit import rfm_segment
-
-SEGMENTS = _segments_code()
+SIX = _six_segment_code()
 
 print(segments["segment"].value_counts().to_string())
 """
@@ -278,8 +336,23 @@ GS_SUMMARY = """\
 from rfmkit import rfm_segment_summary
 
 summary = rfm_segment_summary(segments)
-print(summary.to_string(index=False))
+""" + SIX_ORDER_PRINT
+
+GS_SEGMENT10 = """\
+from rfmkit import rfm_segment
+
+SEGMENTS = _segments_code()
+
+print(segments["segment"].value_counts().to_string())
 """
+
+GS_SUMMARY10 = """\
+from rfmkit import rfm_segment_summary
+
+classic_summary = rfm_segment_summary(segments)
+print(classic_summary.to_string(index=False))
+"""
+
 
 GS_PLOT = """\
 from rfmkit import rfm_plot_segment_summary
@@ -336,6 +409,8 @@ def main() -> None:
     render("gs_segment", GS_SEGMENT, namespace)
     render("gs_summary", GS_SUMMARY, namespace)
     render_figure("gs_plot", GS_PLOT, namespace)
+    render("gs_segment10", GS_SEGMENT10, namespace)
+    render("gs_summary10", GS_SUMMARY10, namespace)
     write_changelog()
 
     print(f"wrote {len(list(SNIPPETS.glob('*.md')))} snippets and {IMAGE_NAME}")

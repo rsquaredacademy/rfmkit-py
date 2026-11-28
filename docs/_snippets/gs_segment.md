@@ -1,41 +1,42 @@
 ```python
-from rfmkit import rfm_segment
+import numpy as np
 
-segments = rfm_segment(
-    table,
-    segment_names=[
-        "Champions",
-        "Potential Loyalist",
-        "Loyal Customers",
-        "Promising",
-        "New Customers",
-        "Can't Lose Them",
-        "At Risk",
-        "Need Attention",
-        "About To Sleep",
-        "Lost",
+segments = table.rfm.copy()
+segments["fm"] = np.round(
+    (segments["frequency_score"] + segments["monetary_score"]) / 2
+).astype(int)
+
+r, fm = segments["recency_score"], segments["fm"]
+segments["segment"] = np.select(
+    [
+        (r >= 4) & (fm >= 4),  # Champions
+        ((r == 3) & (fm >= 4)) | ((r >= 4) & (fm == 3)),  # Loyal
+        (r >= 4) & (fm <= 2),  # New / promising
+        (r == 3) & (fm <= 3),  # Needs attention
+        (r <= 2) & (fm >= 3),  # At risk (high value)
+        (r <= 2) & (fm <= 2),  # Lost / hibernating
     ],
-    recency_lower=[5, 3, 2, 3, 4, 1, 1, 1, 2, 1],
-    recency_upper=[5, 5, 4, 4, 5, 2, 2, 3, 3, 1],
-    frequency_lower=[5, 3, 2, 1, 1, 3, 2, 3, 1, 1],
-    frequency_upper=[5, 5, 4, 3, 3, 4, 5, 5, 3, 5],
-    monetary_lower=[5, 2, 2, 3, 1, 4, 4, 3, 1, 1],
-    monetary_upper=[5, 5, 4, 5, 5, 5, 5, 5, 4, 5],
+    [
+        "Champions",
+        "Loyal",
+        "New / promising",
+        "Needs attention",
+        "At risk (high value)",
+        "Lost / hibernating",
+    ],
+    default="",
 )
+assert (segments["segment"] != "").all()
 
 print(segments["segment"].value_counts().to_string())
 ```
 
 ```text { .output }
 segment
-Potential Loyalist    320
-Loyal Customers       157
-Lost                  144
-About To Sleep        131
-New Customers          77
-Champions              72
-At Risk                34
-Can't Lose Them        32
-Need Attention         27
-Promising               6
+Lost / hibernating      241
+Champions               239
+At risk (high value)    159
+Needs attention         133
+New / promising         116
+Loyal                   112
 ```

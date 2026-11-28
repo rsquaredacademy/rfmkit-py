@@ -38,30 +38,54 @@ customer_id  recency_days  transaction_count    amount  recency_score  frequency
  LQ-C-00003            56                  4     96.06              4                3               3        433
 ```
 
-Segment the scored customers with R rfm's ten standard segments and summarise
-the result. The thresholds are the ones in the R rfm vignette; the full table
-is on the [Get started](https://rfmkit.rsquaredacademy.com/get-started/)
-page.
+Lead with the recommended six segments: the recency score crossed with a
+combined frequency-monetary score, `fm = round((F + M) / 2)`. R `round()`
+rounds halves to even, and `numpy.round` matches it. The six rules cover all 25
+R x FM cells exactly once, so every customer lands in one segment and there are
+no `Others`.
 
 ```python
-from rfmkit import rfm_segment, rfm_segment_summary
+import numpy as np
+from rfmkit import rfm_segment_summary
 
-segments = rfm_segment(
-    table,
-    segment_names=[
-        "Champions", "Potential Loyalist", "Loyal Customers", "Promising",
-        "New Customers", "Can't Lose Them", "At Risk", "Need Attention",
-        "About To Sleep", "Lost",
+segments = table.rfm.copy()
+segments["fm"] = np.round(
+    (segments["frequency_score"] + segments["monetary_score"]) / 2
+).astype(int)
+
+r, fm = segments["recency_score"], segments["fm"]
+segments["segment"] = np.select(
+    [
+        (r >= 4) & (fm >= 4),                             # Champions
+        ((r == 3) & (fm >= 4)) | ((r >= 4) & (fm == 3)),  # Loyal
+        (r >= 4) & (fm <= 2),                             # New / promising
+        (r == 3) & (fm <= 3),                             # Needs attention
+        (r <= 2) & (fm >= 3),                             # At risk (high value)
+        (r <= 2) & (fm <= 2),                             # Lost / hibernating
     ],
-    recency_lower=[5, 3, 2, 3, 4, 1, 1, 1, 2, 1],
-    recency_upper=[5, 5, 4, 4, 5, 2, 2, 3, 3, 1],
-    frequency_lower=[5, 3, 2, 1, 1, 3, 2, 3, 1, 1],
-    frequency_upper=[5, 5, 4, 3, 3, 4, 5, 5, 3, 5],
-    monetary_lower=[5, 2, 2, 3, 1, 4, 4, 3, 1, 1],
-    monetary_upper=[5, 5, 4, 5, 5, 5, 5, 5, 4, 5],
+    [
+        "Champions", "Loyal", "New / promising", "Needs attention",
+        "At risk (high value)", "Lost / hibernating",
+    ],
+    default="",
 )
-print(rfm_segment_summary(segments))
+
+print(rfm_segment_summary(segments).to_string(index=False))
 ```
+
+```text
+             segment  customers  orders   revenue   aov
+At risk (high value)        159     965  49681.35 51.48
+           Champions        239    2666 162543.16 60.97
+  Lost / hibernating        241     339  13035.42 38.45
+               Loyal        112     711  39762.22 55.92
+     Needs attention        133     247   9553.46 38.68
+     New / promising        116     190   7873.29 41.44
+```
+
+The full rule table, the store-owner readings and the chart are on the
+[Get started](https://rfmkit.rsquaredacademy.com/get-started/) page. R
+`rfm`'s classic ten segments are kept there as Example 2.
 
 `rfmkit.load_orders()` ships Lumaquill Online, a simulated two-year order
 history for 1,000 invented customers and 5,118 orders. `load_customers()` ships

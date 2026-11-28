@@ -1,3 +1,11 @@
+## Unreleased
+
+- Documentation now leads with a six-segment scheme: the recency score crossed
+  with a combined frequency-monetary score, `FM = round((F + M) / 2)`. The six
+  rules cover all 25 R x FM cells exactly once, so there are no overlaps and no
+  `Others`. R `rfm`'s classic ten segments move to Example 2, with a note on
+  their overlapping rules and order dependence. No public API change.
+
 ## 0.1.1
 
 - The project links (source code, issues) now point to the package's public repository, github.com/rsquaredacademy/rfmkit-py.

@@ -2,8 +2,9 @@
 
 This walk-through uses the bundled Lumaquill Online data: the simulated online
 store of the fictional Lumaquill retail chain. It loads the two tables, scores
-the orders two ways, labels the ten standard R `rfm` segments, summarises them
-and draws the summary chart. Every printed block comes from
+the orders two ways and leads with the recommended six-segment scheme: the
+recency score crossed with a combined frequency-monetary score. R `rfm`'s
+classic ten segments follow as Example 2. Every printed block comes from
 `tools/build_docs_examples.py`, so the numbers are real.
 
 !!! note "Simulated data"
@@ -60,12 +61,78 @@ aggregates the orders first.
 The customer path gives the same scores as the order path, and it keeps
 `recency_date` as a trailing column because the recency input was a date.
 
-## Assign segment labels
+## Assign the six segments
 
-`rfm_segment()` applies rules in order and the first match wins. Each bound is
-inclusive on both ends, and customers that no rule claims become `Others`.
-These are R `rfm`'s ten standard segments and the thresholds from its vignette;
-they are defined once here and reused by every example.
+The recommended scheme crosses the recency score with a combined
+frequency-monetary score, `fm = round((F + M) / 2)`. R's `round()` rounds
+halves to even and `numpy.round` matches it; on this data 341 customers sit
+exactly on a half. The six rules cover all 25 R x FM cells exactly once, so
+every customer lands in exactly one segment and there are no `Others`.
+
+| Segment | Rule | Action |
+| --- | --- | --- |
+| Champions | R 4–5 and FM 4–5 | Reward them: early access, referrals; no discounts needed |
+| Loyal | R 3 and FM 4–5, or R 4–5 and FM 3 | Cross-sell, loyalty perks, move them up to Champions |
+| New / promising | R 4–5 and FM 1–2 | Onboarding and a second-purchase nudge |
+| Needs attention | R 3 and FM 1–3 | A timely reminder and a light offer |
+| At risk (high value) | R 1–2 and FM 3–5 | Win-back: personal outreach, the strongest offer |
+| Lost / hibernating | R 1–2 and FM 1–2 | Low-cost reactivation, or suppress to save spend |
+
+Build `fm` on the `rfm_table_order()` result and map (R, FM) to the segment with
+a small `numpy.select` step.
+
+--8<-- "_snippets/gs_segment.md"
+
+`rfm_segment_summary()` takes the labelled frame and counts customers and
+orders, adds up revenue and rounds average order value to two decimal places.
+
+--8<-- "_snippets/gs_summary.md"
+
+What the store owner learns:
+
+- **Champions** are 239 customers (23.9%) and 57.5% of revenue: 162,543.16 in
+  total, 680.10 per customer and an average order value of 60.97. Their last
+  order is a median 18 days old, so reward them with early access and referrals
+  rather than discounts.
+- **Loyal** are 112 customers (11.2%) and 14.1% of revenue, 355.02 each, with a
+  median last order 88 days ago. Cross-sell and give them a reason to move up
+  to Champions.
+- **New / promising** are 116 customers (11.6%) but only 2.8% of revenue; they
+  bought recently (median 27.5 days) and their average order is 41.44. Onboard
+  them and nudge the second purchase.
+- **Needs attention** are 133 customers (13.3%) and 3.4% of revenue, with a
+  median last order 151 days ago. A timely reminder and a light offer is the
+  right spend.
+- **At risk (high value)** are 159 customers (15.9%) and 17.6% of revenue:
+  49,681.35 in total, 312.46 per customer, but their last order is a median
+  391 days old. This is the win-back list: personal outreach and the strongest
+  offer.
+- **Lost / hibernating** are the largest group at 241 customers (24.1%) but
+  only 4.6% of revenue, 54.09 each and a median last order 472 days ago. Use
+  low-cost reactivation, or suppress them to save spend.
+
+Every segment is at least 11% of customers, and value falls in the order of the
+names, so each row carries one clear action.
+
+## Plot the summary
+
+`rfm_plot_segment_summary()` draws a matplotlib bar chart and returns the
+`Axes`, so you can add your own labels or save it to any format.
+
+--8<-- "_snippets/gs_plot.md"
+
+The chart sorts the bars by customer count: Lost / hibernating is first (241)
+and Champions second (239); Loyal is last (112).
+
+## Example 2: R rfm's standard segments
+
+R `rfm`'s vignette defines ten segments on the three separate score boxes, and
+`rfm_segment()` applies them in order with the first match winning. The ten
+rules overlap in 58 of the 125 R x F x M score cells, so list order matters:
+"Potential Loyalist" covers many high-frequency, high-monetary customers
+because it is listed second with a wide box (R 3–5, F 3–5, M 2–5). Each bound
+below is inclusive on both ends, and customers that no rule claims become
+`Others`.
 
 | Segment | Description | Recency score | Frequency score | Monetary score |
 | --- | --- | --- | --- | --- |
@@ -82,16 +149,11 @@ they are defined once here and reused by every example.
 
 Assign the labels with those rules.
 
---8<-- "_snippets/gs_segment.md"
+--8<-- "_snippets/gs_segment10.md"
 
 The ten rules claim all 1,000 customers; no customer falls through to `Others`.
 
-## Summarise the segments
-
-`rfm_segment_summary()` counts customers and orders and adds up revenue, with
-average order value rounded to two decimal places.
-
---8<-- "_snippets/gs_summary.md"
+--8<-- "_snippets/gs_summary10.md"
 
 What the store owner learns:
 
@@ -105,12 +167,13 @@ What the store owner learns:
   second-purchase nudge is worth more here than a blanket discount.
 - **Loyal Customers** are a smaller, mid-value group: 157 customers spend
   23,220.46 at an average order value of 45.00, which is 147.90 per customer.
-  Their last order is a median 277 days old (about nine months). R checks
-  Potential Loyalist first, and its recency 3–5, frequency 3–5, monetary 2–5
-  rule takes the recent frequent buyers; Loyal Customers (recency 2–4,
-  frequency 2–4, monetary 2–4) is what is left — mid-value customers who have
-  been quiet for around nine months. That is why they earn less per customer
-  than Potential Loyalist (384.52) and At Risk (622.07).
+  Their last order is a median 277 days old (about nine months). Potential
+  Loyalist is listed second and its wide box (recency 3–5, frequency 3–5,
+  monetary 2–5) claims many high-value customers before later rules see them;
+  Loyal Customers (recency 2–4, frequency 2–4, monetary 2–4) is what is left —
+  mid-value customers who have been quiet for around nine months. That is why
+  they earn less per customer than Potential Loyalist (384.52) and At Risk
+  (622.07).
 - **New Customers** (77) bought recently and mostly once (98 orders in total);
   their first order is a median 34 days old. Welcome them and make the second
   purchase easy.
@@ -136,16 +199,6 @@ What the store owner learns:
   a year and a half.
 - **Others** is empty: every customer matches one of the ten rules, so the
   standard segments do not leave a hidden high-value pocket outside them.
-
-## Plot the summary
-
-`rfm_plot_segment_summary()` draws a matplotlib bar chart and returns the
-`Axes`, so you can add your own labels or save it to any format.
-
---8<-- "_snippets/gs_plot.md"
-
-The chart sorts the bars by customer count: Potential Loyalist is first and
-Champions sixth.
 
 ## Where next
 

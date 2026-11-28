@@ -81,6 +81,11 @@ def rfm_segment(
     Rules are applied in order, first match wins, and every range is inclusive
     on both ends.  Customers that no rule claims become ``"Others"``.
 
+    This function applies the boxes you give it.  The Get started guide shows
+    the recommended six-segment scheme, which crosses the recency score with
+    ``round((frequency + monetary) / 2)``, as a small pandas step on the
+    scored table.
+
     Parameters
     ----------
     table : RFMTable, DataFrame or mapping
@@ -173,6 +178,10 @@ def rfm_segment(
 
 def rfm_segment_summary(segments: pd.DataFrame) -> pd.DataFrame:
     """Summarise customers, orders, revenue and average order value by segment.
+
+    The frame only needs ``segment``, ``transaction_count`` and ``amount``, so
+    it also accepts a six-segment label column added to the scored table (see
+    the Get started guide).
 
     Parameters
     ----------
