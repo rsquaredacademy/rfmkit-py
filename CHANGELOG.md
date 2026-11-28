@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- The project links (source code, issues) now point to the package's public repository, github.com/rsquaredacademy/rfmkit-py.
+- Documentation site at rfmkit.rsquaredacademy.com.
+- No change to the functions or their results.
+
 ## 0.1.0
 
 - First release.

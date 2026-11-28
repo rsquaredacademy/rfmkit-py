@@ -9,7 +9,7 @@ from .plot import rfm_plot_segment_summary
 from .segment import rfm_segment, rfm_segment_summary
 from .table import RFMTable, rfm_table_customer, rfm_table_order
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "RFMTable",
