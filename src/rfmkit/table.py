@@ -24,9 +24,10 @@ class RFMTable:
     rfm : pandas.DataFrame
         One row per customer with ``customer_id``, ``recency_days``,
         ``transaction_count``, ``amount``, the three component scores and
-        ``rfm_score``.  ``rfm_score`` is ``int64``, or nullable ``Int64`` when
-        any component score is missing, like the component score columns.  The
-        order path can also carry constant extra columns.
+        ``rfm_score``.  ``recency_days``, the counts and the scores are
+        integers: ``int64`` when every value is present and pandas nullable
+        ``Int64`` when any value is missing.  The order path can also carry
+        constant extra columns.
     threshold : pandas.DataFrame
         Display-only interval bounds (``*_lower`` and ``*_upper``), NaN-padded
         to the longest dimension.
@@ -41,7 +42,7 @@ class RFMTable:
     >>> from rfmkit import load_orders, rfm_table_order
     >>> orders = load_orders()
     >>> table = rfm_table_order(
-    ...     orders,
+    ...     orders[["customer_id", "order_date", "revenue"]],
     ...     "customer_id",
     ...     "order_date",
     ...     "revenue",
@@ -96,7 +97,7 @@ def empty_table(
     rfm = pd.DataFrame(
         {
             "customer_id": pd.Series(dtype=object),
-            "recency_days": pd.Series(dtype="float64"),
+            "recency_days": pd.Series(dtype="int64"),
             "transaction_count": pd.Series(dtype="int64"),
             "amount": pd.Series(dtype="float64"),
             "recency_score": pd.Series(dtype="int64"),
@@ -283,7 +284,7 @@ def rfm_table_order(
     >>> from rfmkit import load_orders, rfm_table_order
     >>> orders = load_orders()
     >>> table = rfm_table_order(
-    ...     orders,
+    ...     orders[["customer_id", "order_date", "revenue"]],
     ...     "customer_id",
     ...     "order_date",
     ...     "revenue",
@@ -331,7 +332,7 @@ def rfm_table_order(
     core = pd.DataFrame(
         {
             "customer_id": agg[customer_id],
-            "recency_days": recency.astype("float64"),
+            "recency_days": _utils.integer_days(recency, "recency_days"),
             "transaction_count": pd.Series(
                 agg["transaction_count"].to_numpy(dtype=np.int64), dtype="int64"
             ),
@@ -443,16 +444,18 @@ def rfm_table_customer(
     extra_recency_date: str | None = None
     if pd.api.types.is_numeric_dtype(recency_series.dtype):
         _utils.require_numeric(recency_series, recency)
-        recency_days = recency_series.astype("float64")
+        recency_days = _utils.integer_days(recency_series, "recency_days")
     else:
         dates = _utils.date_column(recency_series, recency)
-        recency_days = _utils.days_between(ad, dates)
+        recency_days = _utils.integer_days(
+            _utils.days_between(ad, dates), "recency_days"
+        )
         extra_recency_date = recency
 
     core = pd.DataFrame(
         {
             "customer_id": data[customer_id].to_numpy(),
-            "recency_days": np.asarray(recency_days, dtype=np.float64),
+            "recency_days": recency_days.set_axis(data.index),
             "transaction_count": counts.to_numpy(dtype="float64", na_value=np.nan),
             "amount": np.asarray(data[total_revenue]),
         },

@@ -7,7 +7,8 @@ with real output for every function.
 
 | Object | Purpose |
 | --- | --- |
-| [`load_orders()`](load-orders.md) | Load the bundled synthetic order table. |
+| [`load_orders()`](load-orders.md) | Load the bundled Lumaquill Online order table. |
+| [`load_customers()`](load-customers.md) | Load the matching customer table. |
 | [`rfm_table_order()`](rfm-table-order.md) | Score one row per order. |
 | [`rfm_table_customer()`](rfm-table-customer.md) | Score one row per customer. |
 | [`rfm_segment()`](rfm-segment.md) | Assign segment labels to scored customers. |

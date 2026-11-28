@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rfmkit"
-version = "0.1.0"
+version = "0.1.1"
 description = "Recency, frequency and monetary (RFM) analysis in pure pandas and matplotlib."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -45,8 +45,8 @@ docs = [
 [project.urls]
 Homepage = "https://rfmkit.rsquaredacademy.com"
 Documentation = "https://rfmkit.rsquaredacademy.com"
-Repository = "https://github.com/rsquaredacademy/rfmkit"
-Issues = "https://github.com/rsquaredacademy/rfmkit/issues"
+Repository = "https://github.com/rsquaredacademy/rfmkit-py"
+Issues = "https://github.com/rsquaredacademy/rfmkit-py/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rfmkit"]
@@ -65,6 +65,7 @@ include = [
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
 addopts = "-ra"
 
 [tool.coverage.run]

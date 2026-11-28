@@ -1,0 +1,70 @@
+{% extends "main.html" %}
+
+{% block htmltitle %}
+  <title>Page not found • {{ config.site_name }}</title>
+{% endblock %}
+
+{% block extrahead %}
+  {{ super() }}
+  <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block header %}
+<header class="rsa-404-header">
+  <div class="rsa-404-inner">
+    <a class="rsa-brand" href="{{ nav.homepage.url | url }}">
+      <span class="rsa-brand-mark" aria-hidden="true">R</span>
+      <span class="rsa-brand-text">Rsquared Academy</span>
+    </a>
+    <nav class="rsa-404-nav" aria-label="Site links">
+      <a href="{{ nav.homepage.url | url }}">Home</a>
+      <a href="{{ 'reference/' | url }}">Reference</a>
+      <button type="button" class="rsa-chip rsa-404-theme" data-rsa-md-theme-toggle>Theme</button>
+    </nav>
+  </div>
+</header>
+{% endblock %}
+
+{% block tabs %}{% endblock %}
+
+{% block site_nav %}{% endblock %}
+
+{% block container %}
+  <main class="rsa-404-main" id="main">
+    {{ self.content() }}
+  </main>
+{% endblock %}
+
+{% block content %}
+  <div class="rsa-404-wrap">
+    <div class="rsa-404-code">404</div>
+    <h1>This page is not in the package</h1>
+    <p>The URL may be outdated, or the topic may have moved. Try the function reference or a guide instead.</p>
+    <div class="rsa-404-actions">
+      <a class="rsa-btn rsa-btn-primary" href="{{ nav.homepage.url | url }}">Back to the package</a>
+      <a class="rsa-btn rsa-btn-secondary" href="{{ 'reference/' | url }}">Function reference</a>
+    </div>
+    <nav class="rsa-404-quick" aria-label="Site links">
+      <a href="{{ 'get-started/' | url }}">Get started</a>
+      <a href="{{ 'differences-from-r/' | url }}">Differences from R</a>
+      <a href="{{ 'changelog/' | url }}">Changelog</a>
+    </nav>
+  </div>
+{% endblock %}
+
+{% block footer %}
+<footer class="rsa-404-footer">
+  <div class="rsa-404-inner">
+    <div>
+      <strong>Rsquared Academy</strong><br>
+      Made by Rsquared Academy — interactive data courses.
+    </div>
+    <div data-rsa-signup
+         data-site="rfmkit"
+         data-heading="Get package updates"
+         data-text="New releases, tutorials and course updates. Free."
+         data-button="Subscribe"
+         data-privacy-url="https://www.rsquaredacademy.com/privacy-policy.html"></div>
+  </div>
+</footer>
+{% endblock %}

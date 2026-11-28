@@ -1,18 +1,111 @@
 {% extends "base.html" %}
 
+{% set is_home = page.is_homepage if page else false %}
+{% block htmltitle %}
+  {% if is_home %}
+    <title>{{ config.site_name }} • {{ config.site_description }}</title>
+  {% elif page and page.title %}
+    <title>{{ page.title | striptags }} • {{ config.site_name }}</title>
+  {% else %}
+    <title>{{ config.site_name }}</title>
+  {% endif %}
+{% endblock %}
+
+{% block site_meta %}
+  {{ super() }}
+  {% set og_title = config.site_name if is_home else (page.title | striptags ~ ' • ' ~ config.site_name if page and page.title else config.site_name) %}
+  {% set og_description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+  {% set og_url = page.canonical_url if page and page.canonical_url else config.site_url %}
+  {% set og_image = config.site_url ~ 'assets/og/og-image.png' %}
+  {% if not page %}
+    <link rel="canonical" href="{{ config.site_url }}">
+  {% endif %}
+  <meta name="theme-color" content="#2563eb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ config.site_name }}">
+  <meta property="og:title" content="{{ og_title }}">
+  <meta property="og:description" content="{{ og_description }}">
+  <meta property="og:url" content="{{ og_url }}">
+  <meta property="og:image" content="{{ og_image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="rfmkit — recency, frequency and monetary analysis in pandas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ og_image }}">
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
-  <link rel="icon" href="/assets/favicon/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/favicon/favicon-16.png" type="image/png" sizes="16x16">
-  <link rel="icon" href="/assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/assets/favicon/apple-touch-icon.png" sizes="180x180">
-  <link rel="manifest" href="/assets/favicon/site.webmanifest">
-  <meta name="theme-color" content="#2563eb">
-  <meta property="og:image" content="https://rfmkit.rsquaredacademy.com/assets/og/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="{{ 'assets/favicon/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="icon" href="{{ 'assets/favicon/favicon-16.png' | url }}" type="image/png" sizes="16x16">
+  <link rel="icon" href="{{ 'assets/favicon/favicon-32.png' | url }}" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ 'assets/favicon/apple-touch-icon.png' | url }}" sizes="180x180">
+  <link rel="manifest" href="{{ 'assets/favicon/site.webmanifest' | url }}">
+
+  <!-- Rsquared Academy site-kit v1.3.0: GA4 + region-based consent + email sign-up. -->
+  <script src="{{ 'assets/rsatemplate/site-kit/rsa-analytics.js' | url }}" data-ga-id="G-2QSPEL5WM6" async></script>
+  <script src="{{ 'assets/rsatemplate/site-kit/rsa-signup.js' | url }}" defer></script>
+  <script src="{{ 'assets/rsatemplate/js/rsatemplate.js' | url }}" defer></script>
+  <script src="{{ 'javascripts/rsalook.js' | url }}" defer></script>
+{% endblock %}
+
+{% block header %}
+  {% include "partials/rsa_header.html" %}
+{% endblock %}
+
+{% block tabs %}{% endblock %}
+
+{% block content %}
+  {% if is_home %}
+    <section class="rsa-hero">
+      <div class="rsa-hero-grid">
+        <div class="rsa-hero-main">
+          <div class="rsa-badges" aria-label="Package status">
+            {% if config.extra.package_version %}<span class="rsa-badge rsa-badge-version">pip v{{ config.extra.package_version }}</span>{% endif %}
+            <span class="rsa-badge">MIT</span>
+            <span class="rsa-badge">Python package</span>
+          </div>
+          <div class="rsa-hero-heading">
+            <h1 class="rsa-hero-title">{{ config.site_name }}</h1>
+          </div>
+          <p class="rsa-hero-desc">{{ config.site_description }}</p>
+          <div class="rsa-hero-actions">
+            <a class="rsa-btn rsa-btn-primary" href="#rsa-quickstart">Get Started</a>
+            <a class="rsa-btn rsa-btn-secondary" href="{{ 'reference/' | url }}">Function Reference</a>
+          </div>
+        </div>
+
+        <aside class="rsa-install-card" id="rsa-install" aria-label="Quick install">
+          <div class="rsa-install-head">
+            <span>Quick Install</span>
+            <span class="rsa-mono">Python &gt;= 3.11</span>
+          </div>
+          <pre class="rsa-install-pre"><code>pip install rfmkit</code></pre>
+          <p class="rsa-install-dev">Bleeding edge: <code>pip install git+https://github.com/rsquaredacademy/rfmkit-py</code></p>
+          <p class="rsa-install-note">Then read the <a href="{{ 'reference/' | url }}">function reference</a> or the <a href="{{ 'get-started/' | url }}">get started guide</a>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <div class="row rsa-home-grid" id="rsa-quickstart">
+      <main id="main" class="rsa-home-main">
+        {{ super() }}
+      </main>
+      <aside class="rsa-home-sidebar">
+        {% include "partials/rsa_course_card.html" %}
+        {% include "partials/rsa_sidebar_links.html" %}
+      </aside>
+    </div>
+  {% else %}
+    <div class="rsa-content{% if page and page.url.startswith('reference/') %} rsa-content--reference{% endif %}">
+      {{ super() }}
+    </div>
+  {% endif %}
+{% endblock %}
+
+{% block footer %}
+  {% include "partials/rsa_footer.html" %}
 {% endblock %}

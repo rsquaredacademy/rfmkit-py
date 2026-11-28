@@ -2,15 +2,29 @@
 from rfmkit import rfm_segment_summary
 
 summary = rfm_segment_summary(segments)
-print(summary.to_string(index=False))
+print(
+    summary.set_index("segment")
+    .loc[
+        [
+            "Champions",
+            "Loyal",
+            "New / promising",
+            "Needs attention",
+            "At risk (high value)",
+            "Lost / hibernating",
+        ]
+    ]
+    .reset_index()
+    .to_string(index=False)
+)
 ```
 
 ```text { .output }
-            segment  customers  orders  revenue   aov
-            At risk        167    1157 50843.38 43.94
-          Champions        154    1404 61519.41 43.82
-        Hibernating        188     371 14139.84 38.11
-    Loyal customers        220    1343 58753.34 43.75
-             Others         48     158  7985.02 50.54
-Potential loyalists        223     567 21902.44 38.63
+             segment  customers  orders   revenue   aov
+           Champions        239    2666 162543.16 60.97
+               Loyal        112     711  39762.22 55.92
+     New / promising        116     190   7873.29 41.44
+     Needs attention        133     247   9553.46 38.68
+At risk (high value)        159     965  49681.35 51.48
+  Lost / hibernating        241     339  13035.42 38.45
 ```

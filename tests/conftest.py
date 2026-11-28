@@ -23,6 +23,7 @@ from rfmkit import (
 FIXTURE_ROOT = Path(__file__).parent / "fixtures" / "rfmkit"
 TOL = 1e-9
 RFM_INTEGER_COLUMNS = (
+    "recency_days",
     "transaction_count",
     "recency_score",
     "frequency_score",

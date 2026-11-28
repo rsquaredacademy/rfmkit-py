@@ -60,6 +60,15 @@ roadmap_muse.md
 # Scratch space for the audit-fix task
 .fx1-tmp/
 
+# Scratch space for the dataset task
+.data-tmp/
+
 # Scratch space for the docs task and the MkDocs build output
 .docs-tmp/
 site/
+
+# Scratch space for the six-segment docs task
+.seg-tmp/
+
+# Scratch space for the rsatemplate-look task
+.rsa-tmp/

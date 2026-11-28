@@ -172,6 +172,24 @@ def days_between(analysis_date: pd.Timestamp, dates: pd.Series) -> pd.Series:
     return delta.dt.total_seconds() / 86400.0
 
 
+def integer_days(values: pd.Series | Any, name: str = "recency_days") -> pd.Series:
+    """Return whole day counts as ``int64`` or nullable ``Int64``.
+
+    Missing values stay missing.  Fractional day counts raise ``ValueError``
+    naming ``name`` because the public column is an integer column.
+    """
+    series = values if isinstance(values, pd.Series) else pd.Series(values)
+    array = series.to_numpy(dtype=float, na_value=np.nan)
+    non_null = array[~np.isnan(array)]
+    if np.any(non_null != np.floor(non_null)):
+        raise ValueError(
+            f"{name} must contain whole days; got a fractional day count"
+        )
+    if np.isnan(array).any():
+        return pd.Series(pd.array(array, dtype="Int64"), index=series.index)
+    return pd.Series(array.astype(np.int64), index=series.index)
+
+
 # ---------------------------------------------------------------------------
 # Numeric input checks
 # ---------------------------------------------------------------------------

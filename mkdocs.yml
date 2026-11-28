@@ -2,11 +2,12 @@ site_name: rfmkit
 site_description: Recency, frequency and monetary analysis in pure pandas and matplotlib.
 site_url: https://rfmkit.rsquaredacademy.com/
 site_author: Rsquared Academy
-repo_url: https://github.com/rsquaredacademy/rfmkit
-repo_name: rsquaredacademy/rfmkit
+repo_url: https://github.com/rsquaredacademy/rfmkit-py
+repo_name: rsquaredacademy/rfmkit-py
 
 exclude_docs: |
   _snippets/
+  assets/rsatemplate/404.html
 
 nav:
   - Home: index.md
@@ -14,6 +15,7 @@ nav:
   - Reference:
       - Overview: reference/index.md
       - load_orders: reference/load-orders.md
+      - load_customers: reference/load-customers.md
       - rfm_table_order: reference/rfm-table-order.md
       - rfm_table_customer: reference/rfm-table-customer.md
       - rfm_segment: reference/rfm-segment.md
@@ -31,19 +33,34 @@ theme:
   logo: assets/logo/rsquared-lockup.svg
   favicon: assets/favicon/favicon.ico
   palette:
-    scheme: default
-    primary: custom
-    accent: custom
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
   features:
     - navigation.sections
     - navigation.top
-    - content.code.copy
     - search.suggest
     - search.highlight
     - toc.follow
 
 extra_css:
+  - assets/rsatemplate/css/tokens.css
+  - assets/rsatemplate/css/rsatemplate.css
+  - assets/rsatemplate/site-kit/rsa-consent.css
+  - assets/rsatemplate/site-kit/rsa-signup.css
   - stylesheets/brand.css
+  - stylesheets/rsalook.css
 
 markdown_extensions:
   - admonition
@@ -90,8 +107,21 @@ plugins:
 copyright: >-
   rfmkit is maintained by <a href="https://www.rsquaredacademy.com">Rsquared
   Academy</a>. Licensed under the <a
-  href="https://github.com/rsquaredacademy/rfmkit/blob/main/LICENSE">MIT
+  href="https://github.com/rsquaredacademy/rfmkit-py/blob/main/LICENSE">MIT
   licence</a>.
 
 extra:
   generator: false
+  # Both course links point at the catalogue until the course pages exist.
+  # Switch either one here (a single line) and the navbar, mobile nav and home
+  # card all follow.
+  courses:
+    rfm:
+      label: Customer segmentation with RFM
+      url: https://www.rsquaredacademy.com/courses
+    python:
+      label: Customer segmentation with Python
+      url: https://www.rsquaredacademy.com/courses
+
+hooks:
+  - tools/mkdocs_hooks.py
