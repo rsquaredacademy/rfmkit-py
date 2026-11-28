@@ -1,0 +1,203 @@
+/* Rsquared Academy brand tokens for MkDocs Material.
+   Values come from F:/web/site-kit/brand/tokens/brand.css. */
+
+:root {
+  --rsq-bg: #ffffff;
+  --rsq-surface: #f6f8fc;
+  --rsq-surface-tint: #eaf1ff;
+  --rsq-ink: #0f172a;
+  --rsq-ink-muted: #475569;
+  --rsq-line: #e2e8f0;
+  --rsq-brand: #2563eb;
+  --rsq-brand-hover: #1d4ed8;
+  --rsq-on-brand: #ffffff;
+  --rsq-link: #1d4ed8;
+  --rsq-code-bg: #0f172a;
+  --rsq-code-ink: #e2e8f0;
+  --rsq-font-display: "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+  --rsq-font-body: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --rsq-font-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+
+  --md-primary-fg-color: var(--rsq-brand);
+  --md-primary-fg-color--light: #3b82f6;
+  --md-primary-fg-color--dark: var(--rsq-brand-hover);
+  --md-primary-bg-color: var(--rsq-on-brand);
+  --md-accent-fg-color: var(--rsq-brand-hover);
+  --md-typeset-a-color: var(--rsq-link);
+  --md-default-fg-color: var(--rsq-ink);
+  --md-default-fg-color--light: var(--rsq-ink-muted);
+  --md-default-fg-color--lighter: #64748b;
+  --md-default-fg-color--lightest: var(--rsq-line);
+  --md-default-bg-color: var(--rsq-bg);
+  --md-code-bg-color: var(--rsq-surface);
+  --md-code-fg-color: var(--rsq-ink);
+  --md-footer-bg-color: var(--rsq-code-bg);
+  --md-footer-bg-color--dark: #0b1327;
+  --md-footer-fg-color: var(--rsq-code-ink);
+  --md-footer-fg-color--light: #cbd5e1;
+  --md-footer-fg-color--lighter: #94a3b8;
+  --md-text-font: var(--rsq-font-body);
+  --md-code-font: var(--rsq-font-mono);
+}
+
+/* A light masthead keeps the supplied lockup, which is for light
+   backgrounds, readable. The brand blue stays on links and focus rings. */
+.md-header,
+.md-tabs {
+  background-color: var(--rsq-bg);
+  color: var(--rsq-ink);
+  border-bottom: 1px solid var(--rsq-line);
+}
+
+.md-header {
+  box-shadow: none;
+}
+
+.md-header__title,
+.md-header__topic {
+  font-family: var(--rsq-font-display);
+  font-weight: 700;
+  color: var(--rsq-ink);
+}
+
+.md-header__button {
+  color: var(--rsq-ink-muted);
+}
+
+.md-header__button:hover {
+  color: var(--rsq-brand);
+}
+
+.md-header__button.md-logo {
+  padding: 0.2rem 0;
+  margin-right: 0.6rem;
+}
+
+/* The brand kit asks for clear space of a quarter of the logo width; the
+   desktop masthead has room for it. */
+@media screen and (min-width: 76.25em) {
+  .md-header__button.md-logo {
+    margin-right: 2.5rem;
+  }
+}
+
+/* The lockup is 850 x 160; 1.9rem tall gives it the 160 px minimum width
+   the brand kit asks for. */
+.md-header__button.md-logo img,
+.md-header__button.md-logo svg {
+  height: 1.9rem;
+  width: auto;
+  max-width: none;
+}
+
+.md-search__form {
+  background-color: var(--rsq-surface);
+  border: 1px solid var(--rsq-line);
+  color: var(--rsq-ink);
+}
+
+.md-search__form:hover {
+  background-color: var(--rsq-surface-tint);
+}
+
+.md-search__input {
+  color: var(--rsq-ink);
+}
+
+.md-search__input::placeholder {
+  color: var(--rsq-ink-muted);
+}
+
+.md-search__icon {
+  color: var(--rsq-ink-muted);
+}
+
+.md-tabs__link {
+  color: var(--rsq-ink-muted);
+  font-weight: 600;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link--active {
+  color: var(--rsq-brand);
+}
+
+.md-tabs__item--active {
+  border-bottom-color: var(--rsq-brand);
+}
+
+.md-typeset {
+  font-size: 0.78rem;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: var(--rsq-font-display);
+  font-weight: 700;
+  color: var(--rsq-ink);
+}
+
+.md-typeset h1 {
+  font-weight: 800;
+}
+
+.md-typeset code {
+  font-family: var(--rsq-font-mono);
+}
+
+.md-typeset pre > code {
+  border-radius: 8px;
+}
+
+/* Executed output keeps the normal code size; wide tables scroll inside
+   their block instead of shrinking the type. */
+.md-typeset .output pre {
+  overflow-x: auto;
+}
+
+.md-typeset .output pre > code {
+  white-space: pre;
+}
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 8px;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--rsq-surface);
+  color: var(--rsq-ink);
+  font-family: var(--rsq-font-display);
+}
+
+.md-typeset table:not([class]) td {
+  border-top-color: var(--rsq-line);
+}
+
+.md-footer {
+  background-color: var(--rsq-code-bg);
+}
+
+.md-footer-meta {
+  background-color: #0b1327;
+}
+
+.md-footer a {
+  color: #bfdbfe;
+}
+
+.md-footer a:hover {
+  color: #ffffff;
+}
+
+/* Show the docstring signature without the heavy "source" chrome. */
+.doc-signature {
+  font-family: var(--rsq-font-mono);
+}
+
+.md-typeset .doc-signature pre > code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

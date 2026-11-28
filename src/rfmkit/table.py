@@ -24,7 +24,9 @@ class RFMTable:
     rfm : pandas.DataFrame
         One row per customer with ``customer_id``, ``recency_days``,
         ``transaction_count``, ``amount``, the three component scores and
-        ``rfm_score``.  The order path can also carry constant extra columns.
+        ``rfm_score``.  ``rfm_score`` is ``int64``, or nullable ``Int64`` when
+        any component score is missing, like the component score columns.  The
+        order path can also carry constant extra columns.
     threshold : pandas.DataFrame
         Display-only interval bounds (``*_lower`` and ``*_upper``), NaN-padded
         to the longest dimension.
@@ -35,10 +37,15 @@ class RFMTable:
 
     Examples
     --------
+    >>> import pandas as pd
     >>> from rfmkit import load_orders, rfm_table_order
     >>> orders = load_orders()
     >>> table = rfm_table_order(
-    ...     orders, "customer_id", "order_date", "revenue", "2026-01-01"
+    ...     orders,
+    ...     "customer_id",
+    ...     "order_date",
+    ...     "revenue",
+    ...     pd.Timestamp("2026-01-01"),
     ... )
     >>> list(table.rfm.columns)[:4]
     ['customer_id', 'recency_days', 'transaction_count', 'amount']
@@ -95,7 +102,7 @@ def empty_table(
             "recency_score": pd.Series(dtype="int64"),
             "frequency_score": pd.Series(dtype="int64"),
             "monetary_score": pd.Series(dtype="int64"),
-            "rfm_score": pd.Series(dtype="float64"),
+            "rfm_score": pd.Series(dtype="int64"),
         }
     )
     threshold = pd.DataFrame(
@@ -171,7 +178,7 @@ def _score(
     else:
         result["transaction_count"] = core["transaction_count"].astype("int64")
     rfm_score = rec_score * 100.0 + freq_score * 10.0 + mon_score
-    result["rfm_score"] = pd.Series(rfm_score, index=core.index, dtype="float64")
+    result["rfm_score"] = score_series(rfm_score)
 
     rec_lower, rec_upper = _utils.threshold_bounds(
         core["recency_days"], rec_breaks, rec_auto
@@ -272,10 +279,15 @@ def rfm_table_order(
 
     Examples
     --------
+    >>> import pandas as pd
     >>> from rfmkit import load_orders, rfm_table_order
     >>> orders = load_orders()
     >>> table = rfm_table_order(
-    ...     orders, "customer_id", "order_date", "revenue", "2026-01-01"
+    ...     orders,
+    ...     "customer_id",
+    ...     "order_date",
+    ...     "revenue",
+    ...     pd.Timestamp("2026-01-01"),
     ... )
     >>> table.rfm.shape[0] == orders["customer_id"].nunique()
     True
@@ -400,7 +412,9 @@ def rfm_table_customer(
     ...     customers, "id", "orders", "days", "revenue", pd.Timestamp("2026-01-01")
     ... )
     >>> table.rfm["recency_score"].tolist()
-    [1, 2, 3]
+    [1, 3, 5]
+    >>> table.rfm["rfm_score"].tolist()
+    [111, 333, 555]
     """
     if not isinstance(data, pd.DataFrame):
         raise TypeError("data must be a pandas.DataFrame")

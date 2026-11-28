@@ -41,7 +41,7 @@ def test_all_equal_values_score_511():
     table = rfm_table_customer(
         data, "id", "orders", "days", "revenue", dt.date(2026, 1, 10)
     )
-    assert table.rfm["rfm_score"].tolist() == [511.0] * 5
+    assert table.rfm["rfm_score"].tolist() == [511] * 5
 
 
 def test_five_breaks_give_six_frequency_scores():

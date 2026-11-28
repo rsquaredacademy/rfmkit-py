@@ -59,3 +59,7 @@ roadmap_muse.md
 
 # Scratch space for the audit-fix task
 .fx1-tmp/
+
+# Scratch space for the docs task and the MkDocs build output
+.docs-tmp/
+site/
