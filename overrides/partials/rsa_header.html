@@ -17,9 +17,6 @@
         <span class="rsa-brand-text">{{ config.site_name }}</span>
       </a>
 
-      {% if config.extra.package_version %}
-        <small class="rsa-nav-version" title="Current package version">{{ config.extra.package_version }}</small>
-      {% endif %}
 
       <nav class="rsa-nav-links" aria-label="Site navigation">
         <a class="rsa-nav-link{% if on_home %} is-active{% endif %}" href="{{ nav.homepage.url | url }}">Python</a>
