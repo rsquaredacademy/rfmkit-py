@@ -126,9 +126,7 @@ binning quirks. These are the deliberate differences:
 
 <https://rfmkit.rsquaredacademy.com/py/>
 
-The documentation is the Python section of the rfmkit site. The site root
-(<https://rfmkit.rsquaredacademy.com/>) is the landing page; `/r/` is reserved
-for the R package documentation.
+The site root (<https://rfmkit.rsquaredacademy.com/>) is a short landing page.
 
 ### Documentation theme updates
 
