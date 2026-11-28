@@ -17,6 +17,11 @@ The commit is resolved with ``git rev-parse`` and each file is read with
 ``git show <commit>:<path>``, so the working tree of the source checkout does
 not need to be at that commit.  The source repository and commit are written to
 ``docs/assets/rsatemplate/SOURCE``.
+
+A plain ``--check`` validates the vendored files against the commit recorded in
+``SOURCE`` (not the source checkout's current HEAD), so it still passes when the
+checkout has moved on.  Pass ``--commit HEAD`` explicitly to ask whether the
+vendored files match the source checkout's current commit.
 """
 
 from __future__ import annotations
@@ -67,6 +72,17 @@ def read_file(source: Path, commit: str, path: str) -> bytes:
     return run_git(source, "show", f"{commit}:{repository_path}")
 
 
+def _recorded_commit() -> str | None:
+    """The commit recorded in the vendored SOURCE file, if there is one."""
+    source_path = DEST_ROOT / "SOURCE"
+    if not source_path.exists():
+        return None
+    for line in source_path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("commit:"):
+            return line.split(":", 1)[1].strip()
+    return None
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -76,8 +92,11 @@ def main() -> int:
     )
     parser.add_argument(
         "--commit",
-        default="HEAD",
-        help="rsatemplate revision to vendor (default: HEAD)",
+        default=None,
+        help=(
+            "rsatemplate revision to vendor (default: HEAD; with --check, the "
+            "commit recorded in SOURCE)"
+        ),
     )
     parser.add_argument(
         "--check",
@@ -93,8 +112,17 @@ def main() -> int:
     if not (source / ".git").exists():
         parser.error(f"{source} is not a git checkout")
 
-    commit = run_git(source, "rev-parse", args.commit).decode().strip()
-    short = run_git(source, "rev-parse", "--short", args.commit).decode().strip()
+    revision = args.commit
+    if revision is None:
+        if args.check:
+            revision = _recorded_commit()
+            if revision is None:
+                parser.error("--check needs SOURCE or an explicit --commit")
+        else:
+            revision = "HEAD"
+
+    commit = run_git(source, "rev-parse", revision).decode().strip()
+    short = run_git(source, "rev-parse", "--short", revision).decode().strip()
 
     stale: list[str] = []
     written: list[str] = []
@@ -134,7 +162,10 @@ def main() -> int:
             print("rsatemplate assets are stale:")
             for relative in stale:
                 print(f"  {relative}")
-            print(f"\nRun: python tools/sync_rsatemplate.py --source {source} --commit {args.commit}")
+            print(
+                "\nRun: python tools/sync_rsatemplate.py "
+                f"--source {source} --commit {short}"
+            )
             return 1
         print(f"rsatemplate assets match {short} ({commit}).")
         return 0

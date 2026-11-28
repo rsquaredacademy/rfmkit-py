@@ -72,3 +72,7 @@ site/
 
 # Scratch space for the rsatemplate-look task
 .rsa-tmp/
+
+# Scratch space for the language-sections task and the full Pages build
+.langs-tmp/
+_site/

@@ -1,6 +1,6 @@
 site_name: rfmkit
 site_description: Recency, frequency and monetary analysis in pure pandas and matplotlib.
-site_url: https://rfmkit.rsquaredacademy.com/
+site_url: https://rfmkit.rsquaredacademy.com/py/
 site_author: Rsquared Academy
 repo_url: https://github.com/rsquaredacademy/rfmkit-py
 repo_name: rsquaredacademy/rfmkit-py

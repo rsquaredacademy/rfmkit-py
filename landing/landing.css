@@ -1,0 +1,315 @@
+/* rfmkit landing page.
+   Reuses the vendored rsatemplate tokens, components and site-kit styles.
+   Only the standalone page shell (header, container, footer) is defined here,
+   mirroring the MkDocs layer in docs/stylesheets/rsalook.css. */
+
+:root {
+  --rsa-content-max: 1160px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.rsa-landing {
+  padding-top: 0 !important;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.rsa-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 8px 12px;
+  background: var(--bg);
+  color: var(--link);
+  z-index: 100;
+}
+
+.rsa-skip:focus {
+  left: 12px;
+  top: 12px;
+}
+
+/* --------------------------------------------------------------- header */
+
+.rsa-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+
+.rsa-site-header .rsa-navbar {
+  background: var(--bg) !important;
+  border-bottom: 0;
+  box-shadow: none;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 8px 20px;
+  max-width: var(--rsa-content-max);
+}
+
+.rsa-site-header .rsa-navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.rsa-site-header .rsa-brand-text {
+  max-width: 220px;
+}
+
+.rsa-nav-version {
+  margin-left: 0;
+}
+
+.rsa-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 12px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+.rsa-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.rsa-nav-link:hover,
+.rsa-nav-link:focus {
+  color: var(--ink) !important;
+  background-color: var(--bg);
+}
+
+.rsa-nav-link.is-active {
+  color: var(--brand) !important;
+  background-color: var(--bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.rsa-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.rsa-nav-right .rsa-nav-link {
+  font-weight: 500;
+}
+
+.rsa-nav-github {
+  font-weight: 600;
+}
+
+/* ----------------------------------------------------------- main layout */
+
+.rsa-landing-main {
+  width: 100%;
+  max-width: var(--rsa-content-max);
+  margin: 0 auto;
+  padding: 0 20px 48px;
+  flex: 1 1 auto;
+}
+
+.rsa-landing-main .rsa-hero {
+  margin: 24px 0 8px;
+  padding: 36px;
+}
+
+.rsa-landing-main .rsa-hero-title {
+  font-size: clamp(30px, 4.4vw, 46px);
+}
+
+.rsa-landing-main .rsa-hero-desc {
+  font-size: 1.1rem;
+}
+
+.rsa-landing-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 28px;
+}
+
+.rsa-landing-copy {
+  min-width: 0;
+}
+
+.rsa-landing-copy h2 {
+  font-size: 1.5rem;
+  margin: 0 0 10px;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.rsa-landing-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.rsa-landing-points li {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-muted);
+}
+
+.rsa-landing-points li:first-child {
+  padding-top: 0;
+}
+
+.rsa-landing-points strong {
+  color: var(--ink);
+}
+
+.rsa-landing-more {
+  margin: 18px 0 0;
+  font-weight: 600;
+}
+
+.rsa-home-sidebar {
+  min-width: 0;
+}
+
+.rsa-course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rsa-course-list li {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.rsa-course-link {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  color: var(--link);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.rsa-course-link-title {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.rsa-course-link:hover {
+  text-decoration: underline;
+}
+
+.rsa-course-tag {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 1px 4px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------- footer */
+
+.rsa-footer-wrap {
+  width: 100%;
+  max-width: var(--rsa-content-max);
+  margin: 32px auto 0;
+}
+
+.rsa-landing .rsa-footer {
+  width: 100%;
+  margin: 0 auto;
+  margin-left: 0;
+}
+
+.rsa-landing .rsa-footer-inner {
+  padding: 0 20px;
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media (max-width: 991.98px) {
+  .rsa-site-header .rsa-navbar {
+    padding: 6px 12px;
+  }
+
+  .rsa-nav-links,
+  .rsa-nav-version {
+    display: none;
+  }
+
+  .rsa-site-header .rsa-brand-text {
+    max-width: 160px;
+  }
+
+  .rsa-landing-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .rsa-landing-main {
+    padding: 0 14px 36px;
+  }
+
+  .rsa-landing-main .rsa-hero {
+    padding: 24px 18px;
+  }
+
+  .rsa-site-header .rsa-brand-text {
+    max-width: 110px;
+  }
+
+  .rsa-nav-right .rsa-nav-github {
+    display: none;
+  }
+
+  .rsa-landing .rsa-footer-inner {
+    flex-direction: column;
+    padding: 0 14px;
+  }
+
+  .rsa-footer-signup {
+    max-width: 100%;
+  }
+}
