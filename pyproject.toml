@@ -36,6 +36,11 @@ dev = [
   "pytest>=8.0",
   "twine>=5.0",
 ]
+docs = [
+  "black>=24",
+  "mkdocs-material>=9.6",
+  "mkdocstrings[python]>=0.29",
+]
 
 [project.urls]
 Homepage = "https://rfmkit.rsquaredacademy.com"
