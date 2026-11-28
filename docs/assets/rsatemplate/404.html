@@ -73,41 +73,12 @@
     gap: 10px;
   }
   .rsa-404-footer {
-    border-top: 1px solid var(--line);
-    background: var(--surface);
-    padding: 22px 20px;
+    margin-top: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
   }
-  .rsa-404-footer .rsa-404-inner {
-    width: 100%;
-    max-width: var(--content-max);
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: flex-start;
-    justify-content: space-between;
-    color: var(--ink-muted);
-    font-size: 0.84rem;
-    box-sizing: border-box;
-  }
-  .rsa-404-footer [data-rsa-signup],
-  .rsa-404-footer .rsa-signup {
-    width: 100%;
-    max-width: 360px;
-    min-width: 0;
-    box-sizing: border-box;
-  }
-  .rsa-404-footer .rsa-signup {
-    background: var(--bg);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    padding: 12px 14px;
-  }
-  .rsa-404-footer .rsa-signup * {
-    min-width: 0;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
+  .rsa-404-footer .rsa-footer { margin-top: 0; }
   @media (max-width: 560px) {
     .rsa-404-wrap { padding-top: 36px; }
     .rsa-404-header .rsa-404-inner {
@@ -119,9 +90,6 @@
       width: 100%;
       justify-content: flex-start;
     }
-    .rsa-404-footer .rsa-404-inner { flex-direction: column; }
-    .rsa-404-footer [data-rsa-signup],
-    .rsa-404-footer .rsa-signup { max-width: 100%; }
   }
 </style>
 </head>
@@ -151,17 +119,36 @@
   </main>
 
   <footer class="rsa-404-footer">
-    <div class="rsa-404-inner">
-      <div>
-        <strong>Rsquared Academy</strong><br>
-        Made by Rsquared Academy — interactive data courses.
+    <div class="rsa-footer">
+      <div class="rsa-footer-inner">
+        <div class="rsa-footer-brand">
+          <strong class="rsa-footer-title">Rsquared Academy</strong>
+          <span>Made by <a href="https://www.rsquaredacademy.com">Rsquared Academy</a> — interactive data courses</span>
+          <nav class="rsa-footer-links" aria-label="Rsquared Academy links">
+            <a href="https://pkgs.rsquaredacademy.com">All packages</a>
+            <a href="https://blog.rsquaredacademy.com">Blog</a>
+            <a href="https://app.rsquaredacademy.com/">Learn</a>
+            <a href="https://www.rsquaredacademy.com/privacy-policy.html">Privacy</a>
+            <a href="#" data-rsa-analytics-optout>Turn off analytics</a>
+          </nav>
+        </div>
+        <div class="rsa-footer-signup">
+          <form data-rsa-signup class="rsa-footer-form" aria-labelledby="rsa-footer-heading">
+            <div class="rsa-footer-intro">
+              <h2 class="rsa-footer-heading" id="rsa-footer-heading">Get package updates</h2>
+              <p class="rsa-footer-text">New releases and course updates.</p>
+            </div>
+            <label class="visually-hidden" for="rsa-footer-email">Email address</label>
+            <div class="rsa-footer-form-row">
+              <input id="rsa-footer-email" type="email" name="CONTACT_EMAIL" autocomplete="email" placeholder="Email address" required>
+              <button type="submit">Subscribe</button>
+            </div>
+            <input type="hidden" name="FIRSTNAME" value="">
+            <p class="rsa-footer-privacy"><a href="https://www.rsquaredacademy.com/privacy-policy.html">Privacy</a></p>
+            <p class="rsa-footer-status" data-rsa-signup-status></p>
+          </form>
+        </div>
       </div>
-      <div data-rsa-signup
-           data-site="rsquaredacademy"
-           data-heading="Get package updates"
-           data-text="New releases, tutorials and course updates. Free."
-           data-button="Subscribe"
-           data-privacy-url="https://www.rsquaredacademy.com/privacy-policy.html"></div>
     </div>
   </footer>
 

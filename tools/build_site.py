@@ -3,9 +3,9 @@
 
 The published site has three language-scoped sections:
 
-* ``/``    the static landing page (``landing/``), not built by MkDocs;
+* ``/``    the two-language landing page (``landing/``), not built by MkDocs;
 * ``/py/`` the MkDocs site (``mkdocs.yml``), with ``site_url`` under ``/py/``;
-* ``/r/``  reserved for the R package documentation; nothing is built now.
+* ``/r/``  the published rfm pkgdown site, copied from rfm at ``RFM_DOCS_REF``.
 
 Run from the repository root::
 
@@ -21,7 +21,12 @@ The output is ``_site/``:
     _site/CNAME                      rfmkit.rsquaredacademy.com
     _site/assets/                    vendored rsatemplate + brand assets
     _site/py/                        the MkDocs build
+    _site/r/                         the rfm pkgdown docs (RFM_DOCS_REF)
+    _site/site-kit/                  root copy for rfm's absolute /site-kit/ links
     _site/<old path>/index.html      redirect stubs for the pre-/py/ URLs
+
+``/r/`` is deliberately not in the root sitemap index: its canonical home is
+https://rfm.rsquaredacademy.com, not this domain.
 
 The old top-level URLs are generated from the MkDocs output, so a new page
 automatically gets a redirect stub.  GitHub Pages has no server redirects, so
@@ -32,19 +37,46 @@ from __future__ import annotations
 
 import gzip
 import html
+import io
 import os
+import re
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
 import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
 PY_SITE = SITE / "py"
+R_SITE = SITE / "r"
 
 SITE_URL = "https://rfmkit.rsquaredacademy.com"
 PY_URL = f"{SITE_URL}/py/"
+
+# The R docs are the rfm pkgdown site exactly as published at
+# https://rfm.rsquaredacademy.com.  Netlify builds that site from the rfm
+# package's develop branch docs/ folder.  Change this one ref (and, if the
+# package changes, RFM_REPO_URL/RFM_REPO_DIR) to move /r/ to another R
+# package.  docs-site/README.md records the switch.
+RFM_REPO_URL = "https://github.com/rsquaredacademy/rfm"
+# d1b036f on develop (the live rfm.rsquaredacademy.com state).  The full SHA
+# is used because actions/checkout fetches the ref directly.
+RFM_DOCS_REF = "d1b036f43e31774fd087d22c6e93a0204c7aa629"
+RFM_DOCS_URL = "https://rfm.rsquaredacademy.com"
+RFM_REPO_DIR_ENV = "RFM_REPO_DIR"
+# Netlify-only files and rfm's own robots/sitemap stay out of /r/.
+RFM_EXCLUDE = (
+    "_headers",
+    "_redirects",
+    "CNAME",
+    "netlify.toml",
+    "robots.txt",
+    "sitemap.xml",
+    "sitemap.xml.gz",
+)
 
 LANDING_FILES = ("index.html", "404.html", "landing.css")
 
@@ -82,6 +114,180 @@ def copy_assets() -> None:
     shutil.copy2(
         ROOT / "docs" / "stylesheets" / "brand.css",
         SITE / "assets" / "brand.css",
+    )
+
+
+def _rfm_repo_dir() -> Path:
+    """The local rfm checkout: CI sets RFM_REPO_DIR, local runs use the clone."""
+    declared = os.environ.get(RFM_REPO_DIR_ENV)
+    candidates = [Path(declared)] if declared else []
+    candidates.extend(
+        (
+            ROOT.parents[1] / "marketing" / "rfm",
+            Path("F:/R/Packages/marketing/rfm"),
+        )
+    )
+    for candidate in candidates:
+        candidate = candidate.expanduser().resolve()
+        if (candidate / ".git").exists():
+            return candidate
+    raise SystemExit(
+        "rfm checkout not found; set "
+        f"{RFM_REPO_DIR_ENV} to a clone of {RFM_REPO_URL}"
+    )
+
+
+def _canonical_path(relative: Path) -> str:
+    """The rfm.rsquaredacademy.com path matching a file under _site/r/."""
+    posix = relative.as_posix()
+    if posix == "index.html":
+        return "/"
+    if posix.endswith("/index.html"):
+        return "/" + posix[: -len("index.html")]
+    return "/" + posix
+
+
+def _fix_canonicals() -> tuple[int, int, int]:
+    """Make every /r/ HTML page carry one canonical to its rfm twin.
+
+    Returns (pages, already correct, added or fixed).
+    """
+    tag_re = re.compile(
+        r"<link\b[^>]*\brel=[\"']canonical[\"'][^>]*>", re.IGNORECASE
+    )
+    href_re = re.compile(r"\bhref=[\"']([^\"']*)[\"']", re.IGNORECASE)
+    pages = correct = changed = 0
+    for page in sorted(R_SITE.rglob("*.html")):
+        relative = page.relative_to(R_SITE)
+        expected = RFM_DOCS_URL + _canonical_path(relative)
+        text = page.read_text(encoding="utf-8", errors="replace")
+        # pkgdown writes a couple of non-page HTML files (site verification
+        # tokens).  They have no <head> and are not documents.
+        if not re.search(r"<head\b", text, re.IGNORECASE):
+            continue
+        pages += 1
+        tags = tag_re.findall(text)
+        # rfm's own tags are authoritative.  pkgdown deliberately points a
+        # few aliases and index pages at the live site's own path, which is
+        # not always the file path; keep those and only add or repair a tag
+        # that is missing or points away from rfm.rsquaredacademy.com.
+        good = False
+        if tags:
+            hrefs = href_re.findall(tags[0])
+            good = bool(hrefs) and hrefs[0].startswith(RFM_DOCS_URL + "/")
+        if good and len(tags) == 1:
+            correct += 1
+            continue
+
+        replacement = f'<link rel="canonical" href="{expected}">'
+        if tags and good:
+            # Keep the first (valid rfm) tag and drop only duplicates.
+            for duplicate in tags[1:]:
+                text = text.replace(duplicate, "", 1)
+        elif tags:
+            # The first tag points somewhere else: correct it.
+            text = text.replace(tags[0], replacement, 1)
+            for duplicate in tags[1:]:
+                text = text.replace(duplicate, "", 1)
+        else:
+            head_end = re.search(r"</head\s*>", text, re.IGNORECASE)
+            if not head_end:
+                raise SystemExit(f"cannot add canonical (no </head>): {page}")
+            text = (
+                text[: head_end.start()]
+                + replacement
+                + "\n"
+                + text[head_end.start() :]
+            )
+        page.write_text(text, encoding="utf-8", newline="\n")
+        changed += 1
+    return pages, correct, changed
+
+
+def _repair_escaping_links() -> int:
+    """Keep /r/'s relative links inside /r/.
+
+    A pkgdown page at the docs root can contain ``../CONDUCT.html`` (rfm's
+    CONTRIBUTING page does).  At rfm.rsquaredacademy.com that normalises back
+    to the domain root, but under /r/ it would leave the section and 404.
+    Drop only the extra leading ``../`` segments; everything else is kept.
+    """
+    link_re = re.compile(
+        r"((?:href|src)\s*=\s*[\"'])((?:\.\./)+)([^\"']*)([\"'])",
+        re.IGNORECASE,
+    )
+    repaired = 0
+    for page in sorted(R_SITE.rglob("*.html")):
+        depth = len(page.relative_to(R_SITE).parent.parts)
+        text = page.read_text(encoding="utf-8", errors="replace")
+
+        def fix(match: re.Match[str]) -> str:
+            nonlocal repaired
+            prefix, ups, rest, quote = match.groups()
+            count = ups.count("../")
+            if count <= depth:
+                return match.group(0)
+            repaired += 1
+            return f"{prefix}{'../' * depth}{rest}{quote}"
+
+        updated = link_re.sub(fix, text)
+        if updated != text:
+            page.write_text(updated, encoding="utf-8", newline="\n")
+    return repaired
+
+
+def copy_rfm_docs() -> None:
+    """Copy the pinned rfm docs/ tree to _site/r/ and repair its canonicals.
+
+    The rfm clone is read-only: ``git archive`` extracts the recorded ref into
+    a temporary directory.  In CI the workflow checks out rfm at
+    ``RFM_DOCS_REF`` and sets ``RFM_REPO_DIR``; locally the same function reads
+    ``F:/R/Packages/marketing/rfm``.
+    """
+    repository = _rfm_repo_dir()
+    command = [
+        "git",
+        "-C",
+        str(repository),
+        "archive",
+        "--format=tar",
+        RFM_DOCS_REF,
+        "docs",
+    ]
+    print("$", " ".join(command))
+    result = subprocess.run(command, capture_output=True, check=False)
+    if result.returncode != 0:
+        message = result.stderr.decode("utf-8", "replace").strip()
+        raise SystemExit(f"git archive failed: {message}")
+
+    with tempfile.TemporaryDirectory(prefix="rfm-docs-") as temporary:
+        with tarfile.open(fileobj=io.BytesIO(result.stdout), mode="r:") as archive:
+            try:
+                archive.extractall(temporary, filter="data")
+            except TypeError:  # Python < 3.11.4 has no extraction filter
+                archive.extractall(temporary)
+        source = Path(temporary) / "docs"
+        if not source.is_dir():
+            raise SystemExit(f"{RFM_DOCS_REF} has no docs/ folder in {repository}")
+        shutil.copytree(
+            source,
+            R_SITE,
+            ignore=shutil.ignore_patterns(*RFM_EXCLUDE),
+        )
+
+    # rfm's header links /site-kit/* at the domain root (its Netlify deploy
+    # copies it there).  Serve the same vendored kit so /r/ pages keep their
+    # consent and sign-up behaviour.
+    shutil.copytree(
+        SITE / "assets" / "rsatemplate" / "site-kit",
+        SITE / "site-kit",
+    )
+
+    repaired = _repair_escaping_links()
+    pages, correct, changed = _fix_canonicals()
+    print(
+        f"  /r/: {pages} HTML pages, {correct} canonicals already correct, "
+        f"{changed} added or fixed; {repaired} escaping relative links repaired"
     )
 
 
@@ -212,6 +418,7 @@ def main() -> int:
     run_mkdocs()
     copy_assets()
     copy_landing(version())
+    copy_rfm_docs()
     place_cname()
     remove_stale_files()
     write_root_files()

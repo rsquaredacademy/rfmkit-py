@@ -55,7 +55,8 @@
 
         <nav class="rsa-nav-links" aria-label="Site navigation">
           <a class="rsa-nav-link is-active" href="/">Home</a>
-          <a class="rsa-nav-link" href="/py/">Python docs</a>
+          <a class="rsa-nav-link" href="/py/">Python</a>
+          <a class="rsa-nav-link" href="/r/">R</a>
           <a class="rsa-nav-link" href="/py/get-started/">Get started</a>
           <a class="rsa-nav-link" href="/py/reference/">Reference</a>
         </nav>
@@ -70,31 +71,42 @@
 
   <main class="rsa-landing-main" id="main">
     <section class="rsa-hero" aria-labelledby="rsa-hero-title">
-      <div class="rsa-hero-grid">
-        <div class="rsa-hero-main">
-          <div class="rsa-badges" aria-label="Package status">
-            <span class="rsa-badge rsa-badge-version">pip v__RFMKIT_VERSION__</span>
-            <span class="rsa-badge">MIT</span>
-            <span class="rsa-badge">Python 3.11+</span>
-          </div>
-          <h1 class="rsa-hero-title" id="rsa-hero-title">rfmkit</h1>
-          <p class="rsa-hero-desc">Score customers by recency, frequency and monetary value in pandas, then turn the scores into segments &mdash; the same numbers as the R <code>rfm</code> package.</p>
-          <div class="rsa-hero-actions">
-            <a class="rsa-btn rsa-btn-primary" href="/py/">Python docs <span aria-hidden="true">&rarr;</span></a>
-            <a class="rsa-btn rsa-btn-secondary" href="/py/get-started/">Get started</a>
-          </div>
+      <div class="rsa-hero-main">
+        <div class="rsa-badges" aria-label="Package status">
+          <span class="rsa-badge rsa-badge-version">pip v__RFMKIT_VERSION__</span>
+          <span class="rsa-badge">MIT</span>
+          <span class="rsa-badge">Python 3.11+</span>
         </div>
-
-        <aside class="rsa-install-card" id="rsa-install" aria-label="Quick install">
-          <div class="rsa-install-head">
-            <span>Quick Install</span>
-            <span class="rsa-mono">Python &gt;= 3.11</span>
-          </div>
-          <pre class="rsa-install-pre"><code>pip install rfmkit</code></pre>
-          <p class="rsa-install-dev">Bleeding edge: <code>pip install git+https://github.com/rsquaredacademy/rfmkit-py</code></p>
-          <p class="rsa-install-note">Then read the <a href="/py/reference/">function reference</a> or the <a href="/py/get-started/">get started guide</a>.</p>
-        </aside>
+        <h1 class="rsa-hero-title" id="rsa-hero-title">rfmkit</h1>
+        <p class="rsa-hero-desc">Score customers by recency, frequency and monetary value in pandas, then turn the scores into segments &mdash; the same numbers as the R <code>rfm</code> package.</p>
       </div>
+    </section>
+
+    <section class="rsa-lang-section" aria-labelledby="rsa-lang-title">
+      <h2 class="rsa-section-title" id="rsa-lang-title">One method, two languages</h2>
+      <div class="rsa-lang-grid">
+        <article class="rsa-lang-card">
+          <div class="rsa-lang-head">
+            <span class="rsa-lang-name">Python</span>
+            <span class="rsa-lang-pkg">rfmkit</span>
+          </div>
+          <p class="rsa-lang-desc">Recency, frequency and monetary scores and segments in pandas.</p>
+          <pre class="rsa-install-pre rsa-lang-install"><code>pip install rfmkit</code></pre>
+          <a class="rsa-btn rsa-btn-primary rsa-lang-btn" href="/py/">Python docs <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="rsa-lang-card">
+          <div class="rsa-lang-head">
+            <span class="rsa-lang-name">R</span>
+            <span class="rsa-lang-pkg">rfm</span>
+          </div>
+          <p class="rsa-lang-desc">The published R package, documented with pkgdown.</p>
+          <pre class="rsa-install-pre rsa-lang-install"><code>install.packages("rfm")</code></pre>
+          <a class="rsa-btn rsa-btn-primary rsa-lang-btn" href="/r/">R docs <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <p class="rsa-lang-note">Both give the same scores: rfmkit is tested against R <code>rfm</code>. The six-segment guide is in the <a href="/py/get-started/#assign-the-six-segments">Python docs</a>; the <a href="/r/articles/rfm-introduction.html">R vignette</a> covers the R workflow.</p>
+      <p class="rsa-lang-name-note">In R the package is called <code>rfm</code>.</p>
     </section>
 
     <div class="rsa-landing-grid">
@@ -149,12 +161,20 @@
           </nav>
         </div>
         <div class="rsa-footer-signup">
-          <div data-rsa-signup
-               data-site="rfmkit"
-               data-heading="Get package updates"
-               data-text="New releases, tutorials and course updates. Free, unsubscribe any time."
-               data-button="Subscribe"
-               data-privacy-url="https://www.rsquaredacademy.com/privacy-policy.html"></div>
+          <form data-rsa-signup data-site="rfmkit" class="rsa-footer-form" aria-labelledby="rsa-footer-heading">
+            <div class="rsa-footer-intro">
+              <h2 class="rsa-footer-heading" id="rsa-footer-heading">Get package updates</h2>
+              <p class="rsa-footer-text">New releases and course updates.</p>
+            </div>
+            <label class="visually-hidden" for="rsa-footer-email">Email address</label>
+            <div class="rsa-footer-form-row">
+              <input id="rsa-footer-email" type="email" name="CONTACT_EMAIL" autocomplete="email" placeholder="Email address" required>
+              <button type="submit">Subscribe</button>
+            </div>
+            <input type="hidden" name="FIRSTNAME" value="">
+            <p class="rsa-footer-privacy"><a href="https://www.rsquaredacademy.com/privacy-policy.html">Privacy</a></p>
+            <p class="rsa-footer-status" data-rsa-signup-status></p>
+          </form>
         </div>
       </div>
     </div>

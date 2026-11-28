@@ -76,3 +76,6 @@ site/
 # Scratch space for the language-sections task and the full Pages build
 .langs-tmp/
 _site/
+
+# R docs checkout used by tools/build_site.py in CI
+.r-src/
