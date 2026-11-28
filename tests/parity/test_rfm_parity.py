@@ -11,7 +11,10 @@ import pytest
 
 from conftest import (
     FIXTURE_ROOT,
+    SUMMARY_FLOAT_COLUMNS,
+    SUMMARY_INTEGER_COLUMNS,
     TOL,
+    assert_rfm_dtypes,
     assert_score,
     close_or_null,
     dataset_md5,
@@ -27,6 +30,7 @@ from conftest import (
 from rfmkit import RFMTable, rfm_segment_summary
 
 CASES = load_cases()
+XFAIL_CASES = [case for case in CASES if case["kind"] == "xfail"]
 SCORE_COLUMNS = ("recency_score", "frequency_score", "monetary_score")
 DOUBLE_COLUMNS = ("recency_days", "amount", "rfm_score")
 INT_COLUMNS = ("transaction_count",) + SCORE_COLUMNS + ("rfm_score",)
@@ -35,7 +39,32 @@ INT_COLUMNS = ("transaction_count",) + SCORE_COLUMNS + ("rfm_score",)
 @pytest.mark.parametrize("case", CASES, ids=[c["case_id"] for c in CASES])
 def test_case(case):
     if case["kind"] == "xfail":
-        pytest.xfail(case["expected"].get("xfail_reason", "known R quirk"))
+        # Q6/Q8/Q13: no longer an aborting xfail.  Run the case through the
+        # same adapter and assert rfmkit's documented, declared behaviour.
+        assert_documented_port_behaviour(case)
+        return
+    if case["kind"] == "summary":
+        summary = run_rfmkit(case)
+        want_summary = case["expected"]["segment_summary"]
+        assert summary["segment"].tolist() == [
+            row["segment"] for row in want_summary
+        ], f"{case['case_id']}: segment order differs from R"
+        for row, want in zip(frame_records(summary), want_summary):
+            assert int(row["customers"]) == int(want["customers"])
+            assert int(row["orders"]) == int(want["orders"])
+            close_or_null(row["revenue"], want["revenue"])
+            close_or_null(row["aov"], want["aov"])
+        for column in SUMMARY_INTEGER_COLUMNS:
+            assert pd.api.types.is_integer_dtype(summary[column].dtype), (
+                f"{case['case_id']} {column} must be integer, got "
+                f"{summary[column].dtype}"
+            )
+        for column in SUMMARY_FLOAT_COLUMNS:
+            assert pd.api.types.is_float_dtype(summary[column].dtype), (
+                f"{case['case_id']} {column} must be float, got "
+                f"{summary[column].dtype}"
+            )
+        return
     if case["kind"] == "error":
         with pytest.raises(Exception, match=case["expected"]["pytest_match"]):
             run_rfmkit(case)
@@ -88,6 +117,66 @@ def test_case(case):
             assert int(row["orders"]) == int(want["orders"])
             close_or_null(row["revenue"], want["revenue"])
             close_or_null(row["aov"], want["aov"])
+
+
+def assert_documented_port_behaviour(case: dict) -> None:
+    """Assert the rfmkit behaviour pinned by a Q6/Q8/Q13 parity case.
+
+    These cases record an R bug that rfmkit deliberately fixes (api-approved
+    section 3).  They must still run through ``run_rfmkit`` so the adapter is
+    exercised, not abort with ``pytest.xfail``.
+    """
+    case_id = case["case_id"]
+    if case_id == "edge_empty_input":
+        result = run_rfmkit(case)
+        assert isinstance(result, RFMTable)
+        assert len(result.rfm) == 0
+        assert len(result.threshold) == 0
+        assert list(result.rfm.columns) == [
+            "customer_id",
+            "recency_days",
+            "transaction_count",
+            "amount",
+            "recency_score",
+            "frequency_score",
+            "monetary_score",
+            "rfm_score",
+        ]
+    elif case_id == "edge_metadata_na":
+        result = run_rfmkit(case)
+        frame = result_frame(result)
+        assert "region" in frame.columns
+        region = frame.set_index("customer_id")["region"]
+        assert region.loc["a"] == "x"
+        assert region.loc["b"] == "x"
+        assert pd.isna(region.loc["c"])
+    elif case_id == "edge_posixct_date":
+        with pytest.raises(TypeError, match="order_date"):
+            run_rfmkit(case)
+    else:
+        pytest.fail(f"{case_id}: no documented rfmkit behaviour registered")
+
+
+@pytest.mark.parametrize(
+    "case", XFAIL_CASES, ids=[c["case_id"] for c in XFAIL_CASES]
+)
+def test_documented_fixes_run_through_adapter(case):
+    assert_documented_port_behaviour(case)
+
+
+def test_adapter_dtype_guard_is_not_vacuous():
+    float_scores = pd.DataFrame(
+        {
+            "customer_id": ["a"],
+            "transaction_count": [1],
+            "recency_score": [5.0],
+            "frequency_score": [1.0],
+            "monetary_score": [1.0],
+            "rfm_score": [511.0],
+        }
+    )
+    with pytest.raises(AssertionError, match="recency_score"):
+        assert_rfm_dtypes(float_scores)
 
 
 def test_scores_are_exact_integers():

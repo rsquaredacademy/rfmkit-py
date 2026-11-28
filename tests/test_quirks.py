@@ -205,7 +205,71 @@ def test_date_only_customer_recency_matches_day_counts():
     by_day = rfm_table_customer(
         day_data, "id", "orders", "days", "revenue", dt.date(2026, 1, 10)
     )
-    pd.testing.assert_frame_equal(by_date.rfm, by_day.rfm)
+    pd.testing.assert_frame_equal(
+        by_date.rfm.drop(columns=["last_seen"]), by_day.rfm
+    )
+
+
+def test_customer_date_recency_column_is_kept_last():
+    dates = pd.to_datetime(["2026-01-09", "2026-01-08", "2026-01-07"])
+    data = pd.DataFrame(
+        {
+            "id": ["a", "b", "c"],
+            "orders": [1, 2, 3],
+            "last_seen": dates,
+            "revenue": [10.0, 20.0, 30.0],
+        }
+    )
+    table = rfm_table_customer(
+        data, "id", "orders", "last_seen", "revenue", dt.date(2026, 1, 10)
+    )
+    assert "last_seen" in table.rfm.columns
+    assert table.rfm.columns[-1] == "last_seen"
+    pd.testing.assert_series_equal(
+        table.rfm["last_seen"], pd.Series(dates), check_names=False
+    )
+    day_table = rfm_table_customer(
+        data.assign(days=[1, 2, 3]).drop(columns="last_seen"),
+        "id",
+        "orders",
+        "days",
+        "revenue",
+        dt.date(2026, 1, 10),
+    )
+    assert "last_seen" not in day_table.rfm.columns
+
+
+# --- Categorical customer ids: unused categories are dropped (M1) -----------
+
+
+def test_unused_categorical_customer_ids_are_dropped():
+    data = pd.DataFrame(
+        {
+            "id": pd.Categorical(
+                ["a", "b", "c"],
+                categories=["a", "b", "c", "d", "zzz"],
+            ),
+            "date": pd.to_datetime(
+                ["2026-01-01", "2026-01-05", "2026-01-10"]
+            ),
+            "revenue": [10.0, 20.0, 30.0],
+            "region": ["north", "north", "south"],
+        }
+    )
+    table = rfm_table_order(
+        data,
+        "id",
+        "date",
+        "revenue",
+        dt.date(2026, 1, 20),
+        recency_bins=2,
+        frequency_bins=2,
+        monetary_bins=2,
+    )
+    assert len(table.rfm) == 3
+    assert set(table.rfm["customer_id"].astype(str)) == {"a", "b", "c"}
+    assert "zzz" not in set(table.rfm["customer_id"].astype(str))
+    assert table.rfm["region"].tolist() == ["north", "north", "south"]
 
 
 # --- API difference Q8: NA in constant metadata ----------------------------

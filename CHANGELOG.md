@@ -14,7 +14,13 @@
 - `rfm_plot_segment_summary()` draws a matplotlib bar chart and returns the
   `Axes`; pass `ax=` to draw into your own figure.
 - Bundled synthetic orders data via `rfmkit.load_orders()`.
+- Audit round 1 fixes: `aov` rounds exactly like R 4.x (the nearer two-decimal
+  candidate), flipped charts put their limits on the value axis, unused
+  categories of a categorical customer id are dropped, the customer/date path
+  keeps its source date column, and the release workflow runs the test suite.
+  `py.typed` is shipped and the licence metadata uses PEP 639.
 - Deliberate differences from R `rfm` 0.5.1: whole-number bin validation,
   date-time columns rejected, constant metadata with `NA` kept, empty input
   returns a zero-row table, fractional counts rejected up front, int64 counts,
-  and one-item bin lists rejected.
+  one-item bin lists rejected, and `rfm_segment` bounds must match
+  `segment_names` (R recycles length-1 bounds).

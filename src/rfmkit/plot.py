@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 from matplotlib.axes import Axes
 
+from ._utils import r_round2
+
 _METRICS = ("customers", "orders", "revenue", "aov")
 _DEFAULT_COLOR = "#0f1a34"
 
@@ -95,7 +97,7 @@ def rfm_plot_segment_summary(
     segments = data["segment"].tolist()
     values = data[metric].to_numpy(dtype=np.float64)
     color = bar_color or _DEFAULT_COLOR
-    title = plot_title or f"{_title_case(metric)} Distribution by Segment"
+    title = plot_title or f"{_title_case(metric)}  Distribution by Segment"
     xlab = xaxis_label or "Segment"
     ylab = yaxis_label or _title_case(metric)
 
@@ -139,18 +141,39 @@ def rfm_plot_segment_summary(
                 )
 
     ax.set_title(title)
-    if len(values) > 0 and not np.isnan(values).all():
-        top = float(np.nanmax(values))
-        bottom = float(np.nanmin(values))
-        if top > 0:
-            ax.set_ylim(bottom=min(0.0, bottom * 1.15), top=math.ceil(top * 1.15))
-        elif top < 0:
-            ax.set_ylim(bottom=math.floor(bottom * 1.15), top=0.0)
+    if len(values) > 0:
+        # The category axis holds the bars (y when flipped, x otherwise); the
+        # value axis gets the R-style top padding and the zero baseline.
+        category_limits = (-0.5, len(values) - 0.5)
+        if flip:
+            ax.set_ylim(*category_limits)
+        else:
+            ax.set_xlim(*category_limits)
+        if not np.isnan(values).all():
+            top = float(np.nanmax(values))
+            bottom = float(np.nanmin(values))
+            value_limits: tuple[float, float] | None = None
+            if top > 0:
+                value_limits = (
+                    min(0.0, bottom * 1.15),
+                    math.ceil(top * 1.15),
+                )
+            elif top < 0:
+                value_limits = (
+                    math.floor(bottom * 1.15),
+                    0.0,
+                )
+            if value_limits is not None:
+                if flip:
+                    ax.set_xlim(*value_limits)
+                else:
+                    ax.set_ylim(*value_limits)
     ax.figure.tight_layout()
     return ax
 
 
 def _format_label(metric: str, value: Any) -> str:
     if metric in ("revenue", "aov"):
-        return f"{value:.2f}"
+        rounded = float(r_round2(np.asarray([value], dtype=np.float64))[0])
+        return f"{rounded:.2f}"
     return f"{value:.0f}"

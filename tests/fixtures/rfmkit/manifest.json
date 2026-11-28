@@ -325,6 +325,13 @@
       "path": "customer_days",
       "n_rows": 2,
       "files": ["cases/edge_zero_orders.json"]
+    },
+    {
+      "case_id": "summary_aov_rounding",
+      "kind": "summary",
+      "path": "summary",
+      "n_rows": 1000,
+      "files": ["cases/summary_aov_rounding.json"]
     }
   ]
 }

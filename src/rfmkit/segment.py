@@ -12,6 +12,7 @@ from typing import Any, Mapping
 import numpy as np
 import pandas as pd
 
+from ._utils import r_round2
 from .table import RFMTable
 
 _SEGMENT_ORDER = [
@@ -46,10 +47,11 @@ def _as_list(value: Any, name: str, n: int) -> list[Any]:
         items = list(value)
     else:
         items = [value]
-    if len(items) == 1 and n > 1:
-        items = items * n
     if len(items) != n:
-        raise ValueError(f"{name} must have the same length as segment_names")
+        raise ValueError(
+            f"{name} must have the same length as segment_names "
+            f"({len(items)} != {n}); length-1 bounds are not recycled"
+        )
     return items
 
 
@@ -86,7 +88,9 @@ def rfm_segment(
     segment_names : sequence of str
         Labels, kept as strings (``"1"`` and ``"01"`` are not coerced).
     recency_lower, recency_upper, frequency_lower, frequency_upper, monetary_lower, monetary_upper : sequence
-        Inclusive score bounds for each rule.
+        Inclusive score bounds for each rule.  Each must have exactly one entry
+        per segment name; a length mismatch raises ``ValueError`` naming the
+        argument (R recycles length-1 bounds, rfmkit does not).
 
     Returns
     -------
@@ -207,5 +211,5 @@ def rfm_segment_summary(segments: pd.DataFrame) -> pd.DataFrame:
         .reset_index()
     )
     with np.errstate(divide="ignore", invalid="ignore"):
-        grouped["aov"] = (grouped["revenue"] / grouped["orders"]).round(2)
+        grouped["aov"] = r_round2((grouped["revenue"] / grouped["orders"]).to_numpy())
     return grouped[["segment", "customers", "orders", "revenue", "aov"]]

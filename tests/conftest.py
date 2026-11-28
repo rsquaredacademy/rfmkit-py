@@ -15,12 +15,21 @@ import pytest
 from rfmkit import (
     RFMTable,
     rfm_segment,
+    rfm_segment_summary,
     rfm_table_customer,
     rfm_table_order,
 )
 
 FIXTURE_ROOT = Path(__file__).parent / "fixtures" / "rfmkit"
 TOL = 1e-9
+RFM_INTEGER_COLUMNS = (
+    "transaction_count",
+    "recency_score",
+    "frequency_score",
+    "monetary_score",
+)
+SUMMARY_INTEGER_COLUMNS = ("customers", "orders")
+SUMMARY_FLOAT_COLUMNS = ("revenue", "aov")
 
 
 def load_manifest() -> dict[str, Any]:
@@ -66,7 +75,21 @@ def _input_frame(case: dict[str, Any]) -> pd.DataFrame:
     rows = case["inputs"]["customers"]
     data = pd.DataFrame(rows)
     if path == "order":
-        data["order_date"] = pd.to_datetime(data["order_date"])
+        if data.empty and len(data.columns) == 0:
+            # Q13: the fixture records a zero-row order table as [].
+            data = pd.DataFrame(
+                {
+                    "customer_id": pd.Series(dtype=object),
+                    "order_date": pd.Series(dtype="datetime64[ns]"),
+                    "revenue": pd.Series(dtype="float64"),
+                }
+            )
+        else:
+            data["order_date"] = pd.to_datetime(data["order_date"])
+            if case["case_id"] == "edge_posixct_date":
+                # Q6: the fixture source is POSIXct; JSON only keeps the date,
+                # so restore the time-of-day component the case is about.
+                data["order_date"] = data["order_date"] + pd.Timedelta(hours=10)
     else:
         if params["recency_kind"] == "date":
             data["recency"] = pd.to_datetime(data["recency"])
@@ -77,6 +100,9 @@ def _input_frame(case: dict[str, Any]) -> pd.DataFrame:
 
 def run_rfmkit(case: dict[str, Any]) -> RFMTable | pd.DataFrame:
     """Map one fixture case to the public rfmkit API."""
+    if case["kind"] == "summary":
+        return rfm_segment_summary(pd.DataFrame(case["inputs"]["rows"]))
+
     params = case["params"]
     data = _input_frame(case)
     analysis_date = pd.Timestamp(params["analysis_date"])
@@ -110,8 +136,23 @@ def run_rfmkit(case: dict[str, Any]) -> RFMTable | pd.DataFrame:
     if spec:
         segmented = rfm_segment(table, **spec)
         segmented.attrs["_rfmkit_threshold"] = table.threshold
-        return segmented
-    return table
+        result: RFMTable | pd.DataFrame = segmented
+    else:
+        result = table
+    assert_rfm_dtypes(result)
+    return result
+
+
+def assert_rfm_dtypes(result: RFMTable | pd.DataFrame) -> None:
+    """Scores and counts must come out as integers, ``rfm_score`` as float."""
+    frame = result_frame(result)
+    for column in RFM_INTEGER_COLUMNS:
+        assert pd.api.types.is_integer_dtype(frame[column].dtype), (
+            f"{column} must have an integer dtype, got {frame[column].dtype}"
+        )
+    assert pd.api.types.is_float_dtype(frame["rfm_score"].dtype), (
+        f"rfm_score must have a float dtype, got {frame['rfm_score'].dtype}"
+    )
 
 
 def result_frame(result: RFMTable | pd.DataFrame) -> pd.DataFrame:

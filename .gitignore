@@ -55,3 +55,7 @@ roadmap_muse.md
 
 # Scratch space for the build task
 .b1-tmp/
+.aud1-tmp/
+
+# Scratch space for the audit-fix task
+.fx1-tmp/

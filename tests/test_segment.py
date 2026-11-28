@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 
+import numpy as np
 import pandas as pd
 import pytest
 
@@ -159,6 +160,74 @@ def test_accepts_dataframe_and_mapping(scored):
         {"rfm": scored.rfm}, ["All"], [1], [5], [1], [5], [1], [5]
     )
     assert from_frame["segment"].tolist() == from_mapping["segment"].tolist()
+
+
+@pytest.mark.parametrize(
+    "orders, revenue, expected",
+    [
+        (4, 413.54, 103.39),  # 103.385: R 103.39, pandas .round(2) 103.38
+        (8, 21.4, 2.67),      # 2.675:   R 2.67,   pandas .round(2) 2.68
+        (4, 4.46, 1.11),      # 1.115:   R 1.11,   pandas .round(2) 1.12
+        (200, 1.0, 0.0),      # 0.005:   R 0.0 (even scaled index wins the tie)
+        (1, 0.135, 0.14),     # 0.135:   R 0.14
+        (8, 1.0, 0.12),       # 0.125:   R 0.12
+        (8, -21.4, -2.67),    # negative values round by magnitude, as R does
+        (2, -267.95, -133.98),
+    ],
+)
+def test_aov_rounds_like_r4(orders, revenue, expected):
+    summary = rfm_segment_summary(
+        pd.DataFrame(
+            {
+                "segment": ["s"],
+                "transaction_count": [orders],
+                "amount": [revenue],
+            }
+        )
+    )
+    assert summary["aov"].item() == expected
+
+
+def test_r_round2_passes_nan_and_infinity_through():
+    from rfmkit._utils import r_round2
+
+    out = r_round2(np.array([np.nan, np.inf, -np.inf, 1.115]))
+    assert np.isnan(out[0])
+    assert np.isposinf(out[1])
+    assert np.isneginf(out[2])
+    assert out[3] == 1.11
+
+
+@pytest.mark.parametrize(
+    "position, name",
+    list(
+        enumerate(
+            [
+                "recency_lower",
+                "recency_upper",
+                "frequency_lower",
+                "frequency_upper",
+                "monetary_lower",
+                "monetary_upper",
+            ]
+        )
+    ),
+)
+def test_bound_length_mismatch_names_the_argument(scored, position, name):
+    bounds = [[1, 5] for _ in range(6)]
+    bounds[position] = [1]
+    with pytest.raises(ValueError, match=name):
+        rfm_segment(scored, ["A", "B"], *bounds)
+
+
+def test_length_one_bounds_are_not_recycled(scored):
+    with pytest.raises(ValueError, match="recency_lower"):
+        rfm_segment(scored, ["A", "B"], 1, 2, 1, 2, 1, 2)
+
+
+def test_single_rule_accepts_scalar_bounds(scored):
+    result = rfm_segment(scored, ["All"], 1, 5, 1, 5, 1, 5)
+    assert set(result["segment"]) == {"All"}
 
 
 def test_summary_columns_and_aov_rounding(scored):

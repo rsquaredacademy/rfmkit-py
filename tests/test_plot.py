@@ -37,7 +37,59 @@ def test_every_metric_sort_flip_combination(metric, sort, ascending, flip):
     )
     assert type(ax).__name__ == "Axes"
     assert len(ax.patches) == len(SUMMARY)
-    assert ax.get_title() == f"{metric.title()} Distribution by Segment"
+    assert ax.get_title() == f"{metric.title()}  Distribution by Segment"
+    plt.close(ax.figure)
+
+
+@pytest.mark.parametrize("flip", [False, True])
+def test_axis_limits_follow_orientation(flip):
+    ax = rfm_plot_segment_summary(SUMMARY, metric="customers", flip=flip)
+    values = SUMMARY["customers"].to_numpy()
+    n = len(values)
+    if flip:
+        # Category axis is y and must enclose exactly the three bars.
+        assert ax.get_ylim() == pytest.approx((-0.5, n - 0.5))
+        # Value axis is x and gets the R-style limit above the maximum.
+        assert ax.get_xlim()[0] == 0.0
+        assert ax.get_xlim()[1] == 52.0
+        assert ax.get_xlim()[1] >= values.max()
+        for bar, value in zip(ax.patches, values):
+            assert bar.get_width() == pytest.approx(value)
+    else:
+        # Category axis is x and must enclose exactly the three bars.
+        assert ax.get_xlim() == pytest.approx((-0.5, n - 0.5))
+        # Value axis is y and gets the R-style limit above the maximum.
+        assert ax.get_ylim()[0] == 0.0
+        assert ax.get_ylim()[1] == 52.0
+        assert ax.get_ylim()[1] >= values.max()
+        for bar, value in zip(ax.patches, values):
+            assert bar.get_height() == pytest.approx(value)
+    plt.close(ax.figure)
+
+
+@pytest.mark.parametrize("flip", [False, True])
+def test_bar_labels_sit_on_the_value_axis(flip):
+    ax = rfm_plot_segment_summary(SUMMARY, metric="customers", flip=flip)
+    values = SUMMARY["customers"].tolist()
+    assert len(ax.texts) == len(values)
+    for position, text in enumerate(ax.texts):
+        x, y = text.get_position()
+        assert text.get_text() == f"{values[position]:.0f}"
+        if flip:
+            assert y == pytest.approx(position)  # category axis
+            assert x > values[position]  # value axis, past the bar end
+        else:
+            assert x == pytest.approx(position)  # category axis
+            assert y > values[position]  # value axis, above the bar end
+    plt.close(ax.figure)
+
+
+def test_decimal_bar_labels_use_r_rounding():
+    summary = SUMMARY.copy()
+    summary.loc[0, "aov"] = 103.385
+    ax = rfm_plot_segment_summary(summary, metric="aov")
+    labels = [text.get_text() for text in ax.texts]
+    assert labels[0] == "103.39"
     plt.close(ax.figure)
 
 

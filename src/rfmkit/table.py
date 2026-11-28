@@ -212,7 +212,7 @@ def _metadata_constant(
     if not extra:
         return None
 
-    grouped = data.groupby(customer_id, sort=False, dropna=False)
+    grouped = data.groupby(customer_id, sort=False, dropna=False, observed=True)
     nunique = grouped[extra].nunique(dropna=True)
     varying = [c for c in extra if bool((nunique[c] > 1).any())]
     _utils.warn_dropped_metadata(varying)
@@ -228,7 +228,7 @@ def _metadata_constant(
 
     meta = (
         data[[customer_id] + kept]
-        .groupby(customer_id, sort=False, dropna=False, observed=False)
+        .groupby(customer_id, sort=False, dropna=False, observed=True)
         .agg(first_non_null)
         .reset_index()
         .rename(columns={customer_id: "customer_id"})
@@ -308,7 +308,7 @@ def rfm_table_order(
         }
     )
 
-    grouped = work.groupby(customer_id, sort=True, dropna=False, observed=False)
+    grouped = work.groupby(customer_id, sort=True, dropna=False, observed=True)
     agg = grouped.agg(
         date_most_recent=("__date__", lambda s: s.max(skipna=False)),
         amount=(revenue, lambda s: s.sum(skipna=False)),
@@ -426,12 +426,14 @@ def rfm_table_customer(
     counts = _utils.integer_counts(data[n_transactions], n_transactions)
 
     recency_series = data[recency]
+    extra_recency_date: str | None = None
     if pd.api.types.is_numeric_dtype(recency_series.dtype):
         _utils.require_numeric(recency_series, recency)
         recency_days = recency_series.astype("float64")
     else:
         dates = _utils.date_column(recency_series, recency)
         recency_days = _utils.days_between(ad, dates)
+        extra_recency_date = recency
 
     core = pd.DataFrame(
         {
@@ -446,6 +448,10 @@ def rfm_table_customer(
         core["amount"] = core["amount"].astype("int64")
 
     rfm, threshold = _score(core, rec_spec, freq_spec, mon_spec)
+    # R keeps the source date column as a trailing extra column on the
+    # customer/date path (it is dropped only from the day-count branch).
+    if extra_recency_date is not None and extra_recency_date not in rfm.columns:
+        rfm[extra_recency_date] = data[extra_recency_date]
     return RFMTable(
         rfm=rfm,
         threshold=threshold,

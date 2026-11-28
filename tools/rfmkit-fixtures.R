@@ -736,6 +736,44 @@ emit_full("edge_segments_inclusive", "customer_days", inclusive_data, EDGE_AD,
           five, five, five, expr555, segment = inclusive)
 
 # ---------------------------------------------------------------------------
+# Segment-summary aov rounding sweep (audit H1)
+# ---------------------------------------------------------------------------
+# R 4.x round(x, 2) picks the nearer of the two 2-dp candidates; pandas'
+# round() is half-to-even on the scaled value and disagrees on some values.
+# One unique segment per row makes the expected aov exactly round(amount/n, 2).
+
+set.seed(20261128)
+aov_n <- 1000L
+aov_rows <- data.frame(
+  segment = sprintf("s%04d", seq_len(aov_n)),
+  transaction_count = sample.int(8L, aov_n, replace = TRUE),
+  amount = sample.int(99900L, aov_n, replace = TRUE) / 100,
+  stringsAsFactors = FALSE
+)
+stopifnot(
+  nrow(aov_rows) == aov_n,
+  all(aov_rows$transaction_count >= 1L),
+  all(aov_rows$amount > 0)
+)
+aov_summary <- as.data.frame(rfm_segment_summary(aov_rows))
+aov_case <- list(
+  schema_version = 1,
+  case_id = "summary_aov_rounding",
+  kind = "summary",
+  path = "summary",
+  params = list(seed = 20261128L, n_rows = aov_n),
+  inputs = list(rows = aov_rows),
+  expected = list(segment_summary = aov_summary)
+)
+write_json_file(
+  aov_case, file.path(OUT, "cases", "summary_aov_rounding.json")
+)
+manifest_cases[[length(manifest_cases) + 1]] <- case_entry(
+  "summary_aov_rounding", "summary", "summary", aov_n,
+  "cases/summary_aov_rounding.json"
+)
+
+# ---------------------------------------------------------------------------
 # Manifest
 # ---------------------------------------------------------------------------
 

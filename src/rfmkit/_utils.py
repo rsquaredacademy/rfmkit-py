@@ -210,6 +210,45 @@ def integer_counts(series: pd.Series, name: str) -> pd.Series:
 
 
 # ---------------------------------------------------------------------------
+# Rounding
+# ---------------------------------------------------------------------------
+
+
+def r_round2(values: Any) -> np.ndarray:
+    """Round to two decimals exactly as R 4.x ``round(x, 2)``.
+
+    R picks the nearer of the two representable two-decimal candidates; on an
+    exact tie it takes the upper candidate when the scaled integer is odd and
+    the lower one otherwise.  The arithmetic is deliberately done in binary
+    doubles, exactly as R's ``fround()`` does, so values such as ``133.975``
+    land where R puts them.  This is neither numpy/pandas ``round`` nor
+    Python's built-in ``round``; both disagree with R on values such as
+    ``2.675`` and ``1.115``.  NaN and +/-inf pass through unchanged.
+    """
+    arr = np.asarray(values, dtype=np.float64)
+    flat = arr.reshape(-1)
+    out = flat.copy()
+    for index in np.flatnonzero(np.isfinite(flat)):
+        out[index] = _r_round2_scalar(float(flat[index]))
+    return out.reshape(arr.shape)
+
+
+def _r_round2_scalar(value: float) -> float:
+    """The scalar R ``fround(value, 2)`` step used by :func:`r_round2`."""
+    sign = -1.0 if value < 0.0 else 1.0
+    x = abs(value)
+    scaled = x * 100.0
+    lower_index = math.floor(scaled)
+    lower = lower_index / 100.0
+    upper = math.ceil(scaled) / 100.0
+    du = upper - x
+    dd = x - lower
+    if du < dd or (math.fmod(lower_index, 2.0) == 1.0 and du == dd):
+        return sign * upper
+    return sign * lower
+
+
+# ---------------------------------------------------------------------------
 # Binning
 # ---------------------------------------------------------------------------
 

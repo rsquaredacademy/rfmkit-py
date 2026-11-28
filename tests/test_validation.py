@@ -224,13 +224,13 @@ def test_segment_argument_validation():
         )
 
 
-def test_segment_scalar_bounds_are_broadcast():
+def test_segment_scalar_bounds_are_not_broadcast():
     data = _customers()
     table = rfm_table_customer(
         data, "id", "orders", "days", "revenue", dt.date(2026, 1, 10)
     )
-    result = rfm_segment(table, ["A", "B"], 1, 5, 1, 5, 1, 5)
-    assert set(result["segment"]) == {"A"}
+    with pytest.raises(ValueError, match="recency_lower"):
+        rfm_segment(table, ["A", "B"], 1, 5, 1, 5, 1, 5)
 
 
 def test_missing_segment_names_leave_rows_for_later_rules():
