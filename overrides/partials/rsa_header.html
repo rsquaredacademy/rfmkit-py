@@ -1,0 +1,91 @@
+{% set src = page.file.src_uri if page and page.file else '' %}
+{% set current_url = page.url if page else '' %}
+{% set on_home = page.is_homepage if page else false %}
+{% set on_start = src == 'get-started.md' %}
+{% set on_reference = current_url.startswith('reference/') %}
+{% set on_differences = src == 'differences-from-r.md' %}
+{% set on_changelog = src == 'changelog.md' %}
+<header class="md-header rsa-md-header" data-md-component="header">
+  <div class="rsa-navbar">
+    <div class="rsa-navbar-inner">
+      <label class="md-header__button md-icon rsa-nav-toggle" for="__drawer" aria-label="{{ lang.t('header') }}">
+        {% include ".icons/material/menu.svg" %}
+      </label>
+
+      <a class="rsa-brand" href="{{ nav.homepage.url | url }}" aria-label="{{ config.site_name }}">
+        <span class="rsa-brand-mark" aria-hidden="true">R</span>
+        <span class="rsa-brand-text">{{ config.site_name }}</span>
+      </a>
+
+      {% if config.extra.package_version %}
+        <small class="rsa-nav-version" title="Current package version">{{ config.extra.package_version }}</small>
+      {% endif %}
+
+      <nav class="rsa-nav-links" aria-label="Site navigation">
+        <a class="rsa-nav-link{% if on_home %} is-active{% endif %}" href="{{ nav.homepage.url | url }}">Home</a>
+        <a class="rsa-nav-link{% if on_start %} is-active{% endif %}" href="{{ 'get-started/' | url }}">Get started</a>
+
+        <details class="rsa-nav-dropdown">
+          <summary class="rsa-nav-link{% if on_reference %} is-active{% endif %}">
+            Reference
+            {% include ".icons/material/chevron-down.svg" %}
+          </summary>
+          <ul class="rsa-dropdown-menu">
+            <li><a href="{{ 'reference/' | url }}">Overview</a></li>
+            <li><a href="{{ 'reference/load-orders/' | url }}"><code>load_orders</code></a></li>
+            <li><a href="{{ 'reference/rfm-table-order/' | url }}"><code>rfm_table_order</code></a></li>
+            <li><a href="{{ 'reference/rfm-table-customer/' | url }}"><code>rfm_table_customer</code></a></li>
+            <li><a href="{{ 'reference/rfm-segment/' | url }}"><code>rfm_segment</code></a></li>
+            <li><a href="{{ 'reference/rfm-segment-summary/' | url }}"><code>rfm_segment_summary</code></a></li>
+            <li><a href="{{ 'reference/rfm-plot-segment-summary/' | url }}"><code>rfm_plot_segment_summary</code></a></li>
+            <li><a href="{{ 'reference/rfmtable/' | url }}"><code>RFMTable</code></a></li>
+          </ul>
+        </details>
+
+        <a class="rsa-nav-link{% if on_differences %} is-active{% endif %}" href="{{ 'differences-from-r/' | url }}">Differences from R</a>
+        <a class="rsa-nav-link{% if on_changelog %} is-active{% endif %}" href="{{ 'changelog/' | url }}">Changelog</a>
+      </nav>
+
+      <div class="rsa-nav-right">
+        <details class="rsa-nav-dropdown rsa-nav-learn">
+          <summary class="rsa-nav-link">
+            Learn RFM
+            {% include ".icons/material/chevron-down.svg" %}
+          </summary>
+          <ul class="rsa-dropdown-menu rsa-dropdown-menu--right">
+            <li>
+              <a href="{{ config.extra.courses.rfm.url }}?utm_source=docs&amp;utm_medium=navbar&amp;utm_campaign=rfmkit" target="_blank" rel="noopener">
+                Customer segmentation with RFM <span class="rsa-dropdown-meta">R course</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ config.extra.courses.python.url }}?utm_source=docs&amp;utm_medium=navbar&amp;utm_campaign=rfmkit" target="_blank" rel="noopener">
+                Customer segmentation with Python <span class="rsa-dropdown-meta">Python course</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+
+        {% if "material/search" in config.plugins %}
+          {% set search = config.plugins["material/search"] | attr("config") %}
+          {% if search.enabled %}
+            <label class="md-header__button md-icon rsa-search-button" for="__search" aria-label="{{ lang.t('search.placeholder') }}">
+              {% include ".icons/material/magnify.svg" %}
+            </label>
+            {% include "partials/search.html" %}
+          {% endif %}
+        {% endif %}
+
+        {% if config.repo_url %}
+          <a class="md-header__button md-icon rsa-icon-link" href="{{ config.repo_url }}" title="{{ lang.t('source') }}" aria-label="{{ lang.t('source') }}">
+            {% include ".icons/fontawesome/brands/github.svg" %}
+          </a>
+        {% endif %}
+
+        {% if config.theme.palette and not config.theme.palette is mapping %}
+          {% include "partials/palette.html" %}
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</header>

@@ -83,6 +83,32 @@ binning quirks. These are the deliberate differences:
 
 <https://rfmkit.rsquaredacademy.com>
 
+### Documentation theme updates
+
+The site uses the Rsquared Academy `rsatemplate` look in MkDocs Material. The
+template's CSS, JavaScript, site-kit files and 404 source are vendored unchanged
+under `docs/assets/rsatemplate/`; the MkDocs-specific mapping lives in
+`docs/stylesheets/rsalook.css`. `docs/assets/rsatemplate/SOURCE` records the
+rsatemplate repository and commit.
+
+When rsatemplate changes:
+
+1. Update your rsatemplate checkout and note the commit.
+2. Vendor the new assets from that commit:
+
+   ```bash
+   python tools/sync_rsatemplate.py --source ../rsatemplate --commit <sha>
+   python tools/sync_rsatemplate.py --source ../rsatemplate --commit <sha> --check
+   ```
+
+3. Rebuild the site with `mkdocs build --strict` and review the home page, a
+   guide, a reference page and the 404 page at 1440 px and 390 px, light and
+   dark, against the olsrr documentation site.
+4. Commit the vendored files, the updated `SOURCE`, and any needed adjustment in
+   `docs/stylesheets/rsalook.css`.
+
+Never edit the vendored files by hand: the next sync overwrites them.
+
 ## Licence
 
 MIT.

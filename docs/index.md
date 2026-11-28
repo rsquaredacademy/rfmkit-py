@@ -1,3 +1,8 @@
+---
+hide:
+  - toc
+---
+
 # rfmkit
 
 rfmkit scores customers by recency, frequency and monetary value and turns

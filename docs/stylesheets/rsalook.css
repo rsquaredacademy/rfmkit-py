@@ -1,0 +1,784 @@
+/* rfmkit: MkDocs Material layer for the rsatemplate (Direction B) look.
+   The vendored rsatemplate CSS in docs/assets/rsatemplate/ is unchanged; this
+   file only maps Material's class names and layout onto those classes. */
+
+:root {
+  --rsa-content-max: 1160px;
+  --rsa-text-max: 760px;
+}
+
+/* Material uses data-md-color-scheme instead of pkgdown's data-bs-theme.
+   Mirror the dark tokens from the vendored tokens.css here. */
+[data-md-color-scheme="slate"] {
+  --bg: #0b1220;
+  --surface: #111a2e;
+  --surface-tint: #13244a;
+  --ink: #e8edf5;
+  --ink-muted: #9aa8bd;
+  --line: #1f2a40;
+  --line-strong: #64748b;
+  --brand: #60a5fa;
+  --brand-hover: #93c5fd;
+  --on-brand: #0b1220;
+  --link: #93c5fd;
+  --signal-bg: #2e2410;
+  --signal-ink: #fcd34d;
+  --free-bg: #0f2a1c;
+  --free-ink: #86efac;
+  --danger: #f87171;
+  --code-bg: #060a14;
+  --code-ink: #e2e8f0;
+  --code-prompt: #93c5fd;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5);
+
+  --md-default-bg-color: var(--bg);
+  --md-default-fg-color: var(--ink);
+  --md-default-fg-color--light: var(--ink-muted);
+  --md-default-fg-color--lighter: #7c8ba1;
+  --md-default-fg-color--lightest: var(--line);
+  --md-code-bg-color: var(--surface);
+  --md-code-fg-color: var(--ink);
+  --md-typeset-a-color: var(--link);
+  --md-accent-fg-color: var(--brand-hover);
+  --md-primary-fg-color: var(--brand);
+  --md-primary-bg-color: var(--on-brand);
+}
+
+/* site-kit follows the Material switch, not only the OS preference. */
+[data-md-color-scheme="slate"] {
+  --rsa-accent: #3b82f6;
+  --rsa-accent-hover: #60a5fa;
+  --rsa-ink: #f8fafc;
+  --rsa-ink-secondary: #94a3b8;
+  --rsa-bg: #0f172a;
+  --rsa-border: #334155;
+  --rsa-focus-ring: #60a5fa;
+  --rsa-error: #fca5a5;
+  --rsa-decline-bg: #1e293b;
+  --rsa-decline-text: #f8fafc;
+  --rsa-decline-hover: #334155;
+  --rsa-accept-bg: #2563eb;
+  --rsa-accept-text: #ffffff;
+  --rsa-accept-hover: #3b82f6;
+}
+
+body {
+  padding-top: 0 !important;
+  background-color: var(--bg);
+}
+
+/* ------------------------------------------------------------- masthead */
+
+.md-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+  box-shadow: none;
+}
+
+.md-header[data-md-state="shadow"],
+.md-header--shadow {
+  box-shadow: none;
+}
+
+.md-header__button {
+  color: var(--ink-muted);
+}
+
+.md-header__button:hover {
+  color: var(--brand);
+}
+
+.rsa-navbar {
+  max-width: var(--rsa-content-max);
+  margin: 0 auto;
+  padding: 8px 20px;
+  min-height: 64px;
+}
+
+.rsa-navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  width: 100%;
+}
+
+.rsa-brand {
+  flex: 0 0 auto;
+}
+
+.rsa-brand-text {
+  max-width: 220px;
+}
+
+.rsa-nav-version {
+  flex: 0 0 auto;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.rsa-nav-toggle {
+  display: none;
+}
+
+.rsa-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 12px;
+  padding: 3px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+}
+
+.rsa-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--ink-muted) !important;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  white-space: nowrap;
+  font-weight: 500;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rsa-nav-link::-webkit-details-marker {
+  display: none;
+}
+
+.rsa-nav-link::marker {
+  content: "";
+}
+
+.rsa-nav-link svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.rsa-nav-link:hover,
+.rsa-nav-link:focus {
+  color: var(--ink) !important;
+  background-color: var(--bg);
+}
+
+.rsa-nav-link.is-active {
+  color: var(--brand) !important;
+  background-color: var(--bg);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.rsa-nav-dropdown {
+  position: relative;
+}
+
+.rsa-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  display: none;
+  min-width: 280px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.rsa-nav-dropdown[open] > .rsa-dropdown-menu {
+  display: block;
+}
+
+.rsa-dropdown-menu--right {
+  right: 0;
+  left: auto;
+}
+
+.rsa-dropdown-menu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.84rem;
+  text-decoration: none;
+}
+
+.rsa-dropdown-menu a:hover,
+.rsa-dropdown-menu a:focus {
+  background: var(--surface);
+  color: var(--brand);
+}
+
+.rsa-dropdown-menu code {
+  font-size: 0.78rem;
+}
+
+.rsa-dropdown-meta {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.rsa-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.rsa-nav-learn .rsa-nav-link {
+  font-weight: 600;
+}
+
+.rsa-nav-right .md-header__button {
+  margin: 0 2px;
+}
+
+@media screen and (min-width: 60em) {
+  .rsa-nav-right .md-search__inner {
+    width: 9.5rem;
+  }
+
+  .rsa-nav-right .md-search__form {
+    border-radius: var(--radius-sm);
+  }
+}
+
+.md-header__option {
+  margin: 0 2px;
+}
+
+.md-search__form {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.md-search__input {
+  color: var(--ink);
+}
+
+.md-search__input::placeholder {
+  color: var(--ink-muted);
+}
+
+.md-search__icon {
+  color: var(--ink-muted);
+}
+
+/* -------------------------------------------------------------- layout */
+
+.md-main {
+  background: var(--bg);
+}
+
+.md-main__inner {
+  max-width: var(--rsa-content-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.md-grid {
+  max-width: var(--rsa-content-max);
+}
+
+.md-content {
+  max-width: none;
+}
+
+.md-content__inner {
+  margin: 0;
+  padding: 24px 0 40px;
+}
+
+.md-typeset {
+  font-size: 0.8rem;
+  line-height: 1.625;
+}
+
+.md-typeset h1 {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.md-typeset h2 {
+  font-size: 1.5rem;
+  margin-top: 1.8rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.md-typeset h3 {
+  font-size: 1.15rem;
+  margin-top: 1.4rem;
+}
+
+.md-typeset pre,
+.md-typeset .highlight {
+  border-radius: var(--radius-md);
+}
+
+.md-typeset pre > code {
+  border-radius: var(--radius-md);
+}
+
+.md-typeset .highlight {
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.md-typeset .highlight pre {
+  background: transparent;
+  border: 0;
+}
+
+.md-typeset table:not([class]) {
+  background: var(--bg);
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-display);
+}
+
+.md-typeset table:not([class]) td {
+  border-top-color: var(--line);
+}
+
+/* The primary sidebar is the mobile drawer; desktop uses the top navbar. */
+@media screen and (min-width: 992px) {
+  .md-sidebar--primary {
+    display: none;
+  }
+
+  .md-sidebar--secondary {
+    padding-top: 28px;
+  }
+}
+
+.md-nav {
+  font-size: 0.78rem;
+}
+
+.md-nav__link {
+  color: var(--ink-muted);
+}
+
+.md-nav__link--active,
+.md-nav__link:hover {
+  color: var(--brand);
+}
+
+/* ------------------------------------------------------------ home page */
+
+.rsa-content {
+  max-width: var(--rsa-text-max);
+}
+
+.rsa-content--reference {
+  max-width: 820px;
+}
+
+.rsa-hero {
+  margin: 24px 0 8px;
+}
+
+.rsa-home-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+  margin-top: 28px;
+  margin-bottom: 40px;
+}
+
+.rsa-home-main {
+  min-width: 0;
+}
+
+.rsa-home-main > h1:first-child,
+.rsa-home-main .section.level1 > h1:first-child {
+  display: none;
+}
+
+.rsa-home-sidebar {
+  position: sticky;
+  top: 84px;
+  min-width: 0;
+}
+
+.rsa-home-sidebar .rsa-course-card {
+  margin-bottom: 0;
+}
+
+.rsa-course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rsa-course-list li {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.rsa-course-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--link);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.rsa-course-link:hover {
+  text-decoration: underline;
+}
+
+.rsa-course-tag {
+  display: inline-flex;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink-muted);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------- reference */
+
+.rsa-content--reference .doc-heading {
+  font-size: 2rem;
+  margin-top: 0.4rem;
+}
+
+.rsa-content--reference .doc-heading .doc-object-name {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.rsa-content--reference .doc-signature pre {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.rsa-content--reference .doc-section-title {
+  display: inline-block;
+  margin-bottom: 0.25rem;
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rsa-content--reference .doc-contents h2 {
+  font-size: 1.3rem;
+}
+
+.rsa-content--reference .doc-contents h3 {
+  font-size: 1.05rem;
+}
+
+/* ----------------------------------------------------------------- 404 */
+
+.rsa-404-wrap {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 56px 20px 48px;
+  text-align: center;
+}
+
+.rsa-404-code {
+  margin-bottom: 8px;
+  color: var(--brand);
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 18vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.rsa-404-wrap h1 {
+  margin-bottom: 10px;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+}
+
+.rsa-404-wrap p {
+  max-width: 46ch;
+  margin: 0 auto 22px;
+  color: var(--ink-muted);
+}
+
+.rsa-404-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.rsa-404-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 28px;
+  font-size: 0.84rem;
+}
+
+/* --------------------------------------------------------------- footer */
+
+.md-footer {
+  background: transparent;
+  color: var(--ink);
+}
+
+.rsa-footer {
+  width: 100%;
+}
+
+.rsa-footer-inner {
+  max-width: var(--rsa-content-max);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.md-footer a {
+  color: var(--link);
+}
+
+.md-footer a:hover {
+  color: var(--brand-hover);
+}
+
+/* ----------------------------------------------------------- responsive */
+
+@media screen and (max-width: 991.98px) {
+  .rsa-navbar {
+    min-height: 56px;
+    padding: 6px 12px;
+  }
+
+  .rsa-nav-toggle {
+    display: inline-flex;
+  }
+
+  .rsa-nav-links,
+  .rsa-nav-version,
+  .rsa-nav-learn {
+    display: none;
+  }
+
+  .rsa-brand-text {
+    max-width: 160px;
+  }
+
+  .rsa-hero {
+    margin-top: 16px;
+    padding: 24px 18px;
+  }
+
+  .rsa-home-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .rsa-home-sidebar {
+    position: static;
+  }
+
+  .rsa-content,
+  .rsa-content--reference {
+    max-width: none;
+  }
+
+  .rsa-footer-inner {
+    flex-direction: column;
+  }
+
+  .rsa-footer-signup {
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  .rsa-brand-text {
+    max-width: 110px;
+  }
+
+  .rsa-hero {
+    padding: 20px 14px;
+  }
+
+  .rsa-page-header h1,
+  .md-typeset h1 {
+    font-size: 1.7rem;
+  }
+
+  .rsa-404-code {
+    font-size: 4.5rem;
+  }
+}
+
+/* brand.css keeps the light brand ink; headings must follow the Material
+   scheme so they stay readable after the dark toggle. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6,
+.rsa-hero-title {
+  color: var(--ink);
+}
+
+/* 404 layout, from rsatemplate's inst/pkgdown/assets/404.html. */
+.rsa-404-header {
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.rsa-404-header .rsa-brand-text {
+  max-width: none;
+}
+
+.rsa-404-theme {
+  line-height: 1.4;
+}
+
+.rsa-404-header .rsa-404-inner {
+  max-width: var(--rsa-content-max);
+  margin: 0 auto;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.rsa-404-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.rsa-404-nav a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.rsa-404-nav a:hover {
+  color: var(--brand);
+}
+
+.rsa-404-nav .md-header__option {
+  margin: 0;
+}
+
+.rsa-404-nav .md-header__button {
+  color: var(--ink-muted);
+}
+
+.rsa-404-main {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.rsa-404-footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 22px 20px;
+}
+
+.rsa-404-footer .rsa-404-inner {
+  width: 100%;
+  max-width: var(--rsa-content-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  color: var(--ink-muted);
+  font-size: 0.84rem;
+}
+
+.rsa-404-footer [data-rsa-signup],
+.rsa-404-footer .rsa-signup {
+  width: 100%;
+  max-width: 360px;
+  min-width: 0;
+}
+
+.rsa-404-footer .rsa-signup {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.rsa-404-footer .rsa-signup * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media screen and (max-width: 560px) {
+  .rsa-404-header .rsa-404-inner {
+    padding: 12px 16px;
+    flex-wrap: wrap;
+  }
+
+  .rsa-404-nav {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .rsa-404-footer .rsa-404-inner {
+    flex-direction: column;
+  }
+
+  .rsa-404-footer [data-rsa-signup],
+  .rsa-404-footer .rsa-signup {
+    max-width: 100%;
+  }
+}

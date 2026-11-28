@@ -7,6 +7,7 @@ repo_name: rsquaredacademy/rfmkit
 
 exclude_docs: |
   _snippets/
+  assets/rsatemplate/404.html
 
 nav:
   - Home: index.md
@@ -22,6 +23,9 @@ nav:
       - RFMTable: reference/rfmtable.md
   - Differences from R: differences-from-r.md
   - Changelog: changelog.md
+  - Learn RFM:
+      - Customer segmentation with RFM: https://www.rsquaredacademy.com/courses/customer-segmentation-rfm?utm_source=docs&utm_medium=navbar&utm_campaign=rfmkit
+      - Customer segmentation with Python: https://www.rsquaredacademy.com/courses?utm_source=docs&utm_medium=navbar&utm_campaign=rfmkit
 
 theme:
   name: material
@@ -31,19 +35,34 @@ theme:
   logo: assets/logo/rsquared-lockup.svg
   favicon: assets/favicon/favicon.ico
   palette:
-    scheme: default
-    primary: custom
-    accent: custom
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
   features:
     - navigation.sections
     - navigation.top
-    - content.code.copy
     - search.suggest
     - search.highlight
     - toc.follow
 
 extra_css:
+  - assets/rsatemplate/css/tokens.css
+  - assets/rsatemplate/css/rsatemplate.css
+  - assets/rsatemplate/site-kit/rsa-consent.css
+  - assets/rsatemplate/site-kit/rsa-signup.css
   - stylesheets/brand.css
+  - stylesheets/rsalook.css
 
 markdown_extensions:
   - admonition
@@ -95,3 +114,13 @@ copyright: >-
 
 extra:
   generator: false
+  courses:
+    rfm:
+      label: Customer segmentation with RFM
+      url: https://www.rsquaredacademy.com/courses/customer-segmentation-rfm
+    python:
+      label: Customer segmentation with Python
+      url: https://www.rsquaredacademy.com/courses
+
+hooks:
+  - tools/mkdocs_hooks.py
