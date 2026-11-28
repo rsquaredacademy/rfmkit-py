@@ -8,9 +8,8 @@
 
 # User-specific files
 .Ruserdata
-
-# Example RStudio Project files
 .Rproj.user/
+.Rproj.user
 
 # Output files from R CMD build
 /*.tar.gz
@@ -18,10 +17,21 @@
 # Output files from R CMD check
 /*.Rcheck/
 
-# Rcpp / C++ object files
+# Rcpp / C++ / object files
 *.o
 *.so
 *.dll
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+*.egg-info/
+dist/
+build/
 
 # OS generated files
 .DS_Store
@@ -42,3 +52,10 @@ Thumbs.db
 # Internal / Private Documentation
 roadmap/
 roadmap_muse.md
+
+# Scratch space for the build task
+.b1-tmp/
+.aud1-tmp/
+
+# Scratch space for the audit-fix task
+.fx1-tmp/

@@ -1,0 +1,4 @@
+R 4.6.1
+rfm 0.5.1 (commit 18f27e5)
+dplyr 1.2.1
+jsonlite 2.0.0

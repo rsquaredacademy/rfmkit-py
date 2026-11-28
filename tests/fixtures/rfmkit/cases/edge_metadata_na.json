@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_metadata_na",
+  "kind": "xfail",
+  "path": "order",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "5",
+      "5",
+      "5"
+    ],
+    "recency_kind": "date",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "a",
+        "order_date": "2025-12-31",
+        "revenue": 10,
+        "region": "x"
+      },
+      {
+        "customer_id": "b",
+        "order_date": "2025-12-21",
+        "revenue": 10,
+        "region": "x"
+      },
+      {
+        "customer_id": "c",
+        "order_date": "2025-12-11",
+        "revenue": 10,
+        "region": null
+      }
+    ]
+  },
+  "expected": {
+    "port": "fixed-in-rfmkit",
+    "xfail_reason": "Q8: R counts NA as a distinct metadata value and drops region"
+  }
+}

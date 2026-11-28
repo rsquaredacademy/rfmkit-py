@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_duplicate_customer_ids",
+  "kind": "error",
+  "path": "customer_days",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "5",
+      "5",
+      "5"
+    ],
+    "recency_kind": "days",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "a",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 5
+      },
+      {
+        "customer_id": "a",
+        "recency": 2,
+        "n_transactions": 2,
+        "total_revenue": 10
+      }
+    ]
+  },
+  "expected": {
+    "error_phase": "duplicate_ids",
+    "r_message": "Duplicated customer IDs: customer-level input must have one row per customer.",
+    "pytest_match": "Duplicated customer IDs",
+    "port": "as-is"
+  }
+}

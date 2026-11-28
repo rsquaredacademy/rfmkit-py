@@ -1,0 +1,606 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_cutpoint_1_31",
+  "kind": "full",
+  "path": "customer_days",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 6,
+    "bins_expr": [
+      "5",
+      "5",
+      "6"
+    ],
+    "recency_kind": "days",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "c01",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "c02",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 2
+      },
+      {
+        "customer_id": "c03",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 3
+      },
+      {
+        "customer_id": "c04",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 4
+      },
+      {
+        "customer_id": "c05",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 5
+      },
+      {
+        "customer_id": "c06",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 6
+      },
+      {
+        "customer_id": "c07",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 7
+      },
+      {
+        "customer_id": "c08",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 8
+      },
+      {
+        "customer_id": "c09",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 9
+      },
+      {
+        "customer_id": "c10",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 10
+      },
+      {
+        "customer_id": "c11",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 11
+      },
+      {
+        "customer_id": "c12",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 12
+      },
+      {
+        "customer_id": "c13",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 13
+      },
+      {
+        "customer_id": "c14",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 14
+      },
+      {
+        "customer_id": "c15",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 15
+      },
+      {
+        "customer_id": "c16",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 16
+      },
+      {
+        "customer_id": "c17",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 17
+      },
+      {
+        "customer_id": "c18",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 18
+      },
+      {
+        "customer_id": "c19",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 19
+      },
+      {
+        "customer_id": "c20",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 20
+      },
+      {
+        "customer_id": "c21",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 21
+      },
+      {
+        "customer_id": "c22",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 22
+      },
+      {
+        "customer_id": "c23",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 23
+      },
+      {
+        "customer_id": "c24",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 24
+      },
+      {
+        "customer_id": "c25",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 25
+      },
+      {
+        "customer_id": "c26",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 26
+      },
+      {
+        "customer_id": "c27",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 27
+      },
+      {
+        "customer_id": "c28",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 28
+      },
+      {
+        "customer_id": "c29",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 29
+      },
+      {
+        "customer_id": "c30",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 30
+      },
+      {
+        "customer_id": "c31",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 31
+      }
+    ]
+  },
+  "expected": {
+    "n_intervals": {
+      "recency": 6,
+      "frequency": 6,
+      "monetary": 6
+    },
+    "threshold_score_order": {
+      "recency": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "frequency": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "monetary": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "row_order": "input_order",
+    "rfm": [
+      {
+        "customer_id": "c01",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "c02",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 2,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "c03",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 3,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "c04",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 4,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "c05",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 5,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "c06",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 6,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "c07",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 7,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 2,
+        "rfm_score": 512
+      },
+      {
+        "customer_id": "c08",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 8,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 2,
+        "rfm_score": 512
+      },
+      {
+        "customer_id": "c09",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 9,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 2,
+        "rfm_score": 512
+      },
+      {
+        "customer_id": "c10",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 10,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 2,
+        "rfm_score": 512
+      },
+      {
+        "customer_id": "c11",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 11,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 2,
+        "rfm_score": 512
+      },
+      {
+        "customer_id": "c12",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 12,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 3,
+        "rfm_score": 513
+      },
+      {
+        "customer_id": "c13",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 13,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 3,
+        "rfm_score": 513
+      },
+      {
+        "customer_id": "c14",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 14,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 3,
+        "rfm_score": 513
+      },
+      {
+        "customer_id": "c15",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 15,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 3,
+        "rfm_score": 513
+      },
+      {
+        "customer_id": "c16",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 16,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 3,
+        "rfm_score": 513
+      },
+      {
+        "customer_id": "c17",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 17,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 4,
+        "rfm_score": 514
+      },
+      {
+        "customer_id": "c18",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 18,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 4,
+        "rfm_score": 514
+      },
+      {
+        "customer_id": "c19",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 19,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 4,
+        "rfm_score": 514
+      },
+      {
+        "customer_id": "c20",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 20,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 4,
+        "rfm_score": 514
+      },
+      {
+        "customer_id": "c21",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 21,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 4,
+        "rfm_score": 514
+      },
+      {
+        "customer_id": "c22",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 22,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 5,
+        "rfm_score": 515
+      },
+      {
+        "customer_id": "c23",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 23,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 5,
+        "rfm_score": 515
+      },
+      {
+        "customer_id": "c24",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 24,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 5,
+        "rfm_score": 515
+      },
+      {
+        "customer_id": "c25",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 25,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 5,
+        "rfm_score": 515
+      },
+      {
+        "customer_id": "c26",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 26,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 5,
+        "rfm_score": 515
+      },
+      {
+        "customer_id": "c27",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 27,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 6,
+        "rfm_score": 516
+      },
+      {
+        "customer_id": "c28",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 28,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 6,
+        "rfm_score": 516
+      },
+      {
+        "customer_id": "c29",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 29,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 6,
+        "rfm_score": 516
+      },
+      {
+        "customer_id": "c30",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 30,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 6,
+        "rfm_score": 516
+      },
+      {
+        "customer_id": "c31",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 31,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 6,
+        "rfm_score": 516
+      }
+    ],
+    "threshold": [
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 6
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 6,
+        "monetary_upper": 11
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 11,
+        "monetary_upper": 16
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 16,
+        "monetary_upper": 21
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 21,
+        "monetary_upper": 26
+      },
+      {
+        "recency_lower": null,
+        "recency_upper": null,
+        "frequency_lower": null,
+        "frequency_upper": null,
+        "monetary_lower": 26,
+        "monetary_upper": 31
+      }
+    ],
+    "segment": null
+  }
+}

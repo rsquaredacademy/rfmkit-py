@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rfmkit"
+version = "0.1.0"
+description = "Recency, frequency and monetary (RFM) analysis in pure pandas and matplotlib."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Rsquared Academy", email = "aravindhebbali@rsquaredacademy.com" },
+]
+keywords = ["rfm", "recency", "frequency", "monetary", "customer", "segmentation", "marketing"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2",
+  "coverage[toml]>=7.5",
+  "pytest>=8.0",
+  "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://rfmkit.rsquaredacademy.com"
+Documentation = "https://rfmkit.rsquaredacademy.com"
+Repository = "https://github.com/rsquaredacademy/rfmkit"
+Issues = "https://github.com/rsquaredacademy/rfmkit/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rfmkit"]
+artifacts = ["src/rfmkit/py.typed"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+  "src/rfmkit",
+  "tests",
+  "tools",
+  "README.md",
+  "LICENSE",
+  "CHANGELOG.md",
+  "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["rfmkit"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+exclude_lines = [
+  "pragma: no cover",
+  "if TYPE_CHECKING:",
+]
