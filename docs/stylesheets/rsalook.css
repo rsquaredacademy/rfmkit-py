@@ -525,12 +525,8 @@ body {
 }
 
 .rsa-course-link-title {
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   min-width: 0;
-}
-
-@media (max-width: 340px) {
-  .rsa-course-link-title { flex-basis: 100%; }
 }
 
 .rsa-nowrap { white-space: nowrap; }
