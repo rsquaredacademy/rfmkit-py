@@ -21,7 +21,7 @@ from rfmkit import load_orders, rfm_table_order
 
 orders = load_orders()
 table = rfm_table_order(
-    orders,
+    orders[["customer_id", "order_date", "revenue"]],
     customer_id="customer_id",
     order_date="order_date",
     revenue="revenue",
@@ -32,29 +32,43 @@ print(table.rfm.head(3).to_string(index=False))
 ```
 
 ```text
-customer_id  recency_days  transaction_count  amount  recency_score  frequency_score  monetary_score  rfm_score
-      C0001         293.0                  5  304.19              2                3               4        234
-      C0002         220.0                  3  138.87              3                2               2        322
-      C0003         261.0                  2  161.62              2                1               3        213
+customer_id  recency_days  transaction_count    amount  recency_score  frequency_score  monetary_score  rfm_score
+ LQ-C-00001             3                 76  20499.06              5                5               5        555
+ LQ-C-00002           428                 10    885.30              2                5               5        255
+ LQ-C-00003           180                  6    708.45              3                4               5        345
 ```
 
-Segment the scored customers and summarise the result:
+Segment the scored customers with R rfm's ten standard segments and summarise
+the result. The thresholds are the ones in the R rfm vignette; the full table
+is on the [Get started](https://rfmkit.rsquaredacademy.com/get-started/)
+page.
 
 ```python
 from rfmkit import rfm_segment, rfm_segment_summary
 
 segments = rfm_segment(
     table,
-    segment_names=["Champions"],
-    recency_lower=[5], recency_upper=[5],
-    frequency_lower=[5], frequency_upper=[5],
-    monetary_lower=[5], monetary_upper=[5],
+    segment_names=[
+        "Champions", "Potential Loyalist", "Loyal Customers", "Promising",
+        "New Customers", "Can't Lose Them", "At Risk", "Need Attention",
+        "About To Sleep", "Lost",
+    ],
+    recency_lower=[5, 3, 2, 3, 4, 1, 1, 1, 2, 1],
+    recency_upper=[5, 5, 4, 4, 5, 2, 2, 3, 3, 1],
+    frequency_lower=[5, 3, 2, 1, 1, 3, 2, 3, 1, 1],
+    frequency_upper=[5, 5, 4, 3, 3, 4, 5, 5, 3, 5],
+    monetary_lower=[5, 2, 2, 3, 1, 4, 4, 3, 1, 1],
+    monetary_upper=[5, 5, 4, 5, 5, 5, 5, 5, 4, 5],
 )
 print(rfm_segment_summary(segments))
 ```
 
-`rfmkit.datasets.load_orders()` ships a synthetic two-year order history for
-1,000 customers and 5,000 orders.
+`rfmkit.load_orders()` ships Lumaquill Online, a simulated two-year order
+history for 1,000 invented customers and 8,616 orders. `load_customers()` ships
+the matching customer table. Lumaquill Online is a fictional company: the
+people, names and orders are simulated, not real, and the data is released
+under rfmkit's MIT licence. It is generated deterministically by
+`tools/generate_lumaquill_online.py`.
 
 ## Differences from R
 
@@ -65,6 +79,8 @@ binning quirks. These are the deliberate differences:
   it and produces non-quintile cuts.
 - **Date-time columns.** A date-time `order_date` or recency column raises
   `TypeError` naming the column; R silently computes a huge negative recency.
+- **Fractional recency.** `recency_days` is an integer column, so a fractional
+  day count raises `ValueError`; R keeps a fractional `recency_days`.
 - **Constant extra columns with `NA`.** An extra order column is kept when its
   non-missing values are constant, even if one value is `NA`; R drops it.
 - **Empty input.** Returns a zero-row table; R fails inside `findInterval`.

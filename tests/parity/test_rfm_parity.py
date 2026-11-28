@@ -33,8 +33,8 @@ from rfmkit import RFMTable, rfm_segment_summary
 CASES = load_cases()
 XFAIL_CASES = [case for case in CASES if case["kind"] == "xfail"]
 SCORE_COLUMNS = ("recency_score", "frequency_score", "monetary_score")
-DOUBLE_COLUMNS = ("recency_days", "amount", "rfm_score")
-INT_COLUMNS = ("transaction_count",) + SCORE_COLUMNS + ("rfm_score",)
+DOUBLE_COLUMNS = ("amount", "rfm_score")
+INT_COLUMNS = ("recency_days", "transaction_count") + SCORE_COLUMNS + ("rfm_score",)
 
 
 @pytest.mark.parametrize("case", CASES, ids=[c["case_id"] for c in CASES])
@@ -169,6 +169,7 @@ def test_adapter_dtype_guard_is_not_vacuous():
     float_scores = pd.DataFrame(
         {
             "customer_id": ["a"],
+            "recency_days": [1],
             "transaction_count": [1],
             "recency_score": [5.0],
             "frequency_score": [1.0],

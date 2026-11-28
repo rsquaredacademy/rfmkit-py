@@ -2,7 +2,7 @@
 from rfmkit import rfm_table_order
 
 table = rfm_table_order(
-    orders,
+    orders[["customer_id", "order_date", "revenue"]],
     customer_id="customer_id",
     order_date="order_date",
     revenue="revenue",
@@ -25,10 +25,10 @@ print(
 ```
 
 ```text { .output }
-customer_id  recency_days  transaction_count  amount  rfm_score
-      C0001         293.0                  5  304.19        234
-      C0002         220.0                  3  138.87        322
-      C0003         261.0                  2  161.62        213
-      C0004         164.0                  2   94.58        412
-      C0005         272.0                  5  178.91        233
+customer_id  recency_days  transaction_count   amount  rfm_score
+ LQ-C-00001             3                 76 20499.06        555
+ LQ-C-00002           428                 10   885.30        255
+ LQ-C-00003           180                  6   708.45        345
+ LQ-C-00004           531                  1    23.32        112
+ LQ-C-00005            38                 18    98.29        454
 ```

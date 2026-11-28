@@ -7,6 +7,8 @@ binning quirks. These are the deliberate differences.
   accepts it and produces non-quintile cuts.
 - **Date-time columns.** A date-time `order_date` or recency column raises
   `TypeError` naming the column; R silently computes a huge negative recency.
+- **Fractional recency.** `recency_days` is an integer column, so a fractional
+  day count raises `ValueError`; R keeps a fractional `recency_days`.
 - **Constant extra columns with `NA`.** An extra order column is kept when its
   non-missing values are constant, even if one value is `NA`; R drops it.
 - **Empty input.** Returns a zero-row table; R fails inside `findInterval`.

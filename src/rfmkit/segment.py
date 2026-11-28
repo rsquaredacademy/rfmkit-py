@@ -101,8 +101,9 @@ def rfm_segment(
     --------
     >>> import pandas as pd
     >>> from rfmkit import load_orders, rfm_table_order, rfm_segment
+    >>> orders = load_orders()
     >>> table = rfm_table_order(
-    ...     load_orders(),
+    ...     orders[["customer_id", "order_date", "revenue"]],
     ...     "customer_id",
     ...     "order_date",
     ...     "revenue",
@@ -110,10 +111,17 @@ def rfm_segment(
     ... )
     >>> segments = rfm_segment(
     ...     table,
-    ...     segment_names=["Champions"],
-    ...     recency_lower=[5], recency_upper=[5],
-    ...     frequency_lower=[5], frequency_upper=[5],
-    ...     monetary_lower=[5], monetary_upper=[5],
+    ...     segment_names=[
+    ...         "Champions", "Potential Loyalist", "Loyal Customers",
+    ...         "Promising", "New Customers", "Can't Lose Them", "At Risk",
+    ...         "Need Attention", "About To Sleep", "Lost",
+    ...     ],
+    ...     recency_lower=[5, 3, 2, 3, 4, 1, 1, 1, 2, 1],
+    ...     recency_upper=[5, 5, 4, 4, 5, 2, 2, 3, 3, 1],
+    ...     frequency_lower=[5, 3, 2, 1, 1, 3, 2, 3, 1, 1],
+    ...     frequency_upper=[5, 5, 4, 3, 3, 4, 5, 5, 3, 5],
+    ...     monetary_lower=[5, 2, 2, 3, 1, 4, 4, 3, 1, 1],
+    ...     monetary_upper=[5, 5, 4, 5, 5, 5, 5, 5, 4, 5],
     ... )
     >>> "segment" in segments.columns
     True
@@ -181,15 +189,25 @@ def rfm_segment_summary(segments: pd.DataFrame) -> pd.DataFrame:
     --------
     >>> import pandas as pd
     >>> from rfmkit import load_orders, rfm_table_order, rfm_segment
+    >>> orders = load_orders()
     >>> table = rfm_table_order(
-    ...     load_orders(),
+    ...     orders[["customer_id", "order_date", "revenue"]],
     ...     "customer_id",
     ...     "order_date",
     ...     "revenue",
     ...     pd.Timestamp("2026-01-01"),
     ... )
     >>> seg = rfm_segment(
-    ...     table, ["Champions"], [5], [5], [5], [5], [5], [5]
+    ...     table,
+    ...     ["Champions", "Potential Loyalist", "Loyal Customers", "Promising",
+    ...      "New Customers", "Can't Lose Them", "At Risk", "Need Attention",
+    ...      "About To Sleep", "Lost"],
+    ...     [5, 3, 2, 3, 4, 1, 1, 1, 2, 1],
+    ...     [5, 5, 4, 4, 5, 2, 2, 3, 3, 1],
+    ...     [5, 3, 2, 1, 1, 3, 2, 3, 1, 1],
+    ...     [5, 5, 4, 3, 3, 4, 5, 5, 3, 5],
+    ...     [5, 2, 2, 3, 1, 4, 4, 3, 1, 1],
+    ...     [5, 5, 4, 5, 5, 5, 5, 5, 4, 5],
     ... )
     >>> rfm_segment_summary(seg).columns.tolist()
     ['segment', 'customers', 'orders', 'revenue', 'aov']

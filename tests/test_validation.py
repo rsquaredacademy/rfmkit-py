@@ -106,7 +106,7 @@ def test_object_date_column_is_accepted():
     table = rfm_table_customer(
         data, "id", "orders", "last_seen", "revenue", dt.date(2026, 1, 10)
     )
-    assert table.rfm["recency_days"].tolist() == [1.0, 2.0]
+    assert table.rfm["recency_days"].tolist() == [1, 2]
 
 
 def test_text_date_column_is_rejected():
@@ -157,6 +157,32 @@ def test_integer_count_out_of_range_and_null():
     )
     assert str(table.rfm["transaction_count"].dtype) == "Int64"
     assert table.rfm["transaction_count"].isna().sum() == 1
+
+
+def test_missing_recency_is_nullable_integer():
+    data = _customers()
+    with_null = data.copy()
+    with_null["days"] = pd.Series([1.0, np.nan, 3.0])
+    table = rfm_table_customer(
+        with_null,
+        "id",
+        "orders",
+        "days",
+        "revenue",
+        dt.date(2026, 1, 10),
+        recency_bins=[2, 3],
+    )
+    assert str(table.rfm["recency_days"].dtype) == "Int64"
+    assert table.rfm["recency_days"].isna().sum() == 1
+
+
+def test_fractional_recency_is_rejected():
+    data = _customers()
+    data["days"] = pd.Series([1.5, 2.0, 3.0])
+    with pytest.raises(ValueError, match="whole days"):
+        rfm_table_customer(
+            data, "id", "orders", "days", "revenue", dt.date(2026, 1, 10)
+        )
 
 
 def test_missing_columns_name_the_column():

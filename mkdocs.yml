@@ -15,6 +15,7 @@ nav:
   - Reference:
       - Overview: reference/index.md
       - load_orders: reference/load-orders.md
+      - load_customers: reference/load-customers.md
       - rfm_table_order: reference/rfm-table-order.md
       - rfm_table_customer: reference/rfm-table-customer.md
       - rfm_segment: reference/rfm-segment.md

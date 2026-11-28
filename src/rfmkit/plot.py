@@ -70,15 +70,25 @@ def rfm_plot_segment_summary(
     ...     load_orders, rfm_table_order, rfm_segment, rfm_segment_summary,
     ...     rfm_plot_segment_summary,
     ... )
+    >>> orders = load_orders()
     >>> table = rfm_table_order(
-    ...     load_orders(),
+    ...     orders[["customer_id", "order_date", "revenue"]],
     ...     "customer_id",
     ...     "order_date",
     ...     "revenue",
     ...     pd.Timestamp("2026-01-01"),
     ... )
     >>> seg = rfm_segment(
-    ...     table, ["Champions"], [5], [5], [5], [5], [5], [5]
+    ...     table,
+    ...     ["Champions", "Potential Loyalist", "Loyal Customers", "Promising",
+    ...      "New Customers", "Can't Lose Them", "At Risk", "Need Attention",
+    ...      "About To Sleep", "Lost"],
+    ...     [5, 3, 2, 3, 4, 1, 1, 1, 2, 1],
+    ...     [5, 5, 4, 4, 5, 2, 2, 3, 3, 1],
+    ...     [5, 3, 2, 1, 1, 3, 2, 3, 1, 1],
+    ...     [5, 5, 4, 3, 3, 4, 5, 5, 3, 5],
+    ...     [5, 2, 2, 3, 1, 4, 4, 3, 1, 1],
+    ...     [5, 5, 4, 5, 5, 5, 5, 5, 4, 5],
     ... )
     >>> ax = rfm_plot_segment_summary(rfm_segment_summary(seg))
     >>> type(ax).__name__
