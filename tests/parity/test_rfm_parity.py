@@ -24,7 +24,7 @@ from conftest import (
     result_threshold,
     run_rfmkit,
 )
-from rfmkit import RFMTable
+from rfmkit import RFMTable, rfm_segment_summary
 
 CASES = load_cases()
 SCORE_COLUMNS = ("recency_score", "frequency_score", "monetary_score")
@@ -76,6 +76,18 @@ def test_case(case):
     for row, want in zip(got_threshold, want_threshold):
         for key, value in want.items():
             close_or_null(row[key], value)
+
+    if "segment_summary" in case["expected"]:
+        summary = rfm_segment_summary(result)
+        want_summary = case["expected"]["segment_summary"]
+        assert summary["segment"].tolist() == [
+            row["segment"] for row in want_summary
+        ]
+        for row, want in zip(frame_records(summary), want_summary):
+            assert int(row["customers"]) == int(want["customers"])
+            assert int(row["orders"]) == int(want["orders"])
+            close_or_null(row["revenue"], want["revenue"])
+            close_or_null(row["aov"], want["aov"])
 
 
 def test_scores_are_exact_integers():

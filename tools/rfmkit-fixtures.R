@@ -293,9 +293,10 @@ for (spec in bundle_cases) {
     spec$path, spec$data, spec$ad, spec$rb, spec$fb, spec$mb
   )
   rfm <- extract_rfm(out)
+  seg_result <- NULL
   if (!is.null(spec$segment)) {
-    seg <- do.call(rfm_segment, c(list(out), spec$segment))
-    rfm$segment <- as.character(seg$segment)
+    seg_result <- do.call(rfm_segment, c(list(out), spec$segment))
+    rfm$segment <- as.character(seg_result$segment)
   }
   layout <- threshold_layout(out)
 
@@ -323,6 +324,9 @@ for (spec in bundle_cases) {
       threshold_md5 = md5_uncompressed(file.path(OUT, thr_file))
     )
   )
+  if (!is.null(seg_result)) {
+    expected$segment_summary <- as.data.frame(rfm_segment_summary(seg_result))
+  }
 
   case <- list(
     schema_version = 1,

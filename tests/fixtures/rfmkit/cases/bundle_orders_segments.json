@@ -87,6 +87,78 @@
       ]
     },
     "md5": "77aa00d2ed766af92256c8a6748122a1",
-    "threshold_md5": "9fded78bc32400504465dc8bc8c40e84"
+    "threshold_md5": "9fded78bc32400504465dc8bc8c40e84",
+    "segment_summary": [
+      {
+        "segment": "About To Sleep",
+        "customers": 101,
+        "orders": 279,
+        "revenue": 23194,
+        "aov": 83.13
+      },
+      {
+        "segment": "At Risk",
+        "customers": 28,
+        "orders": 216,
+        "revenue": 22227,
+        "aov": 102.9
+      },
+      {
+        "segment": "Can't Lose Them",
+        "customers": 48,
+        "orders": 281,
+        "revenue": 33144,
+        "aov": 117.95
+      },
+      {
+        "segment": "Champions",
+        "customers": 35,
+        "orders": 316,
+        "revenue": 31646,
+        "aov": 100.15
+      },
+      {
+        "segment": "Lost",
+        "customers": 148,
+        "orders": 393,
+        "revenue": 35324,
+        "aov": 89.88
+      },
+      {
+        "segment": "Loyal Customers",
+        "customers": 171,
+        "orders": 803,
+        "revenue": 76817,
+        "aov": 95.66
+      },
+      {
+        "segment": "Need Attention",
+        "customers": 10,
+        "orders": 57,
+        "revenue": 4562,
+        "aov": 80.04
+      },
+      {
+        "segment": "New Customers",
+        "customers": 104,
+        "orders": 329,
+        "revenue": 28837,
+        "aov": 87.65
+      },
+      {
+        "segment": "Potential Loyalist",
+        "customers": 341,
+        "orders": 2204,
+        "revenue": 204158,
+        "aov": 92.63
+      },
+      {
+        "segment": "Promising",
+        "customers": 9,
+        "orders": 28,
+        "revenue": 4249,
+        "aov": 151.75
+      }
+    ]
   }
 }
