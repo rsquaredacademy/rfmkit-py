@@ -107,7 +107,19 @@ table = rfm_table_order(
     analysis_date=pd.Timestamp("2026-01-01"),
 )
 
-print(table.rfm.head(3).to_string(index=False))
+print(
+    table.rfm[
+        [
+            "customer_id",
+            "recency_score",
+            "frequency_score",
+            "monetary_score",
+            "rfm_score",
+        ]
+    ]
+    .head(3)
+    .to_string(index=False)
+)
 """
 
 HOME_SEGMENTS = """\
@@ -146,11 +158,29 @@ table = rfm_table_order(
     analysis_date=pd.Timestamp("2026-01-01"),
 )
 
-print(table.rfm.head(5).to_string(index=False))
+print(
+    table.rfm[
+        [
+            "customer_id",
+            "recency_days",
+            "transaction_count",
+            "amount",
+            "rfm_score",
+        ]
+    ]
+    .head(5)
+    .to_string(index=False)
+)
 """
 
 GS_THRESHOLD = """\
-print(table.threshold.to_string(index=False))
+print(
+    table.threshold[
+        ["recency_lower", "recency_upper", "frequency_lower", "frequency_upper"]
+    ].to_string(index=False)
+)
+print()
+print(table.threshold[["monetary_lower", "monetary_upper"]].to_string(index=False))
 """
 
 GS_CUSTOMER = """\
@@ -174,7 +204,21 @@ customer_table = rfm_table_customer(
     analysis_date=pd.Timestamp("2026-01-01"),
 )
 
-print(customer_table.rfm.head(3).to_string(index=False))
+print(
+    customer_table.rfm[
+        [
+            "customer_id",
+            "recency_score",
+            "frequency_score",
+            "monetary_score",
+            "rfm_score",
+        ]
+    ]
+    .head(3)
+    .to_string(index=False)
+)
+print()
+print(customer_table.rfm[["customer_id", "recency_date"]].head(3).to_string(index=False))
 """
 
 GS_SEGMENT = """\

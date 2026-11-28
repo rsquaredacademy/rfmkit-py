@@ -15,6 +15,31 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  examples:
+    name: generated examples are current
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    env:
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install docs dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[docs]"
+
+      - name: Regenerate examples
+        run: python tools/build_docs_examples.py
+
+      - name: Check the committed snippets and chart are current
+        run: git diff --exit-code -- docs/_snippets docs/assets/images
+
   build:
     name: build with mkdocs --strict
     runs-on: ubuntu-latest

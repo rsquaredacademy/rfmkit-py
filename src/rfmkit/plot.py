@@ -65,12 +65,17 @@ def rfm_plot_segment_summary(
     --------
     >>> import matplotlib
     >>> matplotlib.use("Agg")
+    >>> import pandas as pd
     >>> from rfmkit import (
     ...     load_orders, rfm_table_order, rfm_segment, rfm_segment_summary,
     ...     rfm_plot_segment_summary,
     ... )
     >>> table = rfm_table_order(
-    ...     load_orders(), "customer_id", "order_date", "revenue", "2026-01-01"
+    ...     load_orders(),
+    ...     "customer_id",
+    ...     "order_date",
+    ...     "revenue",
+    ...     pd.Timestamp("2026-01-01"),
     ... )
     >>> seg = rfm_segment(
     ...     table, ["Champions"], [5], [5], [5], [5], [5], [5]

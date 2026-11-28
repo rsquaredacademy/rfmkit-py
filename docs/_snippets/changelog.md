@@ -12,6 +12,9 @@
 - `rfm_plot_segment_summary()` draws a matplotlib bar chart and returns the
   `Axes`; pass `ax=` to draw into your own figure.
 - Bundled synthetic orders data via `rfmkit.load_orders()`.
+- `rfm_score` is now an integer column: `int64` when every score is present
+  and pandas nullable `Int64` when any score is missing, matching the three
+  component score columns. The printed values are unchanged.
 - Audit round 1 fixes: `aov` rounds exactly like R 4.x (the nearer two-decimal
   candidate), flipped charts put their limits on the value axis, unused
   categories of a categorical customer id are dropped, the customer/date path

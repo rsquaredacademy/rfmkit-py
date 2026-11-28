@@ -37,4 +37,5 @@ def test_readme_example_runs():
     assert len(table.rfm) == 1000
     assert len(table.threshold) == 5
     assert table.rfm["rfm_score"].between(111, 555).all()
+    assert str(table.rfm["rfm_score"].dtype) == "int64"
     assert table.rfm["customer_id"].is_monotonic_increasing

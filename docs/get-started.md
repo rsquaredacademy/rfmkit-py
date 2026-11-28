@@ -22,7 +22,7 @@ recency, frequency and monetary value.
 --8<-- "_snippets/gs_order.md"
 
 C0001 last ordered 293 days before the analysis date and has five orders worth
-304.19, so its scores are 2, 3 and 4 and its RFM score is 234.
+304.19, so its RFM score is 234.
 
 ## Read the score boundaries
 

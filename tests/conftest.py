@@ -27,6 +27,7 @@ RFM_INTEGER_COLUMNS = (
     "recency_score",
     "frequency_score",
     "monetary_score",
+    "rfm_score",
 )
 SUMMARY_INTEGER_COLUMNS = ("customers", "orders")
 SUMMARY_FLOAT_COLUMNS = ("revenue", "aov")
@@ -144,15 +145,12 @@ def run_rfmkit(case: dict[str, Any]) -> RFMTable | pd.DataFrame:
 
 
 def assert_rfm_dtypes(result: RFMTable | pd.DataFrame) -> None:
-    """Scores and counts must come out as integers, ``rfm_score`` as float."""
+    """Scores, counts and ``rfm_score`` must all come out as integers."""
     frame = result_frame(result)
     for column in RFM_INTEGER_COLUMNS:
         assert pd.api.types.is_integer_dtype(frame[column].dtype), (
             f"{column} must have an integer dtype, got {frame[column].dtype}"
         )
-    assert pd.api.types.is_float_dtype(frame["rfm_score"].dtype), (
-        f"rfm_score must have a float dtype, got {frame['rfm_score'].dtype}"
-    )
 
 
 def result_frame(result: RFMTable | pd.DataFrame) -> pd.DataFrame:

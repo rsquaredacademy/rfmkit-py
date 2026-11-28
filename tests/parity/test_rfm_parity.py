@@ -11,6 +11,7 @@ import pytest
 
 from conftest import (
     FIXTURE_ROOT,
+    RFM_INTEGER_COLUMNS,
     SUMMARY_FLOAT_COLUMNS,
     SUMMARY_INTEGER_COLUMNS,
     TOL,
@@ -177,6 +178,11 @@ def test_adapter_dtype_guard_is_not_vacuous():
     )
     with pytest.raises(AssertionError, match="recency_score"):
         assert_rfm_dtypes(float_scores)
+    integer_scores = float_scores.copy()
+    integer_scores[list(RFM_INTEGER_COLUMNS[:-1])] = 1
+    integer_scores["transaction_count"] = 1
+    with pytest.raises(AssertionError, match="rfm_score"):
+        assert_rfm_dtypes(integer_scores)
 
 
 def test_scores_are_exact_integers():
@@ -237,6 +243,9 @@ def test_na_is_null():
     assert pd.isna(na_rows.iloc[0]["rfm_score"])
     assert frame["recency_score"].notna().sum() == 3
     assert frame["frequency_score"].notna().sum() == 3
+    for column in (*SCORE_COLUMNS, "rfm_score"):
+        expected = "Int64" if frame[column].isna().any() else "int64"
+        assert str(frame[column].dtype) == expected, column
 
 
 def test_dataset_digest():

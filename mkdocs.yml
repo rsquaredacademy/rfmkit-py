@@ -76,7 +76,7 @@ plugins:
           options:
             docstring_style: numpy
             docstring_section_style: table
-            show_docstring_examples: false
+            show_docstring_examples: true
             show_source: false
             show_root_heading: true
             show_root_full_path: false

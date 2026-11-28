@@ -21,8 +21,8 @@ Score the bundled orders with `rfm_table_order()`.
 
 --8<-- "_snippets/home_table.md"
 
-The first three customers score 234, 322 and 213, with the recency score first
-and the monetary score last.
+The first three customers have RFM scores 234, 322 and 213; the component
+scores run recency, frequency and monetary, then `rfm_score` combines them.
 
 Label the top customers with `rfm_segment()` and summarise them with
 `rfm_segment_summary()`.

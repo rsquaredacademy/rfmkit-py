@@ -99,9 +99,14 @@ def rfm_segment(
 
     Examples
     --------
+    >>> import pandas as pd
     >>> from rfmkit import load_orders, rfm_table_order, rfm_segment
     >>> table = rfm_table_order(
-    ...     load_orders(), "customer_id", "order_date", "revenue", "2026-01-01"
+    ...     load_orders(),
+    ...     "customer_id",
+    ...     "order_date",
+    ...     "revenue",
+    ...     pd.Timestamp("2026-01-01"),
     ... )
     >>> segments = rfm_segment(
     ...     table,
@@ -174,9 +179,14 @@ def rfm_segment_summary(segments: pd.DataFrame) -> pd.DataFrame:
 
     Examples
     --------
+    >>> import pandas as pd
     >>> from rfmkit import load_orders, rfm_table_order, rfm_segment
     >>> table = rfm_table_order(
-    ...     load_orders(), "customer_id", "order_date", "revenue", "2026-01-01"
+    ...     load_orders(),
+    ...     "customer_id",
+    ...     "order_date",
+    ...     "revenue",
+    ...     pd.Timestamp("2026-01-01"),
     ... )
     >>> seg = rfm_segment(
     ...     table, ["Champions"], [5], [5], [5], [5], [5], [5]

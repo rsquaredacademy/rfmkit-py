@@ -64,8 +64,8 @@ include = [
 ]
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-addopts = "-ra"
+testpaths = ["tests", "src/rfmkit"]
+addopts = "-ra --doctest-modules"
 
 [tool.coverage.run]
 source = ["rfmkit"]

@@ -151,11 +151,14 @@
   border-radius: 8px;
 }
 
-/* Executed output is wider than prose; a slightly smaller type size keeps
-   the full table visible without horizontal scrolling on a desktop. */
+/* Executed output keeps the normal code size; wide tables scroll inside
+   their block instead of shrinking the type. */
+.md-typeset .output pre {
+  overflow-x: auto;
+}
+
 .md-typeset .output pre > code {
-  font-size: 0.49rem;
-  line-height: 1.6;
+  white-space: pre;
 }
 
 .md-typeset .admonition,
