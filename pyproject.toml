@@ -45,8 +45,8 @@ docs = [
 [project.urls]
 Homepage = "https://rfmkit.rsquaredacademy.com"
 Documentation = "https://rfmkit.rsquaredacademy.com"
-Repository = "https://github.com/rsquaredacademy/rfmkit"
-Issues = "https://github.com/rsquaredacademy/rfmkit/issues"
+Repository = "https://github.com/rsquaredacademy/rfmkit-py"
+Issues = "https://github.com/rsquaredacademy/rfmkit-py/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/rfmkit"]
