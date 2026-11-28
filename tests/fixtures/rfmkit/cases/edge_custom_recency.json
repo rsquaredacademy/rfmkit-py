@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_custom_recency",
+  "kind": "full",
+  "path": "customer_days",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": [4, 6],
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "c(4,6)",
+      "5",
+      "5"
+    ],
+    "recency_kind": "days",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "a",
+        "recency": 3,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "b",
+        "recency": 4,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "c",
+        "recency": 5,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "d",
+        "recency": 6,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "e",
+        "recency": 7,
+        "n_transactions": 1,
+        "total_revenue": 1
+      }
+    ]
+  },
+  "expected": {
+    "n_intervals": {
+      "recency": 5,
+      "frequency": 5,
+      "monetary": 5
+    },
+    "threshold_score_order": {
+      "recency": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "frequency": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "monetary": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "row_order": "input_order",
+    "rfm": [
+      {
+        "customer_id": "a",
+        "recency_days": 3,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 3,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 311
+      },
+      {
+        "customer_id": "b",
+        "recency_days": 4,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 2,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 211
+      },
+      {
+        "customer_id": "c",
+        "recency_days": 5,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 2,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 211
+      },
+      {
+        "customer_id": "d",
+        "recency_days": 6,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 1,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 111
+      },
+      {
+        "customer_id": "e",
+        "recency_days": 7,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 1,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 111
+      }
+    ],
+    "threshold": [
+      {
+        "recency_lower": 3,
+        "recency_upper": 4,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": 4,
+        "recency_upper": 6,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": 6,
+        "recency_upper": 8,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": null,
+        "recency_upper": null,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": null,
+        "recency_upper": null,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      }
+    ],
+    "segment": null
+  }
+}

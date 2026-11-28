@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "reproducible": true,
+  "oracle": {
+    "package": "rfm",
+    "version": "0.5.1",
+    "commit": "18f27e5",
+    "branch": "task/rfm-ds1",
+    "r": "4.6.1",
+    "dplyr": "1.2.1",
+    "generator": "tools/rfmkit-fixtures.R"
+  },
+  "datasets": {
+    "rfm_data_orders": {
+      "file": "data/rfm_data_orders.csv.gz",
+      "rows": 4906,
+      "customers": 995,
+      "md5": "97b8032b213804080c50440355fcf416",
+      "date_min": "2001-10-29",
+      "date_max": "2006-12-30",
+      "revenue_sum": 464158
+    },
+    "rfm_data_customer": {
+      "file": "data/rfm_data_customer.csv.gz",
+      "rows": 39999,
+      "customers": 39999,
+      "md5": "c2533640494d8581218006f6b39ac7b0",
+      "visit_min": "2004-03-05",
+      "visit_max": "2006-12-30",
+      "orders_sum": 393223,
+      "revenue_sum": 37537400
+    }
+  },
+  "cases": [
+    {
+      "case_id": "bundle_customer_date_default",
+      "kind": "csv",
+      "path": "customer_date",
+      "n_rows": 39999,
+      "files": ["cases/bundle_customer_date_default.json", "data/bundle_customer_date_default.csv.gz", "data/bundle_customer_date_default_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_customer_days_custom",
+      "kind": "csv",
+      "path": "customer_days",
+      "n_rows": 39999,
+      "files": ["cases/bundle_customer_days_custom.json", "data/bundle_customer_days_custom.csv.gz", "data/bundle_customer_days_custom_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_customer_days_default",
+      "kind": "csv",
+      "path": "customer_days",
+      "n_rows": 39999,
+      "files": ["cases/bundle_customer_days_default.json", "data/bundle_customer_days_default.csv.gz", "data/bundle_customer_days_default_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_orders_custom",
+      "kind": "csv",
+      "path": "order",
+      "n_rows": 995,
+      "files": ["cases/bundle_orders_custom.json", "data/bundle_orders_custom.csv.gz", "data/bundle_orders_custom_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_orders_default",
+      "kind": "csv",
+      "path": "order",
+      "n_rows": 995,
+      "files": ["cases/bundle_orders_default.json", "data/bundle_orders_default.csv.gz", "data/bundle_orders_default_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_orders_freq_plus",
+      "kind": "csv",
+      "path": "order",
+      "n_rows": 995,
+      "files": ["cases/bundle_orders_freq_plus.json", "data/bundle_orders_freq_plus.csv.gz", "data/bundle_orders_freq_plus_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_orders_later_date",
+      "kind": "csv",
+      "path": "order",
+      "n_rows": 995,
+      "files": ["cases/bundle_orders_later_date.json", "data/bundle_orders_later_date.csv.gz", "data/bundle_orders_later_date_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_orders_one_bin",
+      "kind": "csv",
+      "path": "order",
+      "n_rows": 995,
+      "files": ["cases/bundle_orders_one_bin.json", "data/bundle_orders_one_bin.csv.gz", "data/bundle_orders_one_bin_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_orders_segments",
+      "kind": "csv",
+      "path": "order",
+      "n_rows": 995,
+      "files": ["cases/bundle_orders_segments.json", "data/bundle_orders_segments.csv.gz", "data/bundle_orders_segments_threshold.csv.gz"]
+    },
+    {
+      "case_id": "bundle_orders_unequal",
+      "kind": "csv",
+      "path": "order",
+      "n_rows": 995,
+      "files": ["cases/bundle_orders_unequal.json", "data/bundle_orders_unequal.csv.gz", "data/bundle_orders_unequal_threshold.csv.gz"]
+    },
+    {
+      "case_id": "edge_all_future_orders",
+      "kind": "full",
+      "path": "order",
+      "n_rows": 2,
+      "files": ["cases/edge_all_future_orders.json"]
+    },
+    {
+      "case_id": "edge_analysis_date_same_day",
+      "kind": "full",
+      "path": "order",
+      "n_rows": 4,
+      "files": ["cases/edge_analysis_date_same_day.json"]
+    },
+    {
+      "case_id": "edge_custom_freq_1_2_3_4_5",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_custom_freq_1_2_3_4_5.json"]
+    },
+    {
+      "case_id": "edge_custom_freq_2_3_4_5",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_custom_freq_2_3_4_5.json"]
+    },
+    {
+      "case_id": "edge_custom_recency",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 5,
+      "files": ["cases/edge_custom_recency.json"]
+    },
+    {
+      "case_id": "edge_cutpoint_1_31",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 31,
+      "files": ["cases/edge_cutpoint_1_31.json"]
+    },
+    {
+      "case_id": "edge_duplicate_customer_ids",
+      "kind": "error",
+      "path": "customer_days",
+      "n_rows": 0,
+      "files": ["cases/edge_duplicate_customer_ids.json"]
+    },
+    {
+      "case_id": "edge_duplicate_order_rows",
+      "kind": "full",
+      "path": "order",
+      "n_rows": 1,
+      "files": ["cases/edge_duplicate_order_rows.json"]
+    },
+    {
+      "case_id": "edge_empty_input",
+      "kind": "xfail",
+      "path": "order",
+      "n_rows": 0,
+      "files": ["cases/edge_empty_input.json"]
+    },
+    {
+      "case_id": "edge_fractional_orders",
+      "kind": "error",
+      "path": "customer_days",
+      "n_rows": 0,
+      "files": ["cases/edge_fractional_orders.json"]
+    },
+    {
+      "case_id": "edge_metadata_constant",
+      "kind": "full",
+      "path": "order",
+      "n_rows": 2,
+      "files": ["cases/edge_metadata_constant.json"]
+    },
+    {
+      "case_id": "edge_metadata_na",
+      "kind": "xfail",
+      "path": "order",
+      "n_rows": 0,
+      "files": ["cases/edge_metadata_na.json"]
+    },
+    {
+      "case_id": "edge_na_revenue_auto",
+      "kind": "error",
+      "path": "customer_days",
+      "n_rows": 0,
+      "files": ["cases/edge_na_revenue_auto.json"]
+    },
+    {
+      "case_id": "edge_na_revenue_custom",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 3,
+      "files": ["cases/edge_na_revenue_custom.json"]
+    },
+    {
+      "case_id": "edge_negative_revenue",
+      "kind": "full",
+      "path": "order",
+      "n_rows": 2,
+      "files": ["cases/edge_negative_revenue.json"]
+    },
+    {
+      "case_id": "edge_no_orders_na_recency",
+      "kind": "error",
+      "path": "customer_days",
+      "n_rows": 0,
+      "files": ["cases/edge_no_orders_na_recency.json"]
+    },
+    {
+      "case_id": "edge_numeric_ids",
+      "kind": "full",
+      "path": "order",
+      "n_rows": 3,
+      "files": ["cases/edge_numeric_ids.json"]
+    },
+    {
+      "case_id": "edge_one_bin",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_one_bin.json"]
+    },
+    {
+      "case_id": "edge_posixct_date",
+      "kind": "xfail",
+      "path": "order",
+      "n_rows": 0,
+      "files": ["cases/edge_posixct_date.json"]
+    },
+    {
+      "case_id": "edge_segments_duplicate_names",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_segments_duplicate_names.json"]
+    },
+    {
+      "case_id": "edge_segments_inclusive",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 5,
+      "files": ["cases/edge_segments_inclusive.json"]
+    },
+    {
+      "case_id": "edge_segments_na_score",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 3,
+      "files": ["cases/edge_segments_na_score.json"]
+    },
+    {
+      "case_id": "edge_segments_numeric_names",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_segments_numeric_names.json"]
+    },
+    {
+      "case_id": "edge_segments_others",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_segments_others.json"]
+    },
+    {
+      "case_id": "edge_segments_overlap",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_segments_overlap.json"]
+    },
+    {
+      "case_id": "edge_single_customer",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 1,
+      "files": ["cases/edge_single_customer.json"]
+    },
+    {
+      "case_id": "edge_single_order",
+      "kind": "full",
+      "path": "order",
+      "n_rows": 5,
+      "files": ["cases/edge_single_order.json"]
+    },
+    {
+      "case_id": "edge_ties_all_equal",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 5,
+      "files": ["cases/edge_ties_all_equal.json"]
+    },
+    {
+      "case_id": "edge_ties_freq_quintiles",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 6,
+      "files": ["cases/edge_ties_freq_quintiles.json"]
+    },
+    {
+      "case_id": "edge_ties_ten_rows",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 10,
+      "files": ["cases/edge_ties_ten_rows.json"]
+    },
+    {
+      "case_id": "edge_two_bins",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 4,
+      "files": ["cases/edge_two_bins.json"]
+    },
+    {
+      "case_id": "edge_zero_orders",
+      "kind": "full",
+      "path": "customer_days",
+      "n_rows": 2,
+      "files": ["cases/edge_zero_orders.json"]
+    }
+  ]
+}

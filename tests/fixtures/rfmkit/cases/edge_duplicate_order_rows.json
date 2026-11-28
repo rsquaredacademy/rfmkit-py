@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_duplicate_order_rows",
+  "kind": "full",
+  "path": "order",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "5",
+      "5",
+      "5"
+    ],
+    "recency_kind": "date",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "a",
+        "order_date": "2026-01-05",
+        "revenue": 5
+      },
+      {
+        "customer_id": "a",
+        "order_date": "2026-01-05",
+        "revenue": 5
+      },
+      {
+        "customer_id": "a",
+        "order_date": "2026-01-05",
+        "revenue": 5
+      }
+    ]
+  },
+  "expected": {
+    "n_intervals": {
+      "recency": 5,
+      "frequency": 5,
+      "monetary": 5
+    },
+    "threshold_score_order": {
+      "recency": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "frequency": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "monetary": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "row_order": "sorted_by_customer_id",
+    "rfm": [
+      {
+        "customer_id": "a",
+        "recency_days": 5,
+        "transaction_count": 3,
+        "amount": 15,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      }
+    ],
+    "threshold": [
+      {
+        "recency_lower": 5,
+        "recency_upper": 5,
+        "frequency_lower": 3,
+        "frequency_upper": 3,
+        "monetary_lower": 15,
+        "monetary_upper": 15
+      },
+      {
+        "recency_lower": 5,
+        "recency_upper": 5,
+        "frequency_lower": 3,
+        "frequency_upper": 3,
+        "monetary_lower": 15,
+        "monetary_upper": 15
+      },
+      {
+        "recency_lower": 5,
+        "recency_upper": 5,
+        "frequency_lower": 3,
+        "frequency_upper": 3,
+        "monetary_lower": 15,
+        "monetary_upper": 15
+      },
+      {
+        "recency_lower": 5,
+        "recency_upper": 5,
+        "frequency_lower": 3,
+        "frequency_upper": 3,
+        "monetary_lower": 15,
+        "monetary_upper": 15
+      },
+      {
+        "recency_lower": 5,
+        "recency_upper": 5,
+        "frequency_lower": 3,
+        "frequency_upper": 3,
+        "monetary_lower": 15,
+        "monetary_upper": 15
+      }
+    ],
+    "segment": null
+  }
+}

@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_ties_freq_quintiles",
+  "kind": "full",
+  "path": "customer_days",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "5",
+      "5",
+      "5"
+    ],
+    "recency_kind": "days",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "a",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "b",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "c",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "d",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "e",
+        "recency": 1,
+        "n_transactions": 2,
+        "total_revenue": 1
+      },
+      {
+        "customer_id": "f",
+        "recency": 1,
+        "n_transactions": 2,
+        "total_revenue": 1
+      }
+    ]
+  },
+  "expected": {
+    "n_intervals": {
+      "recency": 5,
+      "frequency": 5,
+      "monetary": 5
+    },
+    "threshold_score_order": {
+      "recency": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "frequency": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "monetary": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "row_order": "input_order",
+    "rfm": [
+      {
+        "customer_id": "a",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "b",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "c",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "d",
+        "recency_days": 1,
+        "transaction_count": 1,
+        "amount": 1,
+        "recency_score": 5,
+        "frequency_score": 1,
+        "monetary_score": 1,
+        "rfm_score": 511
+      },
+      {
+        "customer_id": "e",
+        "recency_days": 1,
+        "transaction_count": 2,
+        "amount": 1,
+        "recency_score": 5,
+        "frequency_score": 4,
+        "monetary_score": 1,
+        "rfm_score": 541
+      },
+      {
+        "customer_id": "f",
+        "recency_days": 1,
+        "transaction_count": 2,
+        "amount": 1,
+        "recency_score": 5,
+        "frequency_score": 4,
+        "monetary_score": 1,
+        "rfm_score": 541
+      }
+    ],
+    "threshold": [
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 1,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 1,
+        "frequency_upper": 2,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      },
+      {
+        "recency_lower": 1,
+        "recency_upper": 1,
+        "frequency_lower": 2,
+        "frequency_upper": 2,
+        "monetary_lower": 1,
+        "monetary_upper": 1
+      }
+    ],
+    "segment": null
+  }
+}

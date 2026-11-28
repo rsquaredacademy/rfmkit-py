@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_na_revenue_auto",
+  "kind": "error",
+  "path": "customer_days",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "5",
+      "5",
+      "5"
+    ],
+    "recency_kind": "days",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "a",
+        "recency": 1,
+        "n_transactions": 1,
+        "total_revenue": 10
+      },
+      {
+        "customer_id": "b",
+        "recency": 2,
+        "n_transactions": 2,
+        "total_revenue": null
+      },
+      {
+        "customer_id": "c",
+        "recency": 3,
+        "n_transactions": 3,
+        "total_revenue": 30
+      }
+    ]
+  },
+  "expected": {
+    "error_phase": "quantile",
+    "r_message": "missing values and NaN's not allowed if 'na.rm' is FALSE",
+    "pytest_match": "missing values|NaN|na.rm",
+    "port": "as-is"
+  }
+}

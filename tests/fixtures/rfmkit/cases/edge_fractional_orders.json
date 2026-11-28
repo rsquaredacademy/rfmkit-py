@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_fractional_orders",
+  "kind": "error",
+  "path": "customer_days",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "5",
+      "5",
+      "5"
+    ],
+    "recency_kind": "days",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": [
+      {
+        "customer_id": "a",
+        "recency": 1,
+        "n_transactions": 2.5,
+        "total_revenue": 10
+      },
+      {
+        "customer_id": "b",
+        "recency": 2,
+        "n_transactions": 2.9,
+        "total_revenue": 20
+      },
+      {
+        "customer_id": "c",
+        "recency": 3,
+        "n_transactions": 3,
+        "total_revenue": 30
+      }
+    ]
+  },
+  "expected": {
+    "error_phase": "int",
+    "r_message": "Can't convert a fractional double vector to an empty integer vector",
+    "pytest_match": "n_transactions",
+    "port": "as-is"
+  }
+}

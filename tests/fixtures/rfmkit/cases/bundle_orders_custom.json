@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "case_id": "bundle_orders_custom",
+  "kind": "csv",
+  "path": "order",
+  "params": {
+    "analysis_date": "2006-12-31",
+    "recency_bins": [115, 181, 297, 482],
+    "frequency_bins": [4, 5, 6, 8],
+    "monetary_bins": [256, 382, 506, 666],
+    "bins_expr": [
+      "c(115,181,297,482)",
+      "c(4,5,6,8)",
+      "c(256,382,506,666)"
+    ],
+    "recency_kind": "date",
+    "segment_spec": null
+  },
+  "input_file": "data/rfm_data_orders.csv.gz",
+  "expected": {
+    "n_intervals": {
+      "recency": 5,
+      "frequency": 5,
+      "monetary": 5
+    },
+    "threshold_score_order": {
+      "recency": [
+        5,
+        4,
+        3,
+        2,
+        1
+      ],
+      "frequency": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "monetary": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    "rfm_file": "data/bundle_orders_custom.csv.gz",
+    "threshold_file": "data/bundle_orders_custom_threshold.csv.gz",
+    "row_order": "sorted_by_customer_id",
+    "n_rows": 995,
+    "totals": {
+      "transaction_count": 4906,
+      "amount": 464158,
+      "rfm_score": 329338
+    },
+    "score_counts": {
+      "recency_score": [
+        197,
+        201,
+        198,
+        199,
+        200
+      ],
+      "frequency_score": [
+        268,
+        187,
+        176,
+        244,
+        120
+      ],
+      "monetary_score": [
+        200,
+        200,
+        197,
+        203,
+        195
+      ]
+    },
+    "md5": "3658a80debacc3e6d737977ed9bfa1c9",
+    "threshold_md5": "53e5f5ceb17b323df49ea430981c6cb9"
+  }
+}

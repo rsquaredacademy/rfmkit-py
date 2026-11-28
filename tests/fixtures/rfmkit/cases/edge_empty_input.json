@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "case_id": "edge_empty_input",
+  "kind": "xfail",
+  "path": "order",
+  "params": {
+    "analysis_date": "2026-01-10",
+    "recency_bins": 5,
+    "frequency_bins": 5,
+    "monetary_bins": 5,
+    "bins_expr": [
+      "5",
+      "5",
+      "5"
+    ],
+    "recency_kind": "date",
+    "segment_spec": null
+  },
+  "inputs": {
+    "customers": []
+  },
+  "expected": {
+    "port": "fixed-in-rfmkit",
+    "xfail_reason": "Q13: R fails inside findInterval; rfmkit returns a zero-row table"
+  }
+}
