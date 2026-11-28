@@ -68,7 +68,9 @@
             <span class="rsa-badge">MIT</span>
             <span class="rsa-badge">Python package</span>
           </div>
-          <h1 class="rsa-hero-title">{{ config.site_name }}</h1>
+          <div class="rsa-hero-heading">
+            <h1 class="rsa-hero-title">{{ config.site_name }}</h1>
+          </div>
           <p class="rsa-hero-desc">{{ config.site_description }}</p>
           <div class="rsa-hero-actions">
             <a class="rsa-btn rsa-btn-primary" href="#rsa-quickstart">Get Started</a>
@@ -82,6 +84,7 @@
             <span class="rsa-mono">Python &gt;= 3.11</span>
           </div>
           <pre class="rsa-install-pre"><code>pip install rfmkit</code></pre>
+          <p class="rsa-install-dev">Bleeding edge: <code>pip install git+https://github.com/rsquaredacademy/rfmkit</code></p>
           <p class="rsa-install-note">Then read the <a href="{{ 'reference/' | url }}">function reference</a> or the <a href="{{ 'get-started/' | url }}">get started guide</a>.</p>
         </aside>
       </div>
@@ -93,6 +96,7 @@
       </main>
       <aside class="rsa-home-sidebar">
         {% include "partials/rsa_course_card.html" %}
+        {% include "partials/rsa_sidebar_links.html" %}
       </aside>
     </div>
   {% else %}

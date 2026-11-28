@@ -31,10 +31,39 @@ def _package_version() -> str | None:
     return None
 
 
+def _add_course_nav(config) -> None:
+    """Add the Learn RFM section from extra.courses.
+
+    The course URLs live only in mkdocs.yml's ``extra.courses`` so switching
+    them later is a one-line change; building the nav entry here keeps the
+    mobile drawer in step with the navbar and the home card.
+    """
+    courses = config.extra.get("courses") or {}
+    if not config.nav or not courses:
+        return
+    if any(isinstance(item, dict) and "Learn RFM" in item for item in config.nav):
+        return
+    entries = []
+    for key in ("rfm", "python"):
+        course = courses.get(key)
+        if course and course.get("url"):
+            entries.append(
+                {
+                    course["label"]: (
+                        course["url"]
+                        + "?utm_source=docs&utm_medium=navbar&utm_campaign=rfmkit"
+                    )
+                }
+            )
+    if entries:
+        config.nav.append({"Learn RFM": entries})
+
+
 def on_config(config):
     version = _package_version()
     if version:
         config.extra["package_version"] = version
+    _add_course_nav(config)
     return config
 
 

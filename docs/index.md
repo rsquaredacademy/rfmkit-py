@@ -5,6 +5,8 @@ hide:
 
 # rfmkit
 
+## Overview
+
 rfmkit scores customers by recency, frequency and monetary value and turns
 those scores into segments, for marketing analysts and R learners who want the
 same numbers as the R [`rfm`](https://rfm.rsquaredacademy.com) package in pure

@@ -42,8 +42,16 @@
           </ul>
         </details>
 
-        <a class="rsa-nav-link{% if on_differences %} is-active{% endif %}" href="{{ 'differences-from-r/' | url }}">Differences from R</a>
-        <a class="rsa-nav-link{% if on_changelog %} is-active{% endif %}" href="{{ 'changelog/' | url }}">Changelog</a>
+        <details class="rsa-nav-dropdown">
+          <summary class="rsa-nav-link{% if on_differences or on_changelog %} is-active{% endif %}">
+            Guides
+            {% include ".icons/material/chevron-down.svg" %}
+          </summary>
+          <ul class="rsa-dropdown-menu">
+            <li><a href="{{ 'differences-from-r/' | url }}">Differences from R</a></li>
+            <li><a href="{{ 'changelog/' | url }}">Changelog</a></li>
+          </ul>
+        </details>
       </nav>
 
       <div class="rsa-nav-right">

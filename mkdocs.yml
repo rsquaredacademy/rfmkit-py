@@ -23,9 +23,6 @@ nav:
       - RFMTable: reference/rfmtable.md
   - Differences from R: differences-from-r.md
   - Changelog: changelog.md
-  - Learn RFM:
-      - Customer segmentation with RFM: https://www.rsquaredacademy.com/courses/customer-segmentation-rfm?utm_source=docs&utm_medium=navbar&utm_campaign=rfmkit
-      - Customer segmentation with Python: https://www.rsquaredacademy.com/courses?utm_source=docs&utm_medium=navbar&utm_campaign=rfmkit
 
 theme:
   name: material
@@ -114,10 +111,13 @@ copyright: >-
 
 extra:
   generator: false
+  # Both course links point at the catalogue until the course pages exist.
+  # Switch either one here (a single line) and the navbar, mobile nav and home
+  # card all follow.
   courses:
     rfm:
       label: Customer segmentation with RFM
-      url: https://www.rsquaredacademy.com/courses/customer-segmentation-rfm
+      url: https://www.rsquaredacademy.com/courses
     python:
       label: Customer segmentation with Python
       url: https://www.rsquaredacademy.com/courses

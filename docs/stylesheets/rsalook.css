@@ -311,8 +311,10 @@ body {
   padding: 24px 0 40px;
 }
 
+/* Body size follows rsatemplate's 16px token; Material's root is 20px, so
+   the vendored rem sizes are not reused directly for the body copy. */
 .md-typeset {
-  font-size: 0.8rem;
+  font-size: 16px;
   line-height: 1.625;
 }
 
@@ -335,8 +337,13 @@ body {
   margin-top: 1.4rem;
 }
 
-.md-typeset pre,
-.md-typeset .highlight {
+/* Tight code and output cards, as on olsrr: no top margin and only the
+   rsatemplate vertical padding, so stacked input/output blocks sit together
+   instead of leaving a blank line between them. */
+.md-typeset pre {
+  margin: 0 0 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   border-radius: var(--radius-md);
 }
 
@@ -345,13 +352,21 @@ body {
 }
 
 .md-typeset .highlight {
+  margin: 0 0 12px;
   background: var(--surface);
   border: 1px solid var(--line);
+  border-radius: var(--radius-md);
 }
 
 .md-typeset .highlight pre {
+  margin: 0;
   background: transparent;
   border: 0;
+}
+
+.md-typeset .output pre {
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 .md-typeset table:not([class]) {
@@ -406,6 +421,31 @@ body {
   margin: 24px 0 8px;
 }
 
+/* rsatemplate's rem sizes assume a 16px root; Material uses 20px, so pin
+   these two display sizes to the template's rendered values. */
+.rsa-hero-title {
+  font-size: clamp(30px, 4.4vw, 46px);
+}
+
+.rsa-hero-desc {
+  font-size: 1.1em;
+}
+
+.rsa-hero-heading {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.rsa-hero-heading .rsa-hero-title {
+  margin: 0;
+  border: 0;
+}
+
+.rsa-install-dev code {
+  overflow-wrap: anywhere;
+}
+
 .rsa-home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
@@ -424,6 +464,11 @@ body {
   display: none;
 }
 
+/* The vendored 1.05rem assumes a 16px root; keep the rendered size. */
+.md-typeset .rsa-home-main > p:first-of-type {
+  font-size: 1.05em;
+}
+
 .rsa-home-sidebar {
   position: sticky;
   top: 84px;
@@ -434,31 +479,48 @@ body {
   margin-bottom: 0;
 }
 
-.rsa-course-list {
+.md-typeset ul.rsa-course-list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 0;
+  gap: 8px;
+  margin: 8px 0 0;
   padding: 0;
   list-style: none;
+  font-size: inherit;
 }
 
-.rsa-course-list li {
+.md-typeset ul.rsa-course-list li {
   margin: 0;
-  padding-top: 10px;
+  padding-top: 8px;
   border-top: 1px solid var(--line);
+}
+
+.md-typeset ul.rsa-course-list li::before {
+  content: none;
 }
 
 .rsa-course-link {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 6px;
+  gap: 3px;
   color: var(--link);
-  font-size: 0.84rem;
+  font-size: 0.76rem;
   font-weight: 600;
   line-height: 1.4;
+  white-space: nowrap;
   text-decoration: none;
+}
+
+.rsa-course-link-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rsa-course-arrow {
+  flex: 0 0 auto;
 }
 
 .rsa-course-link:hover {
@@ -467,15 +529,68 @@ body {
 
 .rsa-course-tag {
   display: inline-flex;
-  padding: 1px 6px;
+  flex: 0 0 auto;
+  padding: 1px 4px;
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   background: var(--bg);
   color: var(--ink-muted);
-  font-size: 0.66rem;
+  font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   text-transform: uppercase;
+}
+
+/* Sidebar blocks follow olsrr's Links/License/Community/Developers/Dev
+   status markup, so the vendored template classes can style them. */
+.rsa-home-sidebar .links h2,
+.rsa-home-sidebar .license h2,
+.rsa-home-sidebar .community h2,
+.rsa-home-sidebar .developers h2,
+.rsa-home-sidebar .dev-status h2 {
+  margin: 18px 0 6px;
+  padding: 0;
+  border: 0;
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.rsa-home-sidebar ul.list-unstyled {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.rsa-home-sidebar ul.list-unstyled li {
+  margin: 0 0 5px;
+  padding: 0;
+}
+
+.rsa-home-sidebar .list-unstyled a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+.rsa-home-sidebar .list-unstyled a:hover {
+  color: var(--brand-hover);
+  text-decoration: underline;
+}
+
+.rsa-home-sidebar .roles {
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+}
+
+.rsa-home-sidebar .dev-status img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 0;
 }
 
 /* ------------------------------------------------------------- reference */
@@ -571,8 +686,17 @@ body {
   color: var(--ink);
 }
 
+/* The footer band is contained, not full-bleed, as on olsrr. */
+.rsa-footer-wrap {
+  width: 100%;
+  max-width: var(--rsa-content-max);
+  margin: 0 auto;
+}
+
 .rsa-footer {
   width: 100%;
+  max-width: var(--rsa-content-max);
+  margin: 32px auto 0;
 }
 
 .rsa-footer-inner {
