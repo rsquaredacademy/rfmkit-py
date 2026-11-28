@@ -38,7 +38,7 @@ jobs:
         run: python tools/build_docs_examples.py
 
       - name: Check the committed snippets and chart are current
-        run: git diff --exit-code -- docs/_snippets docs/assets/images
+        run: git diff --exit-code -- docs/_snippets  # the chart PNG is not compared: matplotlib font rendering differs by OS
 
   build:
     name: build with mkdocs --strict
