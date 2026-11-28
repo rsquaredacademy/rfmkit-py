@@ -316,9 +316,15 @@ body.rsa-landing {
 }
 
 .rsa-course-link-title {
-  flex: 1 1 100%;
+  flex: 1 1 auto;
   min-width: 0;
 }
+
+@media (max-width: 340px) {
+  .rsa-course-link-title { flex-basis: 100%; }
+}
+
+.rsa-nowrap { white-space: nowrap; }
 
 .rsa-course-link:hover {
   text-decoration: underline;
