@@ -70,13 +70,18 @@
 
   <main class="rsa-landing-main" id="main">
     <section class="rsa-hero" aria-labelledby="rsa-hero-title">
-      <div class="rsa-hero-main">
-        <div class="rsa-badges" aria-label="Package status">
-          <span class="rsa-badge">Python and R</span>
-          <span class="rsa-badge">MIT</span>
+      <div class="rsa-hero-inner">
+        <div class="rsa-hero-main">
+          <div class="rsa-badges" aria-label="Package status">
+            <span class="rsa-badge">Python and R</span>
+            <span class="rsa-badge">MIT</span>
+          </div>
+          <h1 class="rsa-hero-title" id="rsa-hero-title">rfmkit</h1>
+          <p class="rsa-hero-desc">Score customers by recency, frequency and monetary value in pandas, then turn the scores into segments &mdash; the same numbers as the R <code>rfm</code> package.</p>
         </div>
-        <h1 class="rsa-hero-title" id="rsa-hero-title">rfmkit</h1>
-        <p class="rsa-hero-desc">Score customers by recency, frequency and monetary value in pandas, then turn the scores into segments &mdash; the same numbers as the R <code>rfm</code> package.</p>
+        <figure class="rsa-hero-sticker">
+          <img src="assets/hex-rfm.png" alt="rfm hex sticker" width="460" height="490">
+        </figure>
       </div>
     </section>
 
@@ -110,11 +115,8 @@
     <div class="rsa-landing-grid">
       <section class="rsa-landing-copy" aria-labelledby="rsa-what">
         <h2 id="rsa-what">What it does</h2>
-        <ul class="rsa-landing-points">
-          <li><strong>Recency, frequency and monetary scores.</strong> Score an order table or a customer table against an analysis date, with the same binning and tie handling as R <code>rfm</code>.</li>
-          <li><strong>Segments that cover every customer.</strong> The recommended six segments, plus R <code>rfm</code>'s classic ten segments, with a summary table and a plot.</li>
-          <li><strong>Pure pandas and matplotlib.</strong> No compiled code, so it also runs in Pyodide and the browser.</li>
-        </ul>
+<!-- The rfmkit flow below is generated at build time by tools/build_landing.py. -->
+__RFMKIT_FLOW__
         <p class="rsa-landing-more"><a href="/py/">Read the Python documentation &rarr;</a></p>
       </section>
 

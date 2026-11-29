@@ -53,6 +53,9 @@ SITE = ROOT / "_site"
 PY_SITE = SITE / "py"
 R_SITE = SITE / "r"
 
+sys.path.insert(0, str(ROOT / "tools"))
+import build_landing  # noqa: E402  (needs ROOT on sys.path first)
+
 SITE_URL = "https://rfmkit.rsquaredacademy.com"
 PY_URL = f"{SITE_URL}/py/"
 
@@ -292,6 +295,12 @@ def copy_rfm_docs() -> None:
 
 
 def copy_landing(package_version: str) -> None:
+    # The "What it does" flow is scored from the bundled data on every build,
+    # so the landing page cannot drift from a fresh rfmkit run.
+    flow = build_landing.build_flow(SITE / "assets")
+    assets = ROOT / "landing" / "assets"
+    if assets.is_dir():
+        shutil.copytree(assets, SITE / "assets", dirs_exist_ok=True)
     for name in LANDING_FILES:
         source = ROOT / "landing" / name
         destination = SITE / name
@@ -300,6 +309,7 @@ def copy_landing(package_version: str) -> None:
         if name == "index.html":
             text = source.read_text(encoding="utf-8")
             text = text.replace("__RFMKIT_VERSION__", package_version)
+            text = text.replace("__RFMKIT_FLOW__", flow["html"])
             destination.parent.mkdir(parents=True, exist_ok=True)
             destination.write_text(text, encoding="utf-8", newline="\n")
         else:

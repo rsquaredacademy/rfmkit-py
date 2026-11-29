@@ -30,9 +30,12 @@ ignored by git.
 1. runs `mkdocs build --strict --site-dir _site/py` (the `site_url` is
    `https://rfmkit.rsquaredacademy.com/py/`, so canonical links and the MkDocs
    sitemap are `/py/`-scoped);
-2. copies `landing/index.html`, `landing/404.html` and `landing/landing.css`
-   into `_site/`, and copies the vendored `docs/assets/` tree plus
-   `docs/stylesheets/brand.css` to `_site/assets/`;
+2. scores the bundled Lumaquill Online orders with rfmkit
+   (`tools/build_landing.py`) and writes the landing page's "What it does"
+   flow and revenue-share charts into `_site/assets/`; then copies
+   `landing/index.html`, `landing/404.html` and `landing/landing.css` into
+   `_site/`, and copies the vendored `docs/assets/` tree, `landing/assets/`
+   (the rfm hex sticker) and `docs/stylesheets/brand.css` to `_site/assets/`;
 3. extracts `docs/` from the pinned `rfm` ref with `git archive` and copies it
    to `_site/r/` (see below), then copies the vendored site-kit to
    `_site/site-kit/` for rfm's absolute `/site-kit/` links;
