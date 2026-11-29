@@ -43,8 +43,8 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://rfmkit.rsquaredacademy.com"
-Documentation = "https://rfmkit.rsquaredacademy.com"
+Homepage = "https://rfmkit.rsquaredacademy.com/"
+Documentation = "https://rfmkit.rsquaredacademy.com/py/"
 Repository = "https://github.com/rsquaredacademy/rfmkit-py"
 Issues = "https://github.com/rsquaredacademy/rfmkit-py/issues"
 

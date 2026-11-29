@@ -84,7 +84,7 @@ At risk (high value)        159     965  49681.35 51.48
 ```
 
 The full rule table, the store-owner readings and the chart are on the
-[Get started](https://rfmkit.rsquaredacademy.com/get-started/) page. R
+[Get started](https://rfmkit.rsquaredacademy.com/py/get-started/) page. R
 `rfm`'s classic ten segments are kept there as Example 2.
 
 `rfmkit.load_orders()` ships Lumaquill Online, a simulated two-year order
@@ -124,7 +124,9 @@ binning quirks. These are the deliberate differences:
 
 ## Documentation
 
-<https://rfmkit.rsquaredacademy.com>
+<https://rfmkit.rsquaredacademy.com/py/>
+
+The site root (<https://rfmkit.rsquaredacademy.com/>) is a short landing page.
 
 ### Documentation theme updates
 

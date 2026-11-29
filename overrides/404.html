@@ -17,7 +17,9 @@
       <span class="rsa-brand-text">Rsquared Academy</span>
     </a>
     <nav class="rsa-404-nav" aria-label="Site links">
-      <a href="{{ nav.homepage.url | url }}">Home</a>
+      <a href="/">Home</a>
+      <a href="{{ nav.homepage.url | url }}">Python docs</a>
+      <a href="/r/">R docs</a>
       <a href="{{ 'reference/' | url }}">Reference</a>
       <button type="button" class="rsa-chip rsa-404-theme" data-rsa-md-theme-toggle>Theme</button>
     </nav>
@@ -54,17 +56,6 @@
 
 {% block footer %}
 <footer class="rsa-404-footer">
-  <div class="rsa-404-inner">
-    <div>
-      <strong>Rsquared Academy</strong><br>
-      Made by Rsquared Academy — interactive data courses.
-    </div>
-    <div data-rsa-signup
-         data-site="rfmkit"
-         data-heading="Get package updates"
-         data-text="New releases, tutorials and course updates. Free."
-         data-button="Subscribe"
-         data-privacy-url="https://www.rsquaredacademy.com/privacy-policy.html"></div>
-  </div>
+  {% include "partials/rsa_footer_inner.html" %}
 </footer>
 {% endblock %}

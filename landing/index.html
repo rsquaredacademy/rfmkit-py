@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rfmkit • RFM analysis in Python and R</title>
+<meta name="description" content="RFM analysis in Python and R: rfmkit (pandas) and rfm (R) score customers by recency, frequency and monetary value and give the same numbers.">
+<script src="assets/rsatemplate/js/theme-init.js"></script>
+<link rel="canonical" href="https://rfmkit.rsquaredacademy.com/">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="rfmkit">
+<meta property="og:title" content="rfmkit • Recency, frequency and monetary analysis in pandas">
+<meta property="og:description" content="RFM scores and segments in Python (rfmkit) and R (rfm), with the same numbers.">
+<meta property="og:url" content="https://rfmkit.rsquaredacademy.com/">
+<meta property="og:image" content="https://rfmkit.rsquaredacademy.com/assets/og/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="rfmkit — recency, frequency and monetary analysis in pandas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rfmkit.rsquaredacademy.com/assets/og/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="assets/favicon/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="assets/favicon/site.webmanifest">
+
+<link rel="stylesheet" href="assets/rsatemplate/css/tokens.css">
+<link rel="stylesheet" href="assets/rsatemplate/css/rsatemplate.css">
+<link rel="stylesheet" href="assets/rsatemplate/site-kit/rsa-consent.css">
+<link rel="stylesheet" href="assets/rsatemplate/site-kit/rsa-signup.css">
+<link rel="stylesheet" href="assets/brand.css">
+<link rel="stylesheet" href="assets/landing.css">
+
+<!-- Rsquared Academy site-kit v1.3.0: GA4 + region-based consent + email sign-up. -->
+<script src="assets/rsatemplate/site-kit/rsa-analytics.js" data-ga-id="G-2QSPEL5WM6" async></script>
+<script src="assets/rsatemplate/site-kit/rsa-signup.js" defer></script>
+<script src="assets/rsatemplate/js/rsatemplate.js" defer></script>
+</head>
+<body class="rsa-landing">
+  <a class="rsa-skip" href="#main">Skip to content</a>
+
+  <header class="rsa-site-header">
+    <div class="rsa-navbar">
+      <div class="rsa-navbar-inner">
+        <a class="rsa-brand" href="/" aria-label="rfmkit home">
+          <span class="rsa-brand-mark" aria-hidden="true">R</span>
+          <span class="rsa-brand-text">rfmkit</span>
+        </a>
+
+        <nav class="rsa-nav-links" aria-label="Site navigation">
+          <a class="rsa-nav-link is-active" href="/">Home</a>
+          <a class="rsa-nav-link" href="/py/">Python</a>
+          <a class="rsa-nav-link" href="/r/">R</a>
+          <a class="rsa-nav-link" href="/py/get-started/">Get started</a>
+          <a class="rsa-nav-link" href="/py/reference/">Reference</a>
+        </nav>
+
+        <div class="rsa-nav-right">
+          <a class="rsa-nav-link rsa-nav-github" href="https://github.com/rsquaredacademy/rfmkit-py" target="_blank" rel="noopener">GitHub</a>
+          <button type="button" class="rsa-chip" data-rsa-theme-toggle aria-label="Switch theme">Theme</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="rsa-landing-main" id="main">
+    <section class="rsa-hero" aria-labelledby="rsa-hero-title">
+      <div class="rsa-hero-inner">
+        <div class="rsa-hero-main">
+          <div class="rsa-badges" aria-label="Package status">
+            <span class="rsa-badge">Python and R</span>
+            <span class="rsa-badge">MIT</span>
+          </div>
+          <h1 class="rsa-hero-title" id="rsa-hero-title">rfmkit</h1>
+          <p class="rsa-hero-desc">Score customers by recency, frequency and monetary value in pandas, then turn the scores into segments &mdash; the same numbers as the R <code>rfm</code> package.</p>
+        </div>
+        <figure class="rsa-hero-sticker">
+          <img src="assets/hex-rfm.png" alt="rfm hex sticker" width="460" height="490">
+        </figure>
+      </div>
+    </section>
+
+    <section class="rsa-lang-section" aria-labelledby="rsa-lang-title">
+      <h2 class="rsa-section-title" id="rsa-lang-title">One method, two languages</h2>
+      <div class="rsa-lang-grid">
+        <article class="rsa-lang-card">
+          <div class="rsa-lang-head">
+            <span class="rsa-lang-name">Python</span>
+            <span class="rsa-lang-pkg">rfmkit</span>
+          </div>
+          <p class="rsa-lang-desc">Recency, frequency and monetary scores and segments in pandas.</p>
+          <pre class="rsa-install-pre rsa-lang-install"><code>pip install rfmkit</code></pre>
+          <a class="rsa-btn rsa-btn-primary rsa-lang-btn" href="/py/">Python docs <span aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="rsa-lang-card">
+          <div class="rsa-lang-head">
+            <span class="rsa-lang-name">R</span>
+            <span class="rsa-lang-pkg">rfm</span>
+          </div>
+          <p class="rsa-lang-desc">The published R package, documented with pkgdown.</p>
+          <pre class="rsa-install-pre rsa-lang-install"><code>install.packages("rfm")</code></pre>
+          <a class="rsa-btn rsa-btn-primary rsa-lang-btn" href="/r/">R docs <span aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+      <p class="rsa-lang-note">Both give the same scores: rfmkit is tested against R <code>rfm</code>. The six-segment guide is in the <a href="/py/get-started/#assign-the-six-segments">Python docs</a>; the <a href="/r/articles/rfm-introduction.html">R vignette</a> covers the R workflow.</p>
+      <p class="rsa-lang-name-note">In R the package is called <code>rfm</code>.</p>
+    </section>
+
+    <div class="rsa-landing-grid">
+      <section class="rsa-landing-copy" aria-labelledby="rsa-what">
+        <h2 id="rsa-what">What it does</h2>
+<!-- The rfmkit flow below is generated at build time by tools/build_landing.py. -->
+__RFMKIT_FLOW__
+        <p class="rsa-landing-more"><a href="/py/">Read the Python documentation &rarr;</a></p>
+      </section>
+
+      <aside class="rsa-home-sidebar" aria-label="Courses">
+        <div class="rsa-course-card">
+          <span class="rsa-course-kicker">Interactive courses</span>
+          <h2 class="rsa-course-title">Learn RFM hands-on</h2>
+          <p class="rsa-course-desc">Two guided courses in R and Python. Launching <span class="rsa-nowrap">2027-01-26</span>. They run in your browser, with no install.</p>
+          <ul class="rsa-course-list">
+            <li>
+              <a class="rsa-course-link" href="https://www.rsquaredacademy.com/courses?utm_source=docs&amp;utm_medium=sidebar&amp;utm_campaign=rfmkit" target="_blank" rel="noopener">
+                <span class="rsa-course-link-title">Customer segmentation with RFM</span>
+                <span class="rsa-course-tag">R</span>
+                <span class="rsa-course-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a class="rsa-course-link" href="https://www.rsquaredacademy.com/courses?utm_source=docs&amp;utm_medium=sidebar&amp;utm_campaign=rfmkit" target="_blank" rel="noopener">
+                <span class="rsa-course-link-title">Customer segmentation with Python</span>
+                <span class="rsa-course-tag">Python</span>
+                <span class="rsa-course-arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="rsa-footer-wrap">
+    <div class="rsa-footer">
+      <div class="rsa-footer-inner">
+        <div class="rsa-footer-brand">
+          <strong class="rsa-footer-title">rfmkit</strong>
+          <span>Made by <a href="https://www.rsquaredacademy.com">Rsquared Academy</a> &mdash; interactive data courses</span>
+          <nav class="rsa-footer-links" aria-label="Rsquared Academy links">
+            <a href="https://pkgs.rsquaredacademy.com">All packages</a>
+            <a href="https://blog.rsquaredacademy.com">Blog</a>
+            <a href="https://app.rsquaredacademy.com/">Learn</a>
+            <a href="https://www.rsquaredacademy.com/privacy-policy.html">Privacy</a>
+            <a href="#" data-rsa-analytics-optout>Turn off analytics</a>
+          </nav>
+        </div>
+        <div class="rsa-footer-signup">
+          <form data-rsa-signup data-site="rfmkit" class="rsa-footer-form" aria-labelledby="rsa-footer-heading">
+            <div class="rsa-footer-intro">
+              <h2 class="rsa-footer-heading" id="rsa-footer-heading">Get package updates</h2>
+              <p class="rsa-footer-text">New releases and course updates.</p>
+            </div>
+            <label class="visually-hidden" for="rsa-footer-email">Email address</label>
+            <div class="rsa-footer-form-row">
+              <input id="rsa-footer-email" type="email" name="CONTACT_EMAIL" autocomplete="email" placeholder="Email address" required>
+              <button type="submit">Subscribe</button>
+            </div>
+            <input type="hidden" name="FIRSTNAME" value="">
+            <p class="rsa-footer-privacy"><a href="https://www.rsquaredacademy.com/privacy-policy.html">Privacy</a></p>
+            <p class="rsa-footer-status" data-rsa-signup-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

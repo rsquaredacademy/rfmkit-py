@@ -59,8 +59,26 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install ".[docs]"
 
-      - name: Build
-        run: mkdocs build --strict
+      - name: Resolve the pinned rfm docs ref
+        id: rfm-ref
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import pathlib, re
+          text = pathlib.Path("tools/build_site.py").read_text(encoding="utf-8")
+          print("ref=" + re.search(r'RFM_DOCS_REF = "([^"]+)"', text).group(1))
+          PY
+
+      - name: Check out the R package docs source
+        uses: actions/checkout@v4
+        with:
+          repository: rsquaredacademy/rfm
+          ref: ${{ steps.rfm-ref.outputs.ref }}
+          path: .r-src/rfm
+
+      - name: Build the full Pages artifact
+        run: python tools/build_site.py
+        env:
+          RFM_REPO_DIR: .r-src/rfm
 
       - name: Configure Pages
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
@@ -70,7 +88,7 @@ jobs:
         if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
     name: deploy to GitHub Pages
